@@ -4,7 +4,7 @@
 local Addon = love.filesystem.load("murgulp/tools/load.lua")()(function(file)
     return love.filesystem.load("murgulp/" .. file)
 end)
-Addon.NAME = "Murgulp"
+Addon.NAME = "Omnomnibus"
 Addon.db = {
     profile = {
         look = "races",
@@ -164,7 +164,8 @@ end
 -- The folder to take from, once the window has said so.
 local dropped
 
-local store = { name = Addon.NAME, bestScores = { easy = 0, normal = 0, nospells = 0, hard = 0 }, records = {} }
+-- The name is part of a recorded game: with another one the saved games come out differently.
+local store = { name = "Murgulp", bestScores = { easy = 0, normal = 0, nospells = 0, hard = 0 }, records = {} }
 local controller
 
 -- What UI/Voices.lua asks of the game client.

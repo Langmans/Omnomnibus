@@ -1,16 +1,16 @@
-MURGULP
+OMNOMNIBUS
 
 Je bent een murloc in een doolhof. Slurp alles op en blijf uit de handen van de vier die op je jagen.
 Na een grote potion vluchten ze, en jaag jij op hen.
 
-Starten: dubbelklik op Murgulp.exe. Laat hem in deze map staan, met de bestanden ernaast.
+Starten: dubbelklik op Omnomnibus.exe. Laat hem in deze map staan, met de bestanden ernaast.
 
 Windows kent dit programma niet en zegt misschien "Windows heeft uw pc beschermd". Kies dan "Meer
-informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Murgulp-Desktop
+informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Omnomnibus
 
   Pijltjes of W A S D   bewegen
   P                     pauze
-  1 2 3                 een nieuw spel op makkelijk, normaal of moeilijk
+  1 2 3 4               een nieuw spel op makkelijk, normaal, moeilijk zonder spreuken of moeilijk
   T                     het thema, en wie het heeft gemaakt
   Tab                   het spel speelt zichzelf, en terug
   M  N                  geluid, muziek
@@ -22,4 +22,4 @@ Heb je WoW: Forever, Diablo II: Resurrected, Age of Empires II: Definitive Editi
 Yuri's Revenge of Dungeon Keeper 2? Sleep de map van dat spel op het venster, en de stemmen, geluiden en muziek ervan
 doen hier ook mee.
 
-De beste scores staan in %APPDATA%\Murgulp.
+De beste scores staan in %APPDATA%\Omnomnibus.

@@ -1,5 +1,5 @@
 -- The theme of a robot from the future, by itself: there is no game of it. A machine of steel hunts, and is hunted by, the
--- resistance in a city at night. A power cell shows the maze as a machine sees it. Everything is made for Murgulp, in
+-- resistance in a city at night. A power cell shows the maze as a machine sees it. Everything is made for Omnomnibus, in
 -- painted/robot.
 
 local FOES = { warrior = "tank", rogue = "drone", hunter = "spider", mage = "mercury" }
@@ -50,9 +50,9 @@ local THEME = {
     credits = {
         {
             what = "Painted portraits and city, sounds, lines and music",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The voices of those lines",

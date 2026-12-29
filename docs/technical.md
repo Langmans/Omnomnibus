@@ -8,6 +8,7 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `main.lua` | the window, the keys and the saved scores |
 | `src/view.lua` | draws: the same interface as the addon's window ([UI/View.lua](https://github.com/Langmans/Murgulp/blob/main/UI/View.lua)) |
 | `src/packs.lua`, `src/themes.lua` | the themes, and the screen to choose one |
+| `src/home.lua` | the name of the folder the scores are kept in, moved once from the game's old name |
 | `src/letters.lua`, `src/ink.lua`, `fonts/` | the letters of each theme, and the shadow, edge and colours they are drawn with |
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
@@ -29,12 +30,12 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and the disco of Dungeon Keeper 2 |
 | `tools/horn.py` | makes the horn of a surprise in Age of Empires II |
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
-| `tools/build.py` | makes the program, with `tools/murgulp.ico` in the place of LÖVE's icon |
+| `tools/build.py` | makes the program, with `tools/omnomnibus.ico` in the place of LÖVE's icon |
 
 ## From the source
 
 ```powershell
-git clone --recurse-submodules https://github.com/Langmans/Murgulp-Desktop.git
+git clone --recurse-submodules https://github.com/Langmans/Omnomnibus.git
 ```
 
 LÖVE has to be installed, or its zip unpacked in `.love`. Then `.\play.ps1`, or `love .` on any system.

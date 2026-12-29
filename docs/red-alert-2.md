@@ -15,7 +15,7 @@ and runs. Who takes all four with one jar has the whole board.
 
 ## With the game
 
-The portraits and boards were made for Murgulp and come along, and so do lines of our own, by another voice. With **Red Alert
+The portraits and boards were made for Omnomnibus and come along, and so do lines of our own, by another voice. With **Red Alert
 2 and Yuri's Revenge** on your computer you hear Yuri himself:
 
 **Drag the folder `Command & Conquer Red Alert II` onto the window.** In Steam: right-click the game, *Manage*, *Browse local
@@ -25,7 +25,7 @@ That takes a few seconds, and is needed once. The voices, the sounds and the mus
 stay ours: in the game everybody is a few dots high.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
-`%APPDATA%\Murgulp\ra2`, about 50 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed. To be rid
+`%APPDATA%\Omnomnibus\ra2`, about 50 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed. To be rid
 of them, delete that folder; the painted theme stays.
 
 - It needs Yuri's Revenge, not only Red Alert 2. Tried with that of Steam.

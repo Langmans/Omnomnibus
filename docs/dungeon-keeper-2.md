@@ -16,7 +16,7 @@ sees everything, and makes fun of who stands still. Who catches all four with on
 
 ## With the game
 
-The portraits and boards were made for Murgulp and come along, and so do lines and a disco of our own. With **Dungeon Keeper 2**
+The portraits and boards were made for Omnomnibus and come along, and so do lines and a disco of our own. With **Dungeon Keeper 2**
 on your computer you hear the game itself:
 
 **Drag the folder `Dungeon Keeper 2` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and then
@@ -26,7 +26,7 @@ That takes a second, and is needed once. The adviser, the creatures, the reaper,
 game's from then on, in the language you have the game in. The pictures stay ours.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
-`%APPDATA%\Murgulp\dk2`, 13 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them, delete that
+`%APPDATA%\Omnomnibus\dk2`, 13 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them, delete that
 folder; the painted theme stays.
 
 - Tried with that of Steam, in Dutch.

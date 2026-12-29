@@ -1,4 +1,4 @@
-# Murgulp Desktop
+# Omnomnibus
 
 You are a murloc in a maze. Swallow every coin, and stay out of the hands of the four who hunt you: after a
 big potion they flee, and you hunt them. The game of the World of Warcraft addon
@@ -8,8 +8,8 @@ big potion they flee, and you hunt them. The game of the World of Warcraft addon
 
 ## Install
 
-**Windows:** take the `-windows.zip` of the [newest release](https://github.com/Langmans/Murgulp-Desktop/releases/latest),
-unpack it and start `Murgulp.exe`. Windows does not know the program and may stop it: choose *More info*, then
+**Windows:** take the `-windows.zip` of the [newest release](https://github.com/Langmans/Omnomnibus/releases/latest),
+unpack it and start `Omnomnibus.exe`. Windows does not know the program and may stop it: choose *More info*, then
 *Run anyway*.
 
 **Mac and Linux:** install [LÖVE 11.5](https://love2d.org) and open the `.love` of the release with it. Only
@@ -77,5 +77,5 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 ## License
 
 The program is under the [MIT license](LICENSE). Pictures, sounds, music and fonts are under those of their makers,
-who are named in [Themes](docs/themes.md) and in the game itself. Murgulp is a fan's game, and no work of
+who are named in [Themes](docs/themes.md) and in the game itself. Omnomnibus is a fan's game, and no work of
 Blizzard Entertainment, Microsoft, 3D Realms or Electronic Arts.

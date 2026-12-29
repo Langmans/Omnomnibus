@@ -1,5 +1,5 @@
 -- The theme Red Alert 2: Yuri's Revenge. A mind reader among the soldiers of both sides. A
--- brain in a jar makes his thoughts theirs: who flees wears his purple. The pictures are painted for Murgulp, in
+-- brain in a jar makes his thoughts theirs: who flees wears his purple. The pictures are painted for Omnomnibus, in
 -- painted/yuri; with the game on the computer its voices, sounds and music are heard, as ra2.txt has them.
 
 local FOES = { warrior = "bruiser", rogue = "spider", hunter = "dog", mage = "squid" }
@@ -24,9 +24,9 @@ local THEME = {
     credits = {
         {
             what = "Painted portraits and boards, and the lines without the game",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The voice of those lines",

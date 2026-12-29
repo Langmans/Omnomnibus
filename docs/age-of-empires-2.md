@@ -16,7 +16,7 @@ with one relic sees something that does not belong in the Middle Ages.
 
 ## With the game
 
-The portraits, the village and the horn were made for Murgulp and come along. Without the game the other sounds and the
+The portraits, the village and the horn were made for Omnomnibus and come along. Without the game the other sounds and the
 music are those of the theme Dungeon Crawl. With **Age of Empires II: Definitive Edition** on your computer:
 
 **Drag the folder `AoE2DE` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and then go
@@ -27,10 +27,10 @@ game's from then on. The voices speak the language you installed the game in, th
 riders bring their horses, and only then the monk sings his *wololo*.
 
 Those files are Microsoft's, so they are not in this repository or in a release, and may not be handed on. The 82 files,
-31 MB, are kept in `%APPDATA%\Murgulp\aoe2`. Nothing is downloaded and nothing in the game's folder is changed. To be rid
+31 MB, are kept in `%APPDATA%\Omnomnibus\aoe2`. Nothing is downloaded and nothing in the game's folder is changed. To be rid
 of them, delete that folder; the painted theme stays.
 
-- While Steam is still downloading the game, it cannot be used yet; Murgulp says so.
+- While Steam is still downloading the game, it cannot be used yet; Omnomnibus says so.
 - The voices need Windows 10 or later, which has what unpacks them.
 - Only the Definitive Edition; the older ones keep their files in another way.
 

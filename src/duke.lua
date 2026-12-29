@@ -1,5 +1,5 @@
 -- The theme Duke Nukem 3D: a tough guy with sunglasses among aliens, who has something to say about everything. An atom
--- gives him power. The pictures are painted for Murgulp, in painted/duke; with the game on the computer Duke himself is
+-- gives him power. The pictures are painted for Omnomnibus, in painted/duke; with the game on the computer Duke himself is
 -- there with its aliens, and his own lines, its sounds and its music are heard, as duke3d.txt has them. Without it
 -- another voice says lines of our own.
 
@@ -59,9 +59,9 @@ local THEME = {
     credits = {
         {
             what = "Painted portraits and boards, and the lines without the game",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The voice of those lines",

@@ -8,7 +8,7 @@ client such as `_forever_`.
 
 ![The theme World of Warcraft](worldofwarcraft.jpg)
 
-That takes a second or two, and is needed once: the 176 files are kept in `%APPDATA%\Murgulp\art`. Nothing is
+That takes a second or two, and is needed once: the 176 files are kept in `%APPDATA%\Omnomnibus\art`. Nothing is
 downloaded and nothing in the game's folder is changed. Do not hand on the folder `art`. To be rid of the theme,
 delete it.
 

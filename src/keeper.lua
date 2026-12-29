@@ -1,5 +1,5 @@
 -- The theme Dungeon Keeper 2: an imp in its own cellar, among heroes who came for the gold. The heart of the dungeon wakes
--- the reaper for a while. The pictures are painted for Murgulp, in painted/keeper; with the game on the computer its
+-- the reaper for a while. The pictures are painted for Omnomnibus, in painted/keeper; with the game on the computer its
 -- adviser, creatures and music are heard, as dk2.txt has them. Without it other voices say lines of our own.
 
 local party = require("src.party")
@@ -65,9 +65,9 @@ local THEME = {
     credits = {
         {
             what = "Painted portraits and boards, the disco and the lines without the game",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The voices of those lines",

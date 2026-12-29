@@ -27,7 +27,7 @@ list. A language they have no letters for gets the plain ones.
 With the game on your computer, World of Warcraft, Diablo II and Duke Nukem 3D have the font of the game itself. The others,
 and those three without it, have a free one. All of these come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl)
 and are under the [SIL Open Font License](https://openfontlicense.org), which is next to each of them in
-[fonts/](https://github.com/Langmans/Murgulp-Desktop/tree/main/fonts).
+[fonts/](https://github.com/Langmans/Omnomnibus/tree/main/fonts).
 
 | Theme | Font |
 |---|---|
@@ -49,7 +49,7 @@ Lines of blue light, four jellyfish and a hungry yellow murloc.
 
 | What | By | License |
 |---|---|---|
-| [Pictures, music and the other sounds](https://github.com/Langmans/Murgulp) | Langmans, for Murgulp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Pictures, music and the other sounds](https://github.com/Langmans/Omnomnibus) | Langmans, for Omnomnibus | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [The sound of swallowing, made louder and mono](https://lpc.opengameart.org/content/pacman-clone-wakka-sound) | remaxim | [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
 ## Dungeon Crawl
@@ -82,7 +82,7 @@ A frog among a parrot, a penguin, a narwhal and a walrus, on the beach.
 | [Voices](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Water and bubbles](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Fanfare](https://opengameart.org/content/512-sound-effects-8-bit-style) | SubspaceAudio | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| [Music](https://github.com/Langmans/Murgulp) | Langmans, for Murgulp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Music](https://github.com/Langmans/Omnomnibus) | Langmans, for Omnomnibus | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The sounds of these three were made mono and equally loud, the pictures cut to size. The changed sound of swallowing in Arcade
 stays under CC-BY-SA 3.0, as its maker asks.
@@ -94,11 +94,11 @@ the game itself. It takes them out of your own installation: [how that goes](wor
 
 ![World of Warcraft](worldofwarcraft.jpg)
 
-Icons, stone and sounds are Blizzard Entertainment's, and do not come along with Murgulp.
+Icons, stone and sounds are Blizzard Entertainment's, and do not come along with Omnomnibus.
 
 ## Diablo II
 
-A cow in a gothic church, or in a field, hunted by eight heroes, and some surprises. Painted for Murgulp by Langmans;
+A cow in a gothic church, or in a field, hunted by eight heroes, and some surprises. Painted for Omnomnibus by Langmans;
 your own Diablo II: Resurrected adds its voices, sounds and music: [how that goes](diablo-2.md).
 
 ![Diablo II](diablo2.jpg)
@@ -106,7 +106,7 @@ your own Diablo II: Resurrected adds its voices, sounds and music: [how that goe
 ## Age of Empires II
 
 A monk among a knight, a scout, an archer and a foot soldier of four colours, and a relic that lets him sing. Painted for
-Murgulp by Langmans; your own Age of Empires II: Definitive Edition adds its portraits, stone, voices, sounds and music:
+Omnomnibus by Langmans; your own Age of Empires II: Definitive Edition adds its portraits, stone, voices, sounds and music:
 [how that goes](age-of-empires-2.md).
 
 ![Age of Empires II](aoe2.jpg)
@@ -114,7 +114,7 @@ Murgulp by Langmans; your own Age of Empires II: Definitive Edition adds its por
 ## Duke Nukem 3D
 
 Aliens in the city and in a club, bubble gum, and a hero who has something to say about everything. He swears. Painted for
-Murgulp by Langmans; your own Duke Nukem 3D adds its figures, Duke's lines, its sounds and music:
+Omnomnibus by Langmans; your own Duke Nukem 3D adds its figures, Duke's lines, its sounds and music:
 [how that goes](duke-nukem-3d.md).
 
 ![Duke Nukem 3D](duke.jpg)
@@ -122,13 +122,13 @@ Murgulp by Langmans; your own Duke Nukem 3D adds its figures, Duke's lines, its 
 ## Robot from the future
 
 A machine of steel in a city at night, hunted by the last people, who sees the maze as a machine does while a power cell works. All of
-it, the sounds and the music too, was made for Murgulp by Langmans: [more about it](robot.md).
+it, the sounds and the music too, was made for Omnomnibus by Langmans: [more about it](robot.md).
 
 ![Robot from the future](robot.jpg)
 
 ## Red Alert 2
 
-Yuri among the soldiers of both sides, and a brain in a jar that makes them his. Painted for Murgulp by Langmans; your own
+Yuri among the soldiers of both sides, and a brain in a jar that makes them his. Painted for Omnomnibus by Langmans; your own
 Yuri's Revenge adds its voices, sounds and music: [how that goes](red-alert-2.md).
 
 ![Red Alert 2](yuri.jpg)
@@ -136,7 +136,7 @@ Yuri's Revenge adds its voices, sounds and music: [how that goes](red-alert-2.md
 ## Dungeon Keeper 2
 
 An imp among the heroes who came for its gold, or its own creatures who want their wages, and a heart that makes it the reaper.
-Painted for Murgulp by Langmans; your own Dungeon Keeper 2 adds its adviser, creatures, sounds and music:
+Painted for Omnomnibus by Langmans; your own Dungeon Keeper 2 adds its adviser, creatures, sounds and music:
 [how that goes](dungeon-keeper-2.md).
 
 ![Dungeon Keeper 2](keeper.jpg)
@@ -144,7 +144,7 @@ Painted for Murgulp by Langmans; your own Dungeon Keeper 2 adds its adviser, cre
 ## Gorilla in the jungle
 
 A gorilla who wants his bananas back from a crocodile, a cobra, a wasp and a vulture, in the forest and in a mine. All of it, the
-sounds and the music too, was made for Murgulp by Langmans: [more about it](jungle.md).
+sounds and the music too, was made for Omnomnibus by Langmans: [more about it](jungle.md).
 
 ![Gorilla in the jungle](jungle.jpg)
 
@@ -154,8 +154,8 @@ sounds and the music too, was made for Murgulp by Langmans: [more about it](jung
 2. Put a picture in it, such as `murloc.png`, and [your sounds](#sounds-step-by-step).
 3. Start the game again, press **T** and choose it.
 
-A theme is a folder with pictures and sounds, in `%APPDATA%\Murgulp\packs`, or in `packs` when you play from
-the source. (Played from the source, or as a `.love`, the first is `%APPDATA%\LOVE\Murgulp\packs`.) Every
+A theme is a folder with pictures and sounds, in `%APPDATA%\Omnomnibus\packs`, or in `packs` when you play from
+the source. (Played from the source, or as a `.love`, the first is `%APPDATA%\LOVE\Omnomnibus\packs`.) Every
 file may be left out: a disc, or silence, takes its place.
 
 | File | What it is |
@@ -175,7 +175,7 @@ Pictures are square `.png` files, best 128 by 128 or larger, with a see-through 
 ### Sounds, step by step
 
 The themes that come along have most of these, to listen to and to begin from:
-[packs/dungeoncrawl](https://github.com/Langmans/Murgulp-Desktop/tree/main/packs/dungeoncrawl).
+[packs/dungeoncrawl](https://github.com/Langmans/Omnomnibus/tree/main/packs/dungeoncrawl).
 
 1. **Find or make a sound.** Free ones, under CC0: [OpenGameArt](https://opengameart.org) and
    [Freesound](https://freesound.org). Or say it yourself into a microphone.

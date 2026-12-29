@@ -1,4 +1,4 @@
-"""Makes what is handed out: Murgulp.love, and a zip with Murgulp.exe for Windows.
+"""Makes what is handed out: Omnomnibus.love, and a zip with Omnomnibus.exe for Windows.
 
     python tools/build.py 1.0.0      from the repository's root; the files come in build/
 
@@ -21,7 +21,7 @@ LOVE_SHA256 = "ba6e56be2685e53c817749c4a5007f51137136fe5a3ab64920508babc2e74369"
 OURS = ("main.lua", "conf.lua", "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "vorbis/", "src/", "locales/", "packs/", "painted/", "fonts/", "LICENSE")
 ADDON = ("Game/", "Locales/", "UI/", "tools/load.lua", "LICENSE")
 BUILD = pathlib.Path("build")
-ICON = pathlib.Path("tools/murgulp.ico")
+ICON = pathlib.Path("tools/omnomnibus.ico")
 
 
 def files(folder, wanted):
@@ -81,20 +81,20 @@ def main(version):
         love.unlink()
         sys.exit(f"This is not the LÖVE that was expected: {found}")
 
-    game = BUILD / f"Murgulp-{version}.love"
+    game = BUILD / f"Omnomnibus-{version}.love"
     with zipfile.ZipFile(game, "w", zipfile.ZIP_DEFLATED) as out:
         for name in files(".", OURS):
             out.write(name)
         for name in files("murgulp", ADDON):
             out.write(f"murgulp/{name}")
 
-    folder = f"Murgulp-{version}/"
-    program = BUILD / f"Murgulp-{version}-windows.zip"
+    folder = f"Omnomnibus-{version}/"
+    program = BUILD / f"Omnomnibus-{version}-windows.zip"
     with zipfile.ZipFile(love) as parts, zipfile.ZipFile(program, "w", zipfile.ZIP_DEFLATED) as out:
         for name in parts.namelist():
             base = name.rsplit("/", 1)[-1]
             if base == "love.exe":
-                out.writestr(folder + "Murgulp.exe", with_icon(parts.read(name), ICON.read_bytes()) + game.read_bytes())
+                out.writestr(folder + "Omnomnibus.exe", with_icon(parts.read(name), ICON.read_bytes()) + game.read_bytes())
             elif base.endswith(".dll"):
                 out.writestr(folder + base, parts.read(name))
             elif base == "license.txt":

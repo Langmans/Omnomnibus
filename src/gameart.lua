@@ -1,4 +1,4 @@
--- What the themes of other games than World of Warcraft share: pictures painted for Murgulp, and the voices, sounds
+-- What the themes of other games than World of Warcraft share: pictures painted for Omnomnibus, and the voices, sounds
 -- and music out of the player's own game, or a pack's sounds without that game. A theme answers what art.lua answers.
 
 local games = require("src.games")
@@ -13,10 +13,10 @@ local games = require("src.games")
 ---@field colors table<string, number[]> in place of the addon's
 ---@field kits table<number, string> what the addon's Voices calls a sound, by its kit there, and what it is here
 ---@field standIn table<string, string> what a pack calls it; a hunter's death is any "-death" that is not here
----@field made table<string, number> the sounds made for Murgulp, in painted/ too, and how many there are of each
+---@field made table<string, number> the sounds made for Omnomnibus, in painted/ too, and how many there are of each
 ---@field ink Ink the colours of those letters
 ---@field letters string? the font in fonts/, for who does not have the game's
----@field tune string? music made for Murgulp, for who does not have the game
+---@field tune string? music made for Omnomnibus, for who does not have the game
 ---@field Voice fun(who: string, what: string): string the sound of somebody
 ---@field Playable fun(data: string): string, string a sound of the game as LÖVE reads it, and a name for it
 ---@field unpack string? the thread that does the same for the next track, when it takes long
@@ -167,7 +167,7 @@ return function(love, list, open, pack, theme)
         if file and sources[file] == nil then sources[file] = Source(open(file), "static") or false end
         local source = file and sources[file]
         if not source then
-            -- One that was made for Murgulp, or else the pack's.
+            -- One that was made for Omnomnibus, or else the pack's.
             local count = theme.made[sound]
             local mine = count and ("%s%s-%d.ogg"):format(folder, sound, math.random(count))
             if mine and not sources[mine] then sources[mine] = love.audio.newSource(mine, "static") end

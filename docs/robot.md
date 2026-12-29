@@ -1,7 +1,7 @@
 # The robot from the future
 
 You are a machine of steel from the future, in a city at night, and the last people hunt you. **T** has it in the list of
-[themes](themes.md). There is no game of it: everything was made for Murgulp and comes along.
+[themes](themes.md). There is no game of it: everything was made for Omnomnibus and comes along.
 
 ![The ruins, the maze as the machine sees it, and the factory](robot.jpg)
 

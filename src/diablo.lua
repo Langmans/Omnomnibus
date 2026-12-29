@@ -109,9 +109,9 @@ local THEME = {
     credits = {
         {
             what = "Portraits, church and field",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The cow, without the game",

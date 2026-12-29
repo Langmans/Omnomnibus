@@ -1,5 +1,5 @@
 -- The theme of the jungle, by itself: there is no game of it. A gorilla wants his bananas back from the crocodiles. A barrel
--- to throw makes them run. Everything is made for Murgulp, in painted/jungle.
+-- to throw makes them run. Everything is made for Omnomnibus, in painted/jungle.
 
 local party = require("src.party")
 
@@ -49,9 +49,9 @@ local THEME = {
     credits = {
         {
             what = "Painted animals and jungle, sounds and music",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
     },
     heroes = HEROES,

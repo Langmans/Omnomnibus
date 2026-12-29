@@ -20,7 +20,7 @@ Duke only swears when it is done.
 
 ## With the game
 
-The portraits, the street and the club were made for Murgulp and come along, and so do lines of our own, by another voice.
+The portraits, the street and the club were made for Omnomnibus and come along, and so do lines of our own, by another voice.
 The hero there is a tough guy, but not Duke. With **Duke Nukem 3D** on your computer you are Duke himself:
 
 **Drag the folder `Duke Nukem 3D` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and
@@ -30,7 +30,7 @@ That takes a second, and is needed once. The figures, the street, the sounds, th
 the game's from then on. The club and who dances there stay ours.
 
 Those files are not ours to give, so they are not in this repository or in a release, and may not be handed on. They are kept
-in `%APPDATA%\Murgulp\duke3d`, 20 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them,
+in `%APPDATA%\Omnomnibus\duke3d`, 20 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them,
 delete that folder; the painted theme stays.
 
 - Tried with the *Megaton Edition* of Steam. Another one works when `DUKE3D.GRP` is in its folder and has the files of the

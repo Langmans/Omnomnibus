@@ -3,7 +3,7 @@
     <python of the model> tools/voices.py <folder of the model> [themes]
 
 The model is Kokoro (https://github.com/thewh1teagle/kokoro-onnx, Apache 2.0) with its own voices: nobody who exists.
-The words are Murgulp's own. A line gets lower by being played slower, so it is spoken faster first.
+The words are Omnomnibus's own. A line gets lower by being played slower, so it is spoken faster first.
 """
 
 import pathlib

@@ -2,7 +2,7 @@
 -- stylua: ignore start
 return {
     BAR = "Pijltjes W A S D|bewegen  P|pauze  Tab|demo  1 2 3 4|moeilijkheid  T|thema  H|uitleg  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
-    WELCOME = "Mrglglgl! Welkom bij Murgulp",
+    WELCOME = "Mrglglgl! Welkom bij Omnomnibus",
     STORY = "Je bent een murloc in een doolhof. Slurp alles op, en blijf uit de handen van de vier die op je jagen.",
     COINS = "10 punten per stuk. Heb je ze allemaal, dan begint het volgende level.",
     POTION = "Geeft je een bubbel. Een paar tellen vluchten ze, en kun jij hen pakken.",

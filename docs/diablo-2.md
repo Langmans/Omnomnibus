@@ -25,7 +25,7 @@ That takes some three seconds, and is needed once. The heroes and the cows then 
 music, the gold, the leg and the third board are the game's.
 
 Those files are Blizzard's, so they are not in this repository or in a release, and may not be handed on. The 151
-files, 64 MB, are kept in `%APPDATA%\Murgulp\diablo2`. Nothing is downloaded and nothing in the game's folder is
+files, 64 MB, are kept in `%APPDATA%\Omnomnibus\diablo2`. Nothing is downloaded and nothing in the game's folder is
 changed. To be rid of them, delete that folder; the painted theme stays.
 
 The Diablo II of before Resurrected keeps its files in another way, and cannot be used.

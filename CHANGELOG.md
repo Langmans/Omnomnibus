@@ -2,6 +2,8 @@
 
 ## 0.9.0
 
+- The game is called Omnomnibus now, so that nobody takes it for the World of Warcraft addon Murgulp. Your scores, settings
+  and what came from your games move along by themselves.
 - Every theme has letters of its own, with a shadow and its own colours. World of Warcraft, Diablo II and Duke Nukem 3D have those
   of the game itself: drag its folder onto the window once more for them.
 - The line at the top has pictures: a coin and your score, a crown and the best one, and a face for every life.

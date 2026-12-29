@@ -2,7 +2,7 @@
 -- stylua: ignore start
 return {
     BAR = "Pfeile W A S D|bewegen  P|Pause  Tab|Demo  1 2 3 4|Schwierigkeit  T|Thema  H|Hilfe  F11|Vollbild  Esc|Ende  L|Aussehen  B|Spielfeld  F|Jäger  M|Ton  N|Musik",
-    WELCOME = "Mrglglgl! Willkommen bei Murgulp",
+    WELCOME = "Mrglglgl! Willkommen bei Omnomnibus",
     STORY = "Du bist ein Murloc in einem Labyrinth. Schlürfe alles auf, und lass dich von den vier Jägern nicht erwischen.",
     COINS = "Je 10 Punkte. Hast du alle, beginnt das nächste Level.",
     POTION = "Gibt dir eine Blase. Ein paar Sekunden lang fliehen sie, und du kannst sie fangen.",

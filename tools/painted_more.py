@@ -287,7 +287,7 @@ def icon(image):
         data = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, len(colours), 0, 0, 0, 0) + colours + bits
         heads += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), at + len(pictures))
         pictures += data
-    pathlib.Path("tools/murgulp.ico").write_bytes(struct.pack("<HHH", 0, 1, len(ICON_SIZES)) + heads + pictures)
+    pathlib.Path("tools/omnomnibus.ico").write_bytes(struct.pack("<HHH", 0, 1, len(ICON_SIZES)) + heads + pictures)
 
 
 def is_stone(name):

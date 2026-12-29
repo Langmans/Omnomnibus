@@ -1,5 +1,5 @@
 -- The theme Age of Empires II: a monk among the soldiers of four players. A relic lets him sing, and whoever hears it
--- wants to be his. The portraits and the village are painted for Murgulp, in painted/aoe2; with the game on the
+-- wants to be his. The portraits and the village are painted for Omnomnibus, in painted/aoe2; with the game on the
 -- computer its own portraits, stone, sounds and music take their place, as aoe2.txt has them.
 
 local games = require("src.games")
@@ -97,9 +97,9 @@ local THEME = {
     credits = {
         {
             what = "Painted portraits and village, and the horn",
-            by = "Langmans, for Murgulp",
+            by = "Langmans, for Omnomnibus",
             license = "MIT",
-            link = "https://github.com/Langmans/Murgulp-Desktop",
+            link = "https://github.com/Langmans/Omnomnibus",
         },
         {
             what = "The game's portraits, stone, sounds and music",
