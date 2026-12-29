@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The four hunters of World of Warcraft are always of four different races.
+
 ## 0.5.2
 
 - In the church of Diablo II a shrine takes the place of the leg, with a sound of its own. Drag the folder of Diablo II
