@@ -14,6 +14,7 @@ local games = require("src.games")
 ---@field kits table<number, string> what the addon's Voices calls a sound, by its kit there, and what it is here
 ---@field standIn table<string, string> what a pack calls it; a hunter's death is any "-death" that is not here
 ---@field made table<string, number> the sounds made for Murgulp, in painted/ too, and how many there are of each
+---@field tune string? music made for Murgulp, for who does not have the game
 ---@field Voice fun(who: string, what: string): string the sound of somebody
 ---@field Playable fun(data: string): string, string a sound of the game as LÖVE reads it, and a name for it
 ---@field unpack string? the thread that does the same for the next track, when it takes long
@@ -79,7 +80,7 @@ return function(love, list, open, pack, theme)
     ---Whether the game's own files are there.
     ---@return boolean
     function art.Taken()
-        return open(own.sounds.coin[1]) ~= nil
+        return own.sounds.coin ~= nil and open(own.sounds.coin[1]) ~= nil
     end
     art.Complete = art.Taken
 
@@ -99,6 +100,33 @@ return function(love, list, open, pack, theme)
             images[file]:setWrap(wrap, wrap)
         end
         return images[file]
+    end
+
+    ---A colour with another over it, as light as it was.
+    ---@param color number[]
+    ---@param share number how much of it, from 0 to 1
+    ---@return number r
+    ---@return number g
+    ---@return number b
+    function own.Over(r, green, b, color, share)
+        local light = (r + green + b) / 3 * 1.5
+        return r + (light * color[1] - r) * share,
+            green + (light * color[2] - green) * share,
+            b + (light * color[3] - b) * share
+    end
+
+    ---A painted picture with a colour over it.
+    ---@param file string
+    ---@param color number[]
+    ---@param share number how much of it, from 0 to 1
+    ---@return table image
+    function own.Tinted(file, color, share)
+        local pixels = love.image.newImageData(folder .. file)
+        pixels:mapPixel(function(_, _, r, green, b, a)
+            r, green, b = own.Over(r, green, b, color, share)
+            return r, green, b, a
+        end)
+        return love.graphics.newImage(pixels, { mipmaps = true })
     end
 
     ---@param data string?
@@ -152,6 +180,7 @@ return function(love, list, open, pack, theme)
     local function Track()
         -- The one that was played last waits at the end of the list.
         local tracks = own.tracks
+        if not tracks[1] then return end
         local file = table.remove(tracks, math.random(#tracks - 1))
         tracks[#tracks + 1] = file
         return open(file)
@@ -174,7 +203,8 @@ return function(love, list, open, pack, theme)
             ahead = love.thread.newChannel()
             love.thread.newThread(theme.unpack):start(data, ahead)
         end
-        return source or pack and pack.Music()
+        if source or not theme.tune then return source or pack and pack.Music() end
+        return love.audio.newSource(folder .. theme.tune, "stream")
     end
 
     return art, own

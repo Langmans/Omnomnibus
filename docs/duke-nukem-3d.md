@@ -1,0 +1,45 @@
+# Duke Nukem 3D
+
+You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
+
+![The city with the game's own figures, the club, and money for who catches all four](duke.jpg)
+
+You eat bubble gum. The big potion is an atom, and as long as it works the aliens run. Duke has something to say about all
+of it, and gets impatient when nothing happens. **He swears, a lot.** Who catches all four with one atom gets paid.
+
+| Key | |
+|---|---|
+| F | who hunts you: a pig cop, a lizard, a crocodile and a brain, or a battlelord, a drone, slime and an alien queen |
+| B | the board: the street, the club, or plain |
+| L | portraits or discs |
+| M | the sounds, and so what Duke says |
+
+## With the game
+
+The portraits, the street and the club were made for Murgulp and come along, and so do lines of our own, by another voice.
+The hero there is a tough guy, but not Duke. With **Duke Nukem 3D** on your computer you are Duke himself:
+
+**Drag the folder `Duke Nukem 3D` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and
+then go up until you see that folder.
+
+That takes a second, and is needed once. The figures, the street, the sounds, the music and over fifty lines of Duke are
+the game's from then on. The club and who dances there stay ours.
+
+Those files are not ours to give, so they are not in this repository or in a release, and may not be handed on. They are kept
+in `%APPDATA%\Murgulp\duke3d`, 20 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them,
+delete that folder; the painted theme stays.
+
+- Tried with the *Megaton Edition* of Steam. Another one works when `DUKE3D.GRP` is in its folder and has the files of the
+  Atomic Edition. Its music is only there when it has it as `music/*.ogg`; else that of the theme Dungeon Crawl is played.
+
+## How it was made
+
+What each sound of the game says is in the [sound list](https://infosuite.duke4.net/index.php?page=references_sound_list) of
+the Duke Nukem 3D Informational Suite. How its package and pictures are built is described by the ModdingWiki:
+[GRP](https://moddingwiki.shikadi.net/wiki/GRP_Format), [ART](https://moddingwiki.shikadi.net/wiki/ART_Format_(Build)),
+[VOC](https://moddingwiki.shikadi.net/wiki/VOC_Format).
+
+The painted pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache
+2.0 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines
+without the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0, with a voice of its own:
+[tools/voices.py](../tools/voices.py). No picture or sound of the game went into them.

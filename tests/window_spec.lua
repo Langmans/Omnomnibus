@@ -1,7 +1,7 @@
 -- The game in its window, on a stand-in for LÖVE.
 
 local LISTS = {}
-for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt" }) do
+for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt" }) do
     local file = assert(io.open(name))
     LISTS[name] = file:read("*a")
     file:close()
@@ -88,6 +88,9 @@ local function FakeLove(files)
         draw = function(image)
             love.images[#love.images + 1] = image.data
         end,
+        transformPoint = function(x, y)
+            return x, y
+        end,
         translate = function(x, y)
             love.moves[#love.moves + 1] = { x, y }
         end,
@@ -125,9 +128,16 @@ local function FakeLove(files)
             -- One number for a side, a text for the bytes of a picture.
             if type(width) == "string" then
                 if width == "rubbish" then error("not a picture") end
-                return { data = width }
+                local file = { data = width }
+                function file:mapPixel(change)
+                    self.data = width .. (" %.2f %.2f %.2f"):format(change(0, 0, 1, 1, 1, 1))
+                end
+                return file
             end
             local data = { width = width, height = height, pixels = {} }
+            function data.getPixel()
+                return 1, 0.5, 0.25, 1
+            end
             function data.getWidth()
                 return width
             end
@@ -1254,7 +1264,9 @@ describe("the theme Diablo II", function()
         run(love, 0.1)
         package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
         assert.is_true(love.says("Diablo II"))
-        assert.is_true(love.says("Have WoW: Forever / Age of Empires II: DE? Drag"))
+        assert.is_true(
+            love.says("Have WoW: Forever / Age of Empires II: DE / Duke Nukem 3D / Red Alert 2: Yuri's Revenge? Drag")
+        )
         assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
         love.quit()
         assert.is_truthy(love.files["settings.txt"]:find("theme diablo2", 1, true))
@@ -1439,8 +1451,8 @@ describe("the theme Age of Empires II", function()
     end)
 
     it("is not taken while Steam is still downloading it", function()
-        local kept = package.loaded["src.pck"]
-        package.loaded["src.pck"], package.loaded["src.take"] =
+        local kept = package.loaded["src.steam"]
+        package.loaded["src.steam"], package.loaded["src.take"] =
             function()
                 return nil, "busy"
             end, nil
@@ -1448,7 +1460,320 @@ describe("the theme Age of Empires II", function()
         love.directorydropped("C:\\Steam\\steamapps\\common\\AoE2DE")
         love.draw()
         run(love, 0.1)
-        package.loaded["src.pck"], package.loaded["src.take"] = kept, nil
+        package.loaded["src.steam"], package.loaded["src.take"] = kept, nil
         assert.is_true(love.says("still being downloaded"))
+    end)
+end)
+
+describe("the themes with an old game", function()
+    ---As they are kept after the game was dragged onto the window.
+    local function taken(list, folder, settings)
+        local files = { ["settings.txt"] = settings or "" }
+        for name in LISTS[list]:gsub("#[^\n]*", ""):gmatch("%S+/%S+") do
+            -- A picture: its sizes, and its colours.
+            local data = name:find("/tile/") and "\64\0\64\0" .. ("rgba"):rep(64 * 64) or name
+            files[folder .. "/" .. name:gsub("/", "-")] = data
+        end
+        return files
+    end
+
+    -- What makes a sound of the game playable says which it was.
+    before_each(function()
+        package.loaded["src.oldsound"] = function(data)
+            if data == "rubbish" then error("no sound") end
+            return data, "sound.wav"
+        end
+        package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil
+    end)
+    after_each(function()
+        package.loaded["src.oldsound"], package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil, nil
+    end)
+
+    local love
+    ---@param list string
+    ---@param sound string of the list
+    ---@return number count of how often it was heard
+    local function heard(list, sound)
+        local line, count = LISTS[list]:match("\nsound " .. sound .. " ([^\n]+)") .. " ", 0
+        for _, played in ipairs(love.played) do
+            if line:find(played .. " ", 1, true) then count = count + 1 end
+        end
+        return count
+    end
+    local function drew(pattern)
+        for _, image in ipairs(love.images) do
+            if type(image) == "string" and image:find(pattern, 1, true) then return true end
+        end
+        return false
+    end
+
+    local function game(state, more)
+        local one = {
+            level = 1,
+            shield = 0,
+            hunters = {},
+            player = {},
+            machine = { time = 0 },
+            State = function()
+                return state
+            end,
+            Where = function()
+                return 5, 5
+            end,
+        }
+        for key, value in pairs(more or {}) do
+            one[key] = value
+        end
+        return one
+    end
+    local screen = {
+        Frame = function()
+            return 1, 0, 0, 400, 500
+        end,
+        Text = function(text)
+            love.texts[#love.texts + 1] = text
+        end,
+    }
+
+    ---A theme by itself, with its game or without.
+    local function theme(module, list, folder)
+        love = FakeLove({})
+        local addon = LoadAddon()
+        addon.db = { profile = { board = "blackfathom", sounds = true } }
+        local files = folder and taken(list, folder) or {}
+        return require(module)(love, LISTS[list], function(name)
+            return folder and files[folder .. "/" .. name:gsub("/", "-")]
+        end, addon),
+            addon
+    end
+
+    local function catch(art, count)
+        art.OnEvent("shield")
+        for _ = 1, count do
+            art.OnEvent("slay")
+        end
+    end
+
+    for name, says in pairs({ duke = "Come get some!", yuri = "Your mind is open.", robot = "UNIT 01 ONLINE" }) do
+        it("are there without a game, painted, with lines of their own: " .. name, function()
+            love = start({ ["settings.txt"] = "theme " .. name })
+            run(love, 0.1)
+            assert.is_true(love.says(says))
+            assert.is_true(drew("painted/" .. name .. "/hero"))
+            assert.is_truthy(love.played[1]:find("painted/" .. name .. "/level-", 1, true))
+        end)
+
+        it("have every picture and sound that was made for them: " .. name, function()
+            local art = start({ ["settings.txt"] = "theme " .. name }) and nil
+            local module = name == "duke" and "duke3d.txt" or name == "yuri" and "ra2.txt" or nil
+            if module then
+                art = theme("src." .. name, module)
+            else
+                love = FakeLove({})
+                local addon = LoadAddon()
+                addon.db = { profile = { board = "blackfathom", sounds = true } }
+                art = require("src.robot")(love, addon)
+            end
+            -- Every one is a file, whichever of them comes.
+            for _ = 1, 40 do
+                for kit in pairs({
+                    [416] = 1,
+                    [417] = 1,
+                    [414] = 1,
+                    [420] = 1,
+                    [1489] = 1,
+                    [878] = 1,
+                    [888] = 1,
+                    [120] = 1,
+                }) do
+                    art.Play(kit)
+                end
+                art.OnEvent("over")
+                catch(art, 4)
+                for _, cast in ipairs({ art.voices.RACES, art.voices.CREATURES }) do
+                    for _, voice in pairs(cast) do
+                        voice = voice[1] or voice
+                        for _, what in ipairs({ "laugh", "chicken", "rude", "death" }) do
+                            art.Play(voice[what])
+                        end
+                    end
+                end
+            end
+            local faces = { "murloc", "coin", "big" }
+            for race in pairs(art.voices.RACES) do
+                faces[#faces + 1] = race .. "1"
+            end
+            for _, creature in pairs(art.voices.CREATURES) do
+                faces[#faces + 1] = creature.name
+            end
+            local files = {}
+            for _, face in ipairs(faces) do
+                files[assert(art.Icon(face), face).data] = true
+            end
+            for _, board in ipairs({ "blackfathom", "sunkentemple" }) do
+                assert.is_true(art.HasBoard(board))
+                files[art.Board(board, 1).data], files[art.Board(board, 2).data] = true, true
+            end
+            for _, played in ipairs(love.played) do
+                files[played] = true
+            end
+            for file in pairs(files) do
+                local there = io.open(file, "rb")
+                assert.is_truthy(there, file)
+                there:close()
+            end
+        end)
+    end
+
+    describe("Duke Nukem 3D", function()
+        it("has the game's figures, stone, sounds and music", function()
+            love = start(taken("duke3d.txt", "duke3d", "theme duke"))
+            run(love, 0.1)
+            assert.is_true(drew("portrait 1.00 0.50 0.25"))
+            for _, name in ipairs({ "hero", "street", "pig", "atom" }) do
+                assert.is_false(drew("painted/duke/" .. name), name)
+            end
+            assert.are.equal(1, heard("duke3d.txt", "level"))
+            assert.is_truthy(love.music.data:find("^music/"))
+        end)
+
+        it("does without files that are damaged", function()
+            local files = taken("duke3d.txt", "duke3d", "theme duke")
+            for name in pairs(files) do
+                if name:find("^duke3d/") then files[name] = "rubbish" end
+            end
+            love = start(files)
+            run(love, 0.1)
+            assert.is_true(drew("painted/duke/hero"))
+            assert.is_true(drew("painted/duke/street"))
+            assert.is_truthy(love.played[1]:find("painted/duke/level-", 1, true))
+        end)
+
+        it("lets him say one thing at a time, and swear when he was caught", function()
+            local art = theme("src.duke", "duke3d.txt", "duke3d")
+            local first = art.Play(417)
+            art.Play(1489)
+            assert.is_true(first.isPlaying())
+            art.Play(414)
+            assert.is_false(first.isPlaying())
+            art.OnEvent("death")
+            art.Watch(game("dying"))
+            assert.are.equal(0, heard("duke3d.txt", "damn"))
+            love.time = 1
+            art.Watch(game("dying"))
+            art.Watch(game("dying"))
+            assert.are.equal(1, heard("duke3d.txt", "damn"))
+        end)
+
+        it("has the light of the atom on who flees, of the game or painted", function()
+            local art = theme("src.duke", "duke3d.txt", "duke3d")
+            assert.is_truthy(art.Icon("converted-pig1").data:find("portrait", 1, true))
+            assert.are_not.equal(art.Icon("pig1").data, art.Icon("converted-pig1").data)
+            art = theme("src.duke", "duke3d.txt")
+            assert.is_truthy(art.Icon("converted-ogre").data:find("painted/duke/ogre.png 0.58", 1, true))
+        end)
+
+        it("does not let him be quiet for long, unless nobody is there", function()
+            local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
+            love.time = 8
+            art.Watch(game("playing"))
+            assert.are.equal(0, #love.played)
+            love.time = 10
+            love.away = true
+            art.Watch(game("playing"))
+            assert.are.equal(0, #love.played)
+            love.away = false
+            addon.db.profile.sounds = false
+            art.Watch(game("playing"))
+            assert.are.equal(0, #love.played)
+            addon.db.profile.sounds = true
+            art.Watch(game("playing"))
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("duke3d.txt", "idle"))
+            love.time = 30
+            art.Watch(game("over"))
+            assert.are.equal(1, #love.played)
+        end)
+
+        it("has a club where people dance", function()
+            local art, addon = theme("src.duke", "duke3d.txt")
+            art.PaintBoard(game("playing"), 20)
+            assert.is_false(drew("dancer"))
+            addon.db.profile.board = "sunkentemple"
+            art.PaintBoard(game("playing"), 20)
+            assert.is_true(drew("dancer.png") and drew("dancer2.png") and drew("dancer3.png"))
+            art.Play(416)
+            assert.is_truthy(love.played[1]:find("club", 1, true))
+        end)
+
+        it("rains money on who catches all four with one atom", function()
+            local art = theme("src.duke", "duke3d.txt", "duke3d")
+            catch(art, 3)
+            assert.are.equal("", art.Message(game("playing"), ""))
+            catch(art, 4)
+            assert.are.equal(1, heard("duke3d.txt", "king"))
+            assert.are.equal("Hail to the king, baby!", art.Message(game("playing"), ""))
+            -- The joke about the last one does not come through it.
+            assert.is_nil(art.Play(414))
+            local moves = #love.moves
+            art.PaintOver(screen)
+            assert.is_true(#love.moves > moves)
+            love.time = 9
+            assert.are.equal("", art.Message(game("playing"), ""))
+        end)
+    end)
+
+    describe("Red Alert 2", function()
+        it("has the game's voices and music", function()
+            love = start(taken("ra2.txt", "ra2", "theme yuri"))
+            run(love, 0.1)
+            assert.are.equal(1, heard("ra2.txt", "level"))
+            assert.is_truthy(love.music.data:lower():find("%.wav$"))
+            assert.are.equal(1, love.threads)
+        end)
+
+        it("gives who obeys his colour, and has a wave for who takes all four", function()
+            local art = theme("src.yuri", "ra2.txt", "ra2")
+            assert.is_truthy(art.Icon("converted-tesla1").data:find("painted/yuri/tesla.png 1.05 0.62 1.30", 1, true))
+            art.PaintBoard(game("playing"), 20)
+            catch(art, 4)
+            assert.are.equal(1, heard("ra2.txt", "prime"))
+            assert.are.equal("Yuri is master!", art.Message(game("playing"), ""))
+            love.time = 0.5
+            art.PaintBoard(game("playing"), 20)
+        end)
+    end)
+
+    describe("the robot", function()
+        local art
+        before_each(function()
+            love = FakeLove({})
+            local addon = LoadAddon()
+            addon.db = { profile = { board = "blackfathom", sounds = true } }
+            art = require("src.robot")(love, addon)
+        end)
+
+        it("says it will be back, after it was caught", function()
+            assert.are.equal("UNIT 01 ONLINE", art.Message(game("ready"), "Mrglglgl!"))
+            art.OnEvent("death")
+            assert.are.equal("I'll be back.", art.Message(game("ready"), "Mrglglgl!"))
+            assert.are.equal("Paused", art.Message(game("ready", { paused = true }), "Paused"))
+            art.OnEvent("level")
+            assert.are.equal("UNIT 02 ONLINE", art.Message(game("ready", { level = 2 }), "Mrglglgl!"))
+        end)
+
+        it("sees as a machine while the cell works", function()
+            local fleeing = { machine = { name = "fleeing" } }
+            art.PaintOver(screen, game("playing"))
+            assert.are.equal(0, #love.texts)
+            local one = game("playing", { shield = 4.25, hunters = { fleeing, { machine = { name = "chasing" } } } })
+            art.PaintBoard(one, 20)
+            art.PaintOver(screen, one)
+            assert.is_true(love.says("TARGETS 1") and love.says("POWER 04."))
+        end)
+
+        it("has its own music", function()
+            assert.are.equal("painted/robot/night.ogg", art.Music().data)
+        end)
     end)
 end)

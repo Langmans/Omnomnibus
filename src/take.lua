@@ -29,7 +29,7 @@ return function(love, game, wanted, folder, List, Save)
 
     local extract, problem
     if game.program then
-        extract, problem = require("src.pck")(game.program, game.manifest, Read, List)
+        extract, problem = require("src.steam")(game.program, game.manifest, Read, List, game.roots)
     end
     for _, product in ipairs(game.products or {}) do
         extract, problem = require("src.casc")(product, Read, List, Inflate, Md5)

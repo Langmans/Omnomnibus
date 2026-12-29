@@ -40,6 +40,12 @@ Windows; the welcome has them all to choose from.
 
 ![The theme Age of Empires II](docs/aoe2.jpg)
 
+![The theme Duke Nukem 3D](docs/duke.jpg)
+
+![The theme Robot from the future](docs/robot.jpg)
+
+![The theme Red Alert 2](docs/yuri.jpg)
+
 ![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
@@ -52,6 +58,11 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
   drags its folder onto the window for the sounds.
 - [Age of Empires II](docs/age-of-empires-2.md): a monk who sings his enemies over to his side. Painted, and with the
   game's own portraits and sounds for whoever drags its folder onto the window.
+- [Duke Nukem 3D](docs/duke-nukem-3d.md): aliens in the city, a club where people dance, and a hero who swears about all of
+  it. With the game he is Duke himself.
+- [Robot from the future](docs/robot.md): steel, red eyes and the last people. All our own, there is no game of it.
+- [Red Alert 2: Yuri's Revenge](docs/red-alert-2.md): a brain in a jar gives you the minds of who hunts you. Painted, and with
+  the game's own voices and music for whoever has it.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.
@@ -60,4 +71,4 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 
 The program is under the [MIT license](LICENSE). Pictures, sounds and music are under those of their makers,
 who are named in [Themes](docs/themes.md) and in the game itself. Murgulp is a fan's game, and no work of
-Blizzard Entertainment or Microsoft.
+Blizzard Entertainment, Microsoft, 3D Realms or Electronic Arts.

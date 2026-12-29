@@ -18,7 +18,7 @@ informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Murgul
   F11                   volledig scherm
   Esc                   stoppen
 
-Heb je WoW: Forever, Diablo II: Resurrected of Age of Empires II: Definitive Edition? Sleep de map van dat
-spel op het venster, en de stemmen, geluiden en muziek ervan doen hier ook mee.
+Heb je WoW: Forever, Diablo II: Resurrected, Age of Empires II: Definitive Edition, Duke Nukem 3D of Red Alert 2:
+Yuri's Revenge? Sleep de map van dat spel op het venster, en de stemmen, geluiden en muziek ervan doen hier ook mee.
 
 De beste scores staan in %APPDATA%\Murgulp.

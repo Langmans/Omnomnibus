@@ -5,6 +5,7 @@
 ---@field products string[]? of Blizzard's: what .build.info calls it; "" when it leaves that open
 ---@field program string? of Steam's: a file that only this game has
 ---@field manifest string? of Steam's: what Steam keeps of it, from the game's folder
+---@field roots string[]? where in its folder the game can be
 ---@field list string the file with what to take
 ---@field folder string where that is kept, next to the saved scores
 ---@field module string makes the theme
@@ -26,6 +27,24 @@ local games = {
         list = "aoe2.txt",
         folder = "aoe2",
         module = "src.aoe2",
+    },
+    {
+        title = "Duke Nukem 3D",
+        program = "duke3d.grp",
+        manifest = "../../appmanifest_225140.acf",
+        -- Steam's has it in a folder, others do not.
+        roots = { "gameroot/", "" },
+        list = "duke3d.txt",
+        folder = "duke3d",
+        module = "src.duke",
+    },
+    {
+        title = "Red Alert 2: Yuri's Revenge",
+        program = "gamemd.exe",
+        manifest = "../../appmanifest_2229850.acf",
+        list = "ra2.txt",
+        folder = "ra2",
+        module = "src.yuri",
     },
 }
 

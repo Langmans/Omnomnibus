@@ -183,12 +183,7 @@ return function(love, list, open, Addon, pack)
     local function Painting(who, color)
         local file = (PAINTED[who] or who) .. ".png"
         if not color then return own.Painted(file, "clamp") end
-        return Round(love.image.newImageData("painted/aoe2/" .. file), function(r, green, b)
-            local light = (r + green + b) / 3 * 1.5
-            return r + (light * color[1] - r) * TINT,
-                green + (light * color[2] - green) * TINT,
-                b + (light * color[3] - b) * TINT
-        end)
+        return own.Tinted(file, color, TINT)
     end
 
     ---@param who string

@@ -66,6 +66,9 @@ for i, game in ipairs(games.list) do
     ofGames[i] = MakeArt(game)
 end
 
+-- The themes that are of no game.
+local originals = { require("src.robot")(love, Addon) }
+
 ---@param method string "Taken" or "Complete"
 ---@return number count of the games of which the files are there
 local function Count(method)
@@ -101,6 +104,9 @@ local function ListArts()
     if #arts == 0 then arts[1] = setmetatable({ title = "Plain discs", credits = {} }, { __index = ofGames[1] }) end
     for _, art in ipairs(ofGames) do
         if art.Ready() and not art.Taken() then arts[#arts + 1] = art end
+    end
+    for _, art in ipairs(originals) do
+        arts[#arts + 1] = art
     end
 end
 ListArts()

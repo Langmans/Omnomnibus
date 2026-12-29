@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+- A new theme, Duke Nukem 3D: aliens in the city, a club, and a hero who swears about all of it. Painted, with lines of our own;
+  drag the folder of the game onto the window and he is Duke himself, with his own lines, the aliens, the sounds and the music.
+- A new theme, Robot from the future: all our own, with a maze as a machine sees it.
+- A new theme, Red Alert 2: Yuri's Revenge: a brain in a jar gives you the minds of who hunts you. Painted, and with the game's own
+  voices, sounds and music when you drag its folder onto the window.
+
 ## 0.6.0
 
 - A new theme, Age of Empires II: a monk with relics, among the soldiers of four players. Painted, and with the portraits,

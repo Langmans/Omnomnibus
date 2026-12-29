@@ -1,0 +1,13 @@
+{
+    "seconds": 2.0,
+    "tries": 3,
+    "end": "Game sound effect, one single short sound, clean and dry, starts at once, no music, no voice.",
+    "sounds": {
+        "machine": { "prompt": "A heavy industrial servo motor of a big robot arm, a rising mechanical whirr that stops with a metal clank." },
+        "machine-death": { "prompt": "A machine breaks: a burst of electric sparks, falling metal parts, an electric motor winding down." },
+        "charge": { "prompt": "A big electric generator powers up, a deep hum that rises quickly and stays." },
+        "extraLife": { "prompt": "Two short soft electronic beeps, rising, as of a computer that has started." },
+        "coin": { "prompt": "One small steel nut drops on a steel plate, a short bright clink." },
+        "step": { "prompt": "One heavy metal footstep on concrete, a dull steel thud." }
+    }
+}

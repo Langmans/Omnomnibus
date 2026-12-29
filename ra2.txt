@@ -1,0 +1,32 @@
+# What the theme Red Alert 2: Yuri's Revenge takes out of the game on this computer: sounds in its packages by their
+# name there, which begins with whose it is (iyur is Yuri, ites the tesla trooper), and ends with what it is for (se
+# when he is chosen, mo when he is sent, at to attack, fe of fear, di when he dies).
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+sound level langmd.mix/audiomd.mix/iyursea langmd.mix/audiomd.mix/iyurseb langmd.mix/audiomd.mix/iyursec langmd.mix/audiomd.mix/iyursed langmd.mix/audiomd.mix/iyursee
+sound control langmd.mix/audiomd.mix/iyurat1a
+sound mind langmd.mix/audiomd.mix/iyurata langmd.mix/audiomd.mix/iyuratb langmd.mix/audiomd.mix/iyuratc langmd.mix/audiomd.mix/iyuratd langmd.mix/audiomd.mix/iyurate
+sound pleased langmd.mix/audiomd.mix/iyurmoa langmd.mix/audiomd.mix/iyurmob langmd.mix/audiomd.mix/iyurmoc langmd.mix/audiomd.mix/iyurmod
+sound prime langmd.mix/audiomd.mix/iyupata langmd.mix/audiomd.mix/iyupatb langmd.mix/audiomd.mix/iyupatc langmd.mix/audiomd.mix/iyupatd langmd.mix/audiomd.mix/iyupate
+sound death langmd.mix/audiomd.mix/iyurdia langmd.mix/audiomd.mix/iyurdib langmd.mix/audiomd.mix/iyurdic
+sound cleared langmd.mix/audiomd.mix/ucheer
+sound extraLife langmd.mix/audiomd.mix/ubonus
+sound over Taunts/tauyu01.wav Taunts/tauyu02.wav Taunts/tauyu03.wav Taunts/tauyu04.wav Taunts/tauyu05.wav Taunts/tauyu06.wav Taunts/tauyu07.wav Taunts/tauyu08.wav
+sound coin langmd.mix/audiomd.mix/ucredup
+sound tesla langmd.mix/audiomd.mix/itesata langmd.mix/audiomd.mix/itesatb langmd.mix/audiomd.mix/itesatc langmd.mix/audiomd.mix/itesatd langmd.mix/audiomd.mix/itesmoa langmd.mix/audiomd.mix/itesmob
+sound tesla-death langmd.mix/audiomd.mix/itesdia langmd.mix/audiomd.mix/itesdib langmd.mix/audiomd.mix/itesdic
+sound commando langmd.mix/audiomd.mix/itanata langmd.mix/audiomd.mix/itanatb langmd.mix/audiomd.mix/itanatc langmd.mix/audiomd.mix/itanatd langmd.mix/audiomd.mix/itanmoa langmd.mix/audiomd.mix/itanmob
+sound commando-death langmd.mix/audiomd.mix/itandia langmd.mix/audiomd.mix/itandib langmd.mix/audiomd.mix/itandic
+sound conscript langmd.mix/audiomd.mix/iconata langmd.mix/audiomd.mix/iconatb langmd.mix/audiomd.mix/iconatc langmd.mix/audiomd.mix/iconatd langmd.mix/audiomd.mix/iconmoa langmd.mix/audiomd.mix/iconmob
+sound conscript-death langmd.mix/audiomd.mix/icondia langmd.mix/audiomd.mix/icondib langmd.mix/audiomd.mix/icondic
+sound soldier langmd.mix/audiomd.mix/igiata langmd.mix/audiomd.mix/igiatb langmd.mix/audiomd.mix/igiatc langmd.mix/audiomd.mix/igiatd langmd.mix/audiomd.mix/igimoa langmd.mix/audiomd.mix/igimob
+sound soldier-death langmd.mix/audiomd.mix/igidia langmd.mix/audiomd.mix/igidib langmd.mix/audiomd.mix/igidic
+sound bruiser langmd.mix/audiomd.mix/ibruata langmd.mix/audiomd.mix/ibruatb langmd.mix/audiomd.mix/ibruatc langmd.mix/audiomd.mix/ibruatd
+sound bruiser-death langmd.mix/audiomd.mix/ibrudia langmd.mix/audiomd.mix/ibrudib langmd.mix/audiomd.mix/ibrudic
+sound spider langmd.mix/audiomd.mix/vtersela langmd.mix/audiomd.mix/vterselb langmd.mix/audiomd.mix/vteratta langmd.mix/audiomd.mix/vtermova
+sound spider-death langmd.mix/audiomd.mix/vterdiea langmd.mix/audiomd.mix/vterdieb
+sound dog langmd.mix/audiomd.mix/idogatta langmd.mix/audiomd.mix/idogsela
+sound dog-death langmd.mix/audiomd.mix/idogdiea
+sound squid langmd.mix/audiomd.mix/vsqusela langmd.mix/audiomd.mix/vsquat1a
+sound squid-death langmd.mix/audiomd.mix/vsqudiea
+music all thememd.mix/drok.wav thememd.mix/bully.wav thememd.mix/brainfre.wav thememd.mix/deceiver.wav thememd.mix/phatatta.wav thememd.mix/defend.wav thememd.mix/tactics.wav thememd.mix/trancelv.wav THEME.MIX/hm2.wav THEME.MIX/grinder.wav

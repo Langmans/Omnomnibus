@@ -11,6 +11,9 @@ the list is who made it, with links that open in your browser.
 | [World of Warcraft](#world-of-warcraft) | your own WoW: Forever |
 | [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
 | [Age of Empires II](#age-of-empires-ii) | nothing; your own Definitive Edition adds portraits, sounds and music |
+| [Duke Nukem 3D](#duke-nukem-3d) | nothing; your own copy adds Duke, his lines, the aliens and the music |
+| [Robot from the future](#robot-from-the-future) | nothing |
+| [Red Alert 2](#red-alert-2) | nothing; your own Yuri's Revenge adds voices, sounds and music |
 | [Your own](#your-own) | a folder with pictures and sounds |
 
 ## Arcade
@@ -82,6 +85,28 @@ Murgulp by Langmans; your own Age of Empires II: Definitive Edition adds its por
 [how that goes](age-of-empires-2.md).
 
 ![Age of Empires II](aoe2.jpg)
+
+## Duke Nukem 3D
+
+Aliens in the city and in a club, bubble gum, and a hero who has something to say about everything. He swears. Painted for
+Murgulp by Langmans; your own Duke Nukem 3D adds its figures, Duke's lines, its sounds and music:
+[how that goes](duke-nukem-3d.md).
+
+![Duke Nukem 3D](duke.jpg)
+
+## Robot from the future
+
+A machine of steel in a city at night, hunted by the last people, who sees the maze as a machine does while a power cell works. All of
+it, the sounds and the music too, was made for Murgulp by Langmans: [more about it](robot.md).
+
+![Robot from the future](robot.jpg)
+
+## Red Alert 2
+
+Yuri among the soldiers of both sides, and a brain in a jar that makes them his. Painted for Murgulp by Langmans; your own
+Yuri's Revenge adds its voices, sounds and music: [how that goes](red-alert-2.md).
+
+![Red Alert 2](yuri.jpg)
 
 ## Your own
 

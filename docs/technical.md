@@ -11,14 +11,19 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/diablo.lua`, `src/aoe2.lua` | the themes Diablo II and Age of Empires II, on what they share: `src/gameart.lua` |
-| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt` |
+| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/robot.lua` | the themes of other games, and the robot, on what they share: `src/gameart.lua`; the last three also `src/painted.lua` |
+| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt` |
 | `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's |
-| `src/pck.lua` | the same for a game of Steam's, with the sounds in packages of Wwise |
+| `src/steam.lua` | the same for a game of Steam's, out of its folders and its packages |
+| `src/pck.lua`, `src/grp.lua`, `src/mix.lua`, `src/mixname.lua` | the packages of Wwise, of Duke Nukem 3D and of Red Alert 2 |
+| `src/oldsound.lua`, `src/voc.lua`, `src/ima.lua`, `src/bytes.lua` | make the sounds of those two into WAV; `src/unpackold.lua` does the next track next to the game |
 | `src/playable.lua`, `src/wwise.lua`, `src/opus.lua`, `vorbis/` | make the sounds of Wwise into Ogg and WAV; `src/unpack.lua` does the next track next to the game |
 | `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
 | `tools/painted.py`, `tools/painted_aoe2.py` | paint the pictures of Diablo II and Age of Empires II, and cut them |
+| `tools/painted_more.py` | the same for Duke Nukem 3D, the robot and Red Alert 2 |
+| `tools/voices.py` | makes the lines they say without the game |
+| `tools/night.py`, `tools/robot-sounds.json` | the music and the sounds of the robot |
 | `tools/horn.py` | makes the horn of a surprise in Age of Empires II |
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
 | `tools/build.py` | makes the program |
@@ -64,5 +69,10 @@ How the files of the games are put together:
   [Vorbis specification](https://xiph.org/vorbis/doc/Vorbis_I_spec.html) and that of [Ogg](https://xiph.org/ogg/doc/framing.html).
   Its voices are Opus, which the [decoder of Windows](https://learn.microsoft.com/en-us/windows/win32/medfound/opus-audio-decoder)
   unpacks;
+- the packages, pictures and sounds of Duke Nukem 3D: [GRP](https://moddingwiki.shikadi.net/wiki/GRP_Format),
+  [ART](https://moddingwiki.shikadi.net/wiki/ART_Format_(Build)) and [VOC](https://moddingwiki.shikadi.net/wiki/VOC_Format) on the
+  ModdingWiki;
+- those of Red Alert 2: [MIX](https://moddingwiki.shikadi.net/wiki/MIX_Format_(Westwood)) there, and
+  [IMA ADPCM](https://wiki.multimedia.cx/index.php/IMA_ADPCM) on the MultimediaWiki;
 - which number is which file: the [community listfile](https://github.com/wowdev/wow-listfile);
 - which sound belongs to which sound kit: the client's own tables, on [wago.tools](https://wago.tools/db2/SoundKitEntry).
