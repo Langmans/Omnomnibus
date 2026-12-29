@@ -83,6 +83,7 @@ return function(Addon, love)
         end
         if data then
             local stands = font:getAscent()
+            if art.Written then text = art.Written(text) end
             size = size * larger
             font = Font(size, scale, data)
             local over = font:getWidth(text) / (limit * scale)

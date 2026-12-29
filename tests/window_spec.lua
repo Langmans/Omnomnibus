@@ -885,6 +885,39 @@ describe("a folder dragged onto the window", function()
         run(love, 0.1)
     end
 
+    it("takes the game its shortcut leads to", function()
+        local asked
+        package.loaded["src.shortcut"] = function(name, Content)
+            asked = name .. Content()
+            return "D:\\Games\\World of Warcraft"
+        end
+        finally(function()
+            package.loaded["src.shortcut"] = nil
+        end)
+        installed({ [134169] = PLAIN })
+        local love = start()
+        local closed = false
+        love.filedropped({
+            getFilename = function()
+                return "D:\\Desk\\WoW.lnk"
+            end,
+            open = function()
+                return true
+            end,
+            read = function()
+                return "!"
+            end,
+            close = function()
+                closed = true
+            end,
+        })
+        love.draw()
+        run(love, 0.1)
+        assert.are.equal("D:\\Desk\\WoW.lnk!", asked)
+        assert.is_true(closed)
+        assert.are.equal(PLAIN, love.files["art/134169"])
+    end)
+
     it("gives the theme World of Warcraft, which is there the next time too", function()
         installed({ [134169] = PLAIN, [1] = "not asked for" })
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
@@ -1266,6 +1299,14 @@ describe("the theme Diablo II", function()
         return false
     end
 
+    it("does not look like Diablo 11 in its own letters", function()
+        local love = start(taken())
+        love.keypressed("t")
+        run(love, 0.1)
+        assert.is_true(love.says("Diablo ii"))
+        assert.is_false(love.says("Diablo II"))
+    end)
+
     it("is there without the game, painted, after the other themes", function()
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
@@ -1480,7 +1521,7 @@ describe("the theme Diablo II", function()
         love.draw()
         run(love, 0.1)
         package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
-        assert.is_true(love.says("Diablo II"))
+        assert.is_true(love.says("Diablo ii"))
         assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
         love.quit()
         assert.is_truthy(love.files["settings.txt"]:find("theme diablo2", 1, true))
@@ -2469,6 +2510,34 @@ describe("the themes with an old game", function()
             assert.are.equal(1, heard("ra2.txt", "level"))
             assert.is_truthy(love.music.data:lower():find("%.wav$"))
             assert.are.equal(1, love.threads)
+        end)
+
+        it("has him speak of being caught, and of who stands still or walks on", function()
+            local art = theme("src.yuri", "ra2.txt", "ra2")
+            art.OnEvent("death")
+            love.time = 2
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("ra2.txt", "damn"))
+            love.sources[love.played[#love.played]]:stop()
+            love.time = 40
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("ra2.txt", "idle") + heard("ra2.txt", "chat"))
+        end)
+
+        it("has one of those who run cry out, but not when the brain is spent", function()
+            local art, Addon = theme("src.yuri", "ra2.txt", "ra2")
+            Addon.Voices = { faces = { "tesla1", "commando2", "spider" } }
+            art.OnEvent("shield")
+            art.Watch(game("playing", { shield = 5 }))
+            assert.are.equal(0, heard("ra2.txt", "tesla%-fear"))
+            love.time = 3
+            art.Watch(game("playing", { shield = 3 }))
+            art.Watch(game("playing", { shield = 3 }))
+            assert.are.equal(1, heard("ra2.txt", "tesla%-fear"))
+            art.OnEvent("shield")
+            love.time = 6
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("ra2.txt", "tesla%-fear"))
         end)
 
         it("gives who obeys his colour, and has a wave for who takes all four", function()

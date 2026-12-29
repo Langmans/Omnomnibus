@@ -157,6 +157,13 @@ return function(love, list, open, Addon, pack)
     local art, own = require("src.gameart")(love, list, open, pack, THEME)
     local Painted, images = own.Painted, {}
 
+    ---How a text is written in his letters: a large I is a 1 there, or has a curl.
+    ---@param text string
+    ---@return string
+    function art.Written(text)
+        return (text:gsub("II", "ii"))
+    end
+
     ---A picture of the game, or a part of it, turned and in the middle of a square.
     ---@param name string
     ---@param part table

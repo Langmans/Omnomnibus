@@ -24,6 +24,8 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt` |
 | `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's, of World of Warcraft out of every version that is there |
 | `src/db2.lua` | reads a table of World of Warcraft, for who can be what |
+| `src/shortcut.lua` | the folder a shortcut leads to, for who drags that onto the window: one of [Windows](https://learn.microsoft.com/openspecs/windows_protocols/ms-shllink) or of Steam |
+| `src/mount.lua` | lists such a folder, which LÖVE does not by itself |
 | `src/steam.lua` | the same for a game of Steam's, out of its folders and its packages |
 | `src/pck.lua`, `src/grp.lua`, `src/mix.lua`, `src/mixname.lua`, `src/sdt.lua` | the packages of Wwise, of Duke Nukem 3D, of Red Alert 2 and of Dungeon Keeper 2 |
 | `src/oldsound.lua`, `src/voc.lua`, `src/ima.lua`, `src/bytes.lua` | make the sounds of Duke Nukem 3D and Red Alert 2 into WAV; `src/unpackold.lua` does the next track next to the game |

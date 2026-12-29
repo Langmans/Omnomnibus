@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0
+
+- The shortcut of a game on your desktop will do too: drag that onto the window in place of the folder. Steam's own shortcuts
+  work as well.
+- Red Alert 2: Yuri has some twenty lines more. He speaks of being caught, of who stands still, and now and then on the way.
+- The soldiers and beasts in there have all of their lines, and one of those who run from your mind cries out in fear. Drag
+  the game onto the window once more for this.
+- The name Diablo II no longer looks like Diablo 11 in its own letters.
+- The film of Duke Nukem 3D has the sounds of the game.
+
 ## 0.10.0
 
 - Powers: now and then one lies where the coins are gone, for ten seconds. You are faster, they freeze, a bomb goes off, they lose

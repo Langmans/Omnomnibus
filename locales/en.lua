@@ -11,7 +11,7 @@ return {
     HUNTERS = "One comes straight at you, one cuts you off, one takes the other side, one keeps his distance.",
     CONTROLS = "Arrows or WASD to move, P to pause, Tab to see how it is done, Esc to quit.",
     -- %s: the games that are not there yet, with a / between them.
-    DROP = "Do you have %s? Drag the folder of that game onto this window, and its icons, voices and music are in here too. The voices speak the language you have that game in.",
+    DROP = "Do you have %s? Drag the folder of that game, or its shortcut, onto this window, and its icons, voices and music are in here too. The voices speak the language you have that game in.",
     GAMES = "Your games",
     GAME_NONE = "Not here yet. Drag the folder %s onto this window.",
     GAME_ALL = "All %d files are here.",
@@ -19,7 +19,7 @@ return {
     GAME_AGAIN = "%d of %d files are here; missing: %s. Drag the folder %s onto this window once more.",
     GAME_LACKS = "%d of %d files are here. Your copy of the game does not have: %s.",
     MORE = "and %d more",
-    GAMES_HELP = "Each game puts its pictures, voices and music in its theme. Nothing is changed in its folder. The voices speak the language you have that game in. Enter to play on.",
+    GAMES_HELP = "Each game puts its pictures, voices and music in its theme. The shortcut on your desktop will do as well as the folder. Nothing is changed in there. The voices speak the language you have that game in. Enter to play on.",
     GAMES_HINT = "G: your games, and what is missing of them",
     MOMENT = "One moment...",
     NOT_FOUND = "None of the games that lend a theme was found in that folder. For World of Warcraft and Diablo II it is the one with Data in it, for Age of Empires II the one called AoE2DE.",

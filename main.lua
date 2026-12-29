@@ -138,8 +138,8 @@ local function Take(folder)
     -- One version of World of Warcraft: the files are in the folder that is around it.
     local parent, client = folder:match("^(.+)[/\\](_[%l_]+_)[/\\]?$")
     if parent then folder = parent end
-    -- Only through a mount can LÖVE list a folder that is not its own.
-    local mounted, taken, busy = love.filesystem.mount(folder, "dropped"), nil, false
+    local Mount = require("src.mount")
+    local mounted, taken, busy = Mount.On(love, folder, "dropped"), nil, false
     for i, game in ipairs(games.list) do
         local count, problem
         local saved = {}
@@ -167,7 +167,7 @@ local function Take(folder)
             ofGames[i], taken = art, art
         end
     end
-    love.filesystem.unmount(folder)
+    if mounted then Mount.Off(love, folder) end
     if not taken then
         themes.message = busy and Addon.L.BUSY or Addon.L.NOT_FOUND
         return
@@ -295,6 +295,22 @@ function love.load(words)
     else
         controller:Open()
     end
+end
+
+---A file was: the shortcut of a game, or something out of its folder.
+---@param file table
+function love.filedropped(file)
+    local folder = require("src.shortcut")(file:getFilename(), function()
+        local text = file:open("r") and file:read() or nil
+        file:close()
+        return text
+    end, function(path)
+        local other = io.open(path, "rb")
+        local text = other and other:read("*a")
+        if other then other:close() end
+        return text
+    end)
+    love.directorydropped(folder or file:getFilename())
 end
 
 ---A folder was dragged onto the window.

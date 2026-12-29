@@ -100,6 +100,9 @@ LINES = {
         "prime": (MIND, "All of you. Mine."),
         "death": (MIND, "No! My head!", "This was not in the plan."),
         "over": (MIND, "You lost. I read it in your mind an hour ago."),
+        "damn": (MIND, "Curious. I did not read that.", "You will forget this ever happened."),
+        "idle": (MIND, "You hesitate. I can hear it.", "Shall I walk for you?"),
+        "chat": (MIND, "So much ore. So little thought.", "Do not think so loud."),
     },
     "robot": {
         "level": (MACHINE, "Systems online.", "Scanning. Four targets.", "Hunt mode."),

@@ -27,6 +27,8 @@ list. A language they have no letters for gets the plain ones.
 
 ## Your games
 
+The shortcut of a game on your desktop will do in place of its folder, also one that Steam made.
+
 **G** shows which games are here, what is missing of them, and which folder to drag onto the window. When a new version of
 Omnomnibus needs more of a game than you dragged before, this screen comes by itself, once.
 

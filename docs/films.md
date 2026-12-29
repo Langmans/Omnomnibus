@@ -23,9 +23,9 @@ as well, fourteen in all. They are not in here: you have to find them yourself.
 |---|---|---|
 | [![Red Alert 2](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4) | [![Dungeon Keeper 2](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4) |  |
 
-World of Warcraft and Diablo II have the pictures, sounds and music of the game itself, as
+World of Warcraft, Diablo II and Duke Nukem 3D have the pictures, sounds and music of the game itself. For the first two that is what
 [Blizzard's video policy](https://www.blizzard.com/en-us/legal/dd76b654-f2c4-4aaa-ba49-ca3122de2376/blizzard-video-policy)
-allows for films that are not for money. The other four themes of a game are shown as they are without it: what you see and hear was made for
+allows for films that are not for money. The other three themes of a game are shown as they are without it: what you see and hear was made for
 Omnomnibus. With your own copy they have the voices and the music of the game.
 
 They are made by `tools/film.py`, which looks for a good part of a game by itself.

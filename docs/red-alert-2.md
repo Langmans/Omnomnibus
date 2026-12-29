@@ -19,10 +19,13 @@ The portraits and boards were made for Omnomnibus and come along, and so do line
 2 and Yuri's Revenge** on your computer you hear Yuri himself:
 
 **Drag the folder `Command & Conquer Red Alert II` onto the window.** In Steam: right-click the game, *Manage*, *Browse local
-files*, and then go up one folder.
+files*, and then go up one folder. Or drag Steam's shortcut of the game from your desktop.
 
 That takes a few seconds, and is needed once. The voices, the sounds and the music are the game's from then on. The pictures
 stay ours: in the game everybody is a few dots high.
+
+Yuri comments on what you do, on being caught, and on who stands still. Those who hunt you have something to say as they come
+near, and when your mind takes over one of them now and then cries out.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
 `%APPDATA%\Omnomnibus\ra2`, about 50 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed. To be rid

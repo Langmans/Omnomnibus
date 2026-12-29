@@ -14,6 +14,13 @@ local SOUNDS = {
     [888] = "extraLife",
     [120] = "coin",
 }
+-- What he says himself: a line at a time, each to its end.
+local SAID =
+    { level = true, mind = true, pleased = true, prime = true, damn = true, idle = true, chat = true, over = true }
+-- Seconds without a line before there is one of those in between, and after he was caught before he speaks of it.
+local QUIET, AFTER = 14, 1.6
+-- And after the brain before one of those who run cries out: his own line comes first.
+local FEAR_AFTER = 2.6
 local PURPLE = { 0.72, 0.25, 1 }
 -- The wave of who took all four: how many rings, and how far apart.
 local RINGS, APART = 3, 0.13
@@ -65,7 +72,7 @@ local THEME = {
         coin = "potion",
         step = "step",
     },
-    made = { level = 3, mind = 3, pleased = 3, prime = 1, death = 2, over = 1 },
+    made = { level = 3, mind = 3, pleased = 3, prime = 1, death = 2, over = 1, damn = 2, idle = 2, chat = 2 },
     Playable = require("src.oldsound"),
     unpack = "src/unpackold.lua",
 }
@@ -100,9 +107,38 @@ return function(love, list, open, Addon, pack)
         end,
     })
 
+    require("src.speaker")(love, art, own, Addon, {
+        said = SAID,
+        idle = "idle",
+        chat = "chat",
+        quiet = QUIET,
+        patient = true,
+        caught = "damn",
+        after = AFTER,
+    })
+
+    local OnEvent, Watch, fearAt = own.OnEvent, art.Watch, nil
     ---@param event string
     function own.OnEvent(event)
-        if event == "over" and Addon.db.profile.sounds then art.Play("over") end
+        OnEvent(event)
+        if event == "shield" then fearAt = love.timer.getTime() + FEAR_AFTER end
+        if event == "level" or event == "death" then fearAt = nil end
+    end
+
+    ---Every frame.
+    ---@param game table
+    function art.Watch(game)
+        Watch(game)
+        if not fearAt or love.timer.getTime() < fearAt then return end
+        fearAt = nil
+        if not Addon.db.profile.sounds or game.shield <= 0 then return end
+        -- Not everybody has a word for it.
+        local afraid = {}
+        for _, face in ipairs(Addon.Voices.faces) do
+            local who = own.Who(face)
+            if who and own.sounds[who .. "-fear"] then afraid[#afraid + 1] = who .. "-fear" end
+        end
+        if afraid[1] then art.Play(afraid[math.random(#afraid)]) end
     end
 
     ---What is said across the board, in place of the addon's own text.

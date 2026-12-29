@@ -3,30 +3,38 @@
 # when he is chosen, mo when he is sent, at to attack, fe of fear, di when he dies).
 # sound <name> <files, one of them by chance>
 # music <name> <files, one after another by chance>
-sound level langmd.mix/audiomd.mix/iyursea langmd.mix/audiomd.mix/iyurseb langmd.mix/audiomd.mix/iyursec langmd.mix/audiomd.mix/iyursed langmd.mix/audiomd.mix/iyursee
-sound control langmd.mix/audiomd.mix/iyurat1a
-sound mind langmd.mix/audiomd.mix/iyurata langmd.mix/audiomd.mix/iyuratb langmd.mix/audiomd.mix/iyuratc langmd.mix/audiomd.mix/iyuratd langmd.mix/audiomd.mix/iyurate
-sound pleased langmd.mix/audiomd.mix/iyurmoa langmd.mix/audiomd.mix/iyurmob langmd.mix/audiomd.mix/iyurmoc langmd.mix/audiomd.mix/iyurmod
-sound prime langmd.mix/audiomd.mix/iyupata langmd.mix/audiomd.mix/iyupatb langmd.mix/audiomd.mix/iyupatc langmd.mix/audiomd.mix/iyupatd langmd.mix/audiomd.mix/iyupate
+sound level langmd.mix/audiomd.mix/iyursea langmd.mix/audiomd.mix/iyurseb langmd.mix/audiomd.mix/iyursec langmd.mix/audiomd.mix/iyursed langmd.mix/audiomd.mix/iyursee langmd.mix/audiomd.mix/iyupsec langmd.mix/audiomd.mix/iyupsed langmd.mix/audiomd.mix/iyupsef  # your mind is clear
+sound control langmd.mix/audiomd.mix/iyurat1a  # his powers at work
+sound mind langmd.mix/audiomd.mix/iyurata langmd.mix/audiomd.mix/iyuratb langmd.mix/audiomd.mix/iyuratc langmd.mix/audiomd.mix/iyuratd langmd.mix/audiomd.mix/iyurate langmd.mix/audiomd.mix/iyupata langmd.mix/audiomd.mix/iyupatb langmd.mix/audiomd.mix/iyupatd langmd.mix/audiomd.mix/iyupate langmd.mix/audiomd.mix/iyupatf langmd.mix/audiomd.mix/iyupatg  # his mind is weak
+sound pleased langmd.mix/audiomd.mix/iyurmoa langmd.mix/audiomd.mix/iyurmob langmd.mix/audiomd.mix/iyurmoc langmd.mix/audiomd.mix/iyurmod langmd.mix/audiomd.mix/iyupmob langmd.mix/audiomd.mix/iyupmod langmd.mix/audiomd.mix/iyupmoe langmd.mix/audiomd.mix/iyupmof langmd.mix/audiomd.mix/iyupmog langmd.mix/audiomd.mix/iyuprec  # a trivial matter
+sound prime langmd.mix/audiomd.mix/iyupata langmd.mix/audiomd.mix/iyupatb langmd.mix/audiomd.mix/iyupatc langmd.mix/audiomd.mix/iyupatd langmd.mix/audiomd.mix/iyupate  # all of them are his
 sound death langmd.mix/audiomd.mix/iyurdia langmd.mix/audiomd.mix/iyurdib langmd.mix/audiomd.mix/iyurdic
-sound cleared langmd.mix/audiomd.mix/ucheer
-sound extraLife langmd.mix/audiomd.mix/ubonus
+sound cleared langmd.mix/audiomd.mix/ucheer  # a crowd
+sound extraLife langmd.mix/audiomd.mix/ubonus  # a bonus crate
 sound over Taunts/tauyu01.wav Taunts/tauyu02.wav Taunts/tauyu03.wav Taunts/tauyu04.wav Taunts/tauyu05.wav Taunts/tauyu06.wav Taunts/tauyu07.wav Taunts/tauyu08.wav
-sound coin langmd.mix/audiomd.mix/ucredup
-sound tesla langmd.mix/audiomd.mix/itesata langmd.mix/audiomd.mix/itesatb langmd.mix/audiomd.mix/itesatc langmd.mix/audiomd.mix/itesatd langmd.mix/audiomd.mix/itesmoa langmd.mix/audiomd.mix/itesmob
+sound coin langmd.mix/audiomd.mix/ucredup  # credits
+sound tesla langmd.mix/audiomd.mix/itesata langmd.mix/audiomd.mix/itesatb langmd.mix/audiomd.mix/itesatc langmd.mix/audiomd.mix/itesatd langmd.mix/audiomd.mix/itesate langmd.mix/audiomd.mix/itesmoa langmd.mix/audiomd.mix/itesmob langmd.mix/audiomd.mix/itesmoc langmd.mix/audiomd.mix/itesmod langmd.mix/audiomd.mix/itesmoe langmd.mix/audiomd.mix/itesmof langmd.mix/audiomd.mix/itessea langmd.mix/audiomd.mix/itessec langmd.mix/audiomd.mix/itessed langmd.mix/audiomd.mix/itessee  # rubber shoes in motion
 sound tesla-death langmd.mix/audiomd.mix/itesdia langmd.mix/audiomd.mix/itesdib langmd.mix/audiomd.mix/itesdic
-sound commando langmd.mix/audiomd.mix/itanata langmd.mix/audiomd.mix/itanatb langmd.mix/audiomd.mix/itanatc langmd.mix/audiomd.mix/itanatd langmd.mix/audiomd.mix/itanmoa langmd.mix/audiomd.mix/itanmob
+sound commando langmd.mix/audiomd.mix/itanata langmd.mix/audiomd.mix/itanatb langmd.mix/audiomd.mix/itanatc langmd.mix/audiomd.mix/itanatd langmd.mix/audiomd.mix/itanmob langmd.mix/audiomd.mix/itanmoc langmd.mix/audiomd.mix/itanmod langmd.mix/audiomd.mix/itanmoe langmd.mix/audiomd.mix/itanmof langmd.mix/audiomd.mix/itansea langmd.mix/audiomd.mix/itanseb langmd.mix/audiomd.mix/itansec langmd.mix/audiomd.mix/itansed langmd.mix/audiomd.mix/itansee  # shake it, baby
 sound commando-death langmd.mix/audiomd.mix/itandia langmd.mix/audiomd.mix/itandib langmd.mix/audiomd.mix/itandic
-sound conscript langmd.mix/audiomd.mix/iconata langmd.mix/audiomd.mix/iconatb langmd.mix/audiomd.mix/iconatc langmd.mix/audiomd.mix/iconatd langmd.mix/audiomd.mix/iconmoa langmd.mix/audiomd.mix/iconmob
+sound conscript langmd.mix/audiomd.mix/iconata langmd.mix/audiomd.mix/iconatb langmd.mix/audiomd.mix/iconatc langmd.mix/audiomd.mix/iconatd langmd.mix/audiomd.mix/iconmoa langmd.mix/audiomd.mix/iconmob langmd.mix/audiomd.mix/iconmoc langmd.mix/audiomd.mix/iconmod langmd.mix/audiomd.mix/iconsea langmd.mix/audiomd.mix/iconseb langmd.mix/audiomd.mix/iconsec  # you are sure?
 sound conscript-death langmd.mix/audiomd.mix/icondia langmd.mix/audiomd.mix/icondib langmd.mix/audiomd.mix/icondic
-sound soldier langmd.mix/audiomd.mix/igiata langmd.mix/audiomd.mix/igiatb langmd.mix/audiomd.mix/igiatc langmd.mix/audiomd.mix/igiatd langmd.mix/audiomd.mix/igimoa langmd.mix/audiomd.mix/igimob
+sound soldier langmd.mix/audiomd.mix/igiatb langmd.mix/audiomd.mix/igiatc langmd.mix/audiomd.mix/igiatd langmd.mix/audiomd.mix/igiate langmd.mix/audiomd.mix/igimoa langmd.mix/audiomd.mix/igimob langmd.mix/audiomd.mix/igimoc langmd.mix/audiomd.mix/igimod langmd.mix/audiomd.mix/igimoe langmd.mix/audiomd.mix/igisea langmd.mix/audiomd.mix/igiseb langmd.mix/audiomd.mix/igisec langmd.mix/audiomd.mix/igised langmd.mix/audiomd.mix/igisee  # how about some action?
 sound soldier-death langmd.mix/audiomd.mix/igidia langmd.mix/audiomd.mix/igidib langmd.mix/audiomd.mix/igidic
-sound bruiser langmd.mix/audiomd.mix/ibruata langmd.mix/audiomd.mix/ibruatb langmd.mix/audiomd.mix/ibruatc langmd.mix/audiomd.mix/ibruatd
+sound bruiser langmd.mix/audiomd.mix/ibruata langmd.mix/audiomd.mix/ibruatb langmd.mix/audiomd.mix/ibruatc langmd.mix/audiomd.mix/ibruatd langmd.mix/audiomd.mix/ibruate langmd.mix/audiomd.mix/ibrucrb langmd.mix/audiomd.mix/ibrumoa langmd.mix/audiomd.mix/ibrumob langmd.mix/audiomd.mix/ibrumoc langmd.mix/audiomd.mix/ibrumod langmd.mix/audiomd.mix/ibrumoe langmd.mix/audiomd.mix/ibrusea langmd.mix/audiomd.mix/ibruseb langmd.mix/audiomd.mix/ibrusec langmd.mix/audiomd.mix/ibrused langmd.mix/audiomd.mix/ibrusee  # give me your lunch money
 sound bruiser-death langmd.mix/audiomd.mix/ibrudia langmd.mix/audiomd.mix/ibrudib langmd.mix/audiomd.mix/ibrudic
-sound spider langmd.mix/audiomd.mix/vtersela langmd.mix/audiomd.mix/vterselb langmd.mix/audiomd.mix/vteratta langmd.mix/audiomd.mix/vtermova
+sound spider langmd.mix/audiomd.mix/vtersela langmd.mix/audiomd.mix/vterselb langmd.mix/audiomd.mix/vteratta langmd.mix/audiomd.mix/vtermova langmd.mix/audiomd.mix/vterlo1a langmd.mix/audiomd.mix/vterlo1b langmd.mix/audiomd.mix/vterlo1c
 sound spider-death langmd.mix/audiomd.mix/vterdiea langmd.mix/audiomd.mix/vterdieb
-sound dog langmd.mix/audiomd.mix/idogatta langmd.mix/audiomd.mix/idogsela
+sound dog langmd.mix/audiomd.mix/idogatta langmd.mix/audiomd.mix/idogatca langmd.mix/audiomd.mix/idogsela langmd.mix/audiomd.mix/idogmova
 sound dog-death langmd.mix/audiomd.mix/idogdiea
-sound squid langmd.mix/audiomd.mix/vsqusela langmd.mix/audiomd.mix/vsquat1a
+sound squid langmd.mix/audiomd.mix/vsqusela langmd.mix/audiomd.mix/vsquat1a langmd.mix/audiomd.mix/vsqumova langmd.mix/audiomd.mix/vsqumovb
 sound squid-death langmd.mix/audiomd.mix/vsqudiea
+sound damn langmd.mix/audiomd.mix/iyupfea langmd.mix/audiomd.mix/iyupfeb langmd.mix/audiomd.mix/iyupfec langmd.mix/audiomd.mix/iyuprea langmd.mix/audiomd.mix/iyupreb langmd.mix/audiomd.mix/iyupred  # I did not foresee this
+sound idle langmd.mix/audiomd.mix/iyurseb langmd.mix/audiomd.mix/iyupseb langmd.mix/audiomd.mix/iyupmoc langmd.mix/audiomd.mix/iyupsea langmd.mix/audiomd.mix/iyupsee  # you will move me there
+sound chat langmd.mix/audiomd.mix/iyupcrd langmd.mix/audiomd.mix/iyuplo2b langmd.mix/audiomd.mix/iyupmoe langmd.mix/audiomd.mix/iyupmog langmd.mix/audiomd.mix/iyupsef  # there is only one true Yuri
+sound tesla-fear langmd.mix/audiomd.mix/itesfea langmd.mix/audiomd.mix/itesfeb langmd.mix/audiomd.mix/itesfec  # ground yourselves!
+sound conscript-fear langmd.mix/audiomd.mix/iconfea langmd.mix/audiomd.mix/iconfeb langmd.mix/audiomd.mix/iconfec  # mommy!
+sound soldier-fear langmd.mix/audiomd.mix/igifeb langmd.mix/audiomd.mix/igidic  # we're pinned down!
+sound bruiser-fear langmd.mix/audiomd.mix/ibrufea langmd.mix/audiomd.mix/ibrufeb langmd.mix/audiomd.mix/ibrufed langmd.mix/audiomd.mix/ibrufee  # I wanna go home!
+sound dog-fear langmd.mix/audiomd.mix/idogfea langmd.mix/audiomd.mix/idogfeb
 music all thememd.mix/drok.wav thememd.mix/bully.wav thememd.mix/brainfre.wav thememd.mix/deceiver.wav thememd.mix/phatatta.wav thememd.mix/defend.wav thememd.mix/tactics.wav thememd.mix/trancelv.wav THEME.MIX/hm2.wav THEME.MIX/grinder.wav
