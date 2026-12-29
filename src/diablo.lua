@@ -32,6 +32,7 @@ local STAND_IN = {
     ["moo-level"] = "level",
     ["moo-death"] = "death",
     shield = "shield",
+    shrine = "shield",
     cleared = "cleared",
     extraLife = "extraLife",
     coin = "potion",
@@ -211,12 +212,21 @@ return function(love, list, open, Addon, pack)
         return images[name] or nil
     end
 
+    ---Which board one of the addon's is.
+    ---@param name string
+    ---@return string? board nil for the plain one
+    local function Board(name)
+        return name ~= "plain" and (BOARDS[name] or "church") or nil
+    end
+
     local isKing = false
 
     ---@param name string
     ---@return table? image
     function art.Icon(name)
         if name == "coin" then return Picture("coin", COINS, 0) or Painted("coin.png", "clamp") end
+        -- In the church a shrine does what the leg does in the field.
+        if name == "big" and Board(Addon.db.profile.board) ~= "field" then return Painted("shrine.png", "clamp") end
         if name == "big" then return Picture("leg", LEG, LEG_TURN) or Painted("leg.png", "clamp") end
         local portrait = isKing and KING[name] or PORTRAITS[name]
         -- A face is a hero, with 1 or 2 behind it for who it is.
@@ -224,13 +234,6 @@ return function(love, list, open, Addon, pack)
         if servants[name] or name == art.hunter then portrait = name end
         if not portrait and art.voices.RACES[hero] then portrait = hero end
         return portrait and Painted(portrait .. ".png", "clamp") or nil
-    end
-
-    ---Which board one of the addon's is.
-    ---@param name string
-    ---@return string? board nil for the plain one
-    local function Board(name)
-        return name ~= "plain" and (BOARDS[name] or "church") or nil
     end
 
     ---Whether a board is one of its own here.
@@ -278,13 +281,15 @@ return function(love, list, open, Addon, pack)
     ---@param volume number?
     ---@return table? source
     function art.Play(sound, volume)
-        local files = sounds[SOUNDS[sound] or sound]
+        sound = SOUNDS[sound] or sound
+        if sound == "shield" and Board(Addon.db.profile.board) ~= "field" then sound = "shrine" end
+        local files = sounds[sound]
         local file = files and files[math.random(#files)]
         if not file then return end
         if sources[file] == nil then sources[file] = Sound(file, "static") or false end
         local source = sources[file]
         if not source then
-            local event = STAND_IN[SOUNDS[sound] or sound] or tostring(sound):find("-death$") and "slay"
+            local event = STAND_IN[sound] or sound:find("-death$") and "slay"
             if event and pack then pack.Event(event, volume) end
             return
         end
@@ -308,7 +313,7 @@ return function(love, list, open, Addon, pack)
         return Sound(file, "stream") or pack and pack.Music()
     end
 
-    -- The surprises. The leg makes you the king as long as it works; who catches all four with one is told a
+    -- The surprises. The leg, or a shrine, makes you the king as long as it works; who catches all four with one is told a
     -- secret; and there is a story for whoever waits.
     local caught, secretUntil = 0, 0
     local story, waited = nil, false
@@ -347,7 +352,7 @@ return function(love, list, open, Addon, pack)
         return text
     end
 
-    ---A pentagram of light around the pen, on the board; it burns brighter while the leg works.
+    ---A pentagram of light around the pen, on the board; it burns brighter while the shrine works.
     ---@param game table
     ---@param cell number how large a cell is
     function art.PaintBoard(game, cell)

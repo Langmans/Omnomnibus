@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- In the church of Diablo II a shrine takes the place of the leg, with a sound of its own. Drag the folder of Diablo II
+  onto the window once more for it.
+
 ## 0.5.1
 
 - What is taken out of World of Warcraft or Diablo II is checked by the checksums of those games, and what is damaged is

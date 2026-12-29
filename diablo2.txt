@@ -55,6 +55,7 @@ sound moo-gurgle data/global/sfx/monster/moo/gethit1.flac data/global/sfx/monste
 sound moo-cry data/global/sfx/monster/moo/attack1.flac data/global/sfx/monster/moo/attack2.flac data/global/sfx/monster/moo/attack3.flac data/global/sfx/monster/moo/attack4.flac data/global/sfx/monster/moo/attack5.flac data/global/sfx/monster/moo/attack6.flac
 sound moo-death data/global/sfx/monster/moo/death1.flac data/global/sfx/monster/moo/death2.flac data/global/sfx/monster/moo/death3.flac data/global/sfx/monster/moo/death4.flac data/global/sfx/monster/moo/death5.flac
 sound coin data/global/sfx/item/gold.flac
+sound shrine data/global/sfx/object/hellshrine1.flac data/global/sfx/object/hellshrine2.flac data/global/sfx/object/hellshrine3.flac
 sound shield data/global/sfx/object/portalopen.flac
 sound cleared data/global/sfx/cursor/questdone.flac
 sound extraLife data/global/sfx/cursor/levelup.flac

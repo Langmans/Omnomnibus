@@ -138,6 +138,12 @@ PORTRAITS = {
         "skull stamped on it, thick rim, strong shine, filling the picture. Plain pure black background, "
         "empty and reaching all edges. ",
     ),
+    "shrine": (
+        1,
+        "A dark fantasy oil painting: a small ancient stone shrine seen from the front, filling the picture, a broad carved stone "
+        "basin on a pedestal between two short horned pillars, filled with bright glowing red liquid light that shines upwards. "
+        "Plain nearly black background, empty and reaching all edges. Bold clear shapes that read well when very small."
+    ),
     "leg": (
         2,
         "A dark fantasy oil painting: an old wooden peg leg of a poor boy, standing upright. The upper third "
@@ -199,6 +205,7 @@ CUT = {
     "oblivionknight": (128, 92, 166),
     "venomlord": (128, 120, 236),
     "stormcaster": (128, 118, 190),
+    "shrine": (128, 126, 236),
     "coin": (128, 131, 174),
     "cowking": (128, 115, 229),
 }

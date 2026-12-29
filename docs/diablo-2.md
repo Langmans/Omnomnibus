@@ -5,7 +5,7 @@ You are a cow in the church of the Chaos Sanctuary, and the heroes hunt you. **T
 
 ![The church with the heroes, those who guard it, and the field](diablo2.jpg)
 
-The big potion is Wirt's Leg. As long as it works you are the king of the cows, and whoever hunts you is a chicken.
+The big potion is a shrine, and in the field Wirt's Leg. As long as it works you are the king of the cows, and whoever hunts you is a chicken.
 There are some more surprises.
 
 | Key | |
@@ -24,8 +24,8 @@ music are those of the theme Dungeon Crawl. With **Diablo II: Resurrected** on y
 That takes some three seconds, and is needed once. The heroes and the cows then have their own voices, and the
 music, the gold, the leg and the third board are the game's.
 
-Those files are Blizzard's, so they are not in this repository or in a release, and may not be handed on. The 148
-files, 63 MB, are kept in `%APPDATA%\Murgulp\diablo2`. Nothing is downloaded and nothing in the game's folder is
+Those files are Blizzard's, so they are not in this repository or in a release, and may not be handed on. The 151
+files, 64 MB, are kept in `%APPDATA%\Murgulp\diablo2`. Nothing is downloaded and nothing in the game's folder is
 changed. To be rid of them, delete that folder; the painted theme stays.
 
 The Diablo II of before Resurrected keeps its files in another way, and cannot be used.

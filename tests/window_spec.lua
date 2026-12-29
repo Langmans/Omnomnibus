@@ -1015,7 +1015,7 @@ describe("the theme Diablo II", function()
         run(love, 0.1)
         assert.is_true(love.says("Diablo II"))
         assert.is_true(love.says("WoW: Forever / Diablo II: Resurrected"))
-        for _, name in ipairs({ "cow", "coin", "leg", "church" }) do
+        for _, name in ipairs({ "cow", "coin", "shrine", "church" }) do
             assert.is_true(drew(love, "painted/diablo2/" .. name), name)
         end
     end)
@@ -1038,7 +1038,11 @@ describe("the theme Diablo II", function()
         assert.is_truthy(love.music.data:find("data/global/music", 1, true))
         assert.is_true(love.says("Moo moo, moo moo moo!"))
         assert.is_false(drew(love, "coin.png"))
-        assert.is_false(drew(love, "leg.png"))
+        -- A shrine in the church, the leg in the field.
+        assert.is_true(drew(love, "shrine.png"))
+        love.keypressed("b")
+        run(love, 0.1)
+        assert.is_false(drew(love, "shrine.png") or drew(love, "leg.png"))
         -- The heroes hunt.
         local heroes = 0
         for name in ("sorceress paladin druid barbarian necromancer amazon assassin warlock"):gmatch("%a+") do
@@ -1141,6 +1145,14 @@ describe("the theme Diablo II", function()
                 return files[name]
             end, addon)
             played = love.played
+        end)
+
+        it("sounds as a shrine in the church, and as a portal in the field", function()
+            art.Play(1489)
+            addon.db.profile.board = "sunkentemple"
+            art.Play(1489)
+            assert.is_truthy(played[1]:find("hellshrine", 1, true))
+            assert.is_truthy(played[2]:find("portalopen", 1, true))
         end)
 
         it("makes you the king as long as the leg works", function()
