@@ -24,7 +24,6 @@ LINES = {
     "duke": {
         "level": (DUKE, "Time to chew some gum. All of it.", "Four ugly aliens, and only one of me. Bad luck for them.",
                   "Knock knock, you slimy bastards!", "Nobody hogs my city."),
-        "club": (DUKE, "Nice floor. Shame about the mess I'm gonna make.", "Everybody dance! Or else."),
         "get": (DUKE, "Oh yeah. Now we're talking.", "Run, you ugly bastards!", "My turn, assholes."),
         "gloat": (DUKE, "Damn, that felt good.", "Next!", "One ugly bastard less.", "That's gonna leave a mark.",
                   "And stay down, shithead."),

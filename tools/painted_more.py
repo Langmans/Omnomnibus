@@ -1,7 +1,7 @@
-"""Makes painted/duke, robot, yuri, jungle, keeper and icon, as painted.py does painted/diablo2.
+"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber and icon, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
-    python tools/painted_more.py cut <folder> <theme>
+    python tools/painted_more.py cut <folder> <theme> [names]
 
 The folder has a folder per theme. The heroes are nobody who exists, and no copies of who is in those games.
 """
@@ -30,22 +30,15 @@ WAR = "A painted game portrait in the style of a bold propaganda poster of the c
 WILD = "A painted game portrait in the style of a bright adventure cartoon, bold brush strokes, warm sunlight: "
 DEEP = "A painted game portrait in the style of dark humorous fantasy, oil paint, light of torches: "
 
+SPACE = "A painted game portrait in the style of the cover of an old science fiction novel, oil paint, strong warm light: "
+TALE = "A painted game portrait in the style of a warm fairy tale book, soft brush strokes, golden light: "
+PIPES = "A painted game portrait in the style of a bright cheerful cartoon, bold brush strokes, thick dark outline: "
+
 THEMES = {
     "duke": {
         "hero": ACTION
         + "a tough action hero, a man with a black mullet, a thick black moustache, big golden aviator sunglasses and a "
         "cigar, in an olive green bomber jacket, grinning." + FACE + "dark orange.",
-        "dancer": ACTION
-        + "a cheerful disco dancer, the whole man from head to shoes, a big round afro, a white suit with a wide collar "
-        "and wide trousers, one arm pointing up. The background is plain dark purple.",
-        "dancer2": ACTION
-        + "a cheerful disco dancer, the whole woman from head to shoes, long curly hair, a loose golden glitter suit with "
-        "long sleeves and wide trousers, one arm pointing up. The background is plain dark purple.",
-        "dancer3": ACTION
-        + "a glamorous nightclub singer, the whole woman from head to shoes, adult, a short black bob in the style of the twenties "
-        "with a silver headband, a long emerald green sequin evening gown with long sleeves that reaches the floor, a black "
-        "feather boa, one arm up like a star. The "
-        "background is plain dark purple.",
         "pig": ACTION
         + "an angry humanoid wild boar with small tusks in the dark blue uniform and cap of a police officer." + FACE + "dark red.",
         "lizard": ACTION
@@ -66,7 +59,9 @@ THEMES = {
         "paths of an atom." + THING,
         "street-wall": FLAT[0] + "a wall of weathered dark red bricks with grey joints, a few patched places." + FLAT[1],
         "street-floor": FLAT[0] + "dark grey asphalt of a street with fine cracks and some patches." + FLAT[1],
-        "club-wall": FLAT[0] + "tufted dark purple velvet padding with small brass buttons in a diamond pattern." + FLAT[1],
+        "blast": "An oil painting of one big round explosion of fire, bright yellow in the middle, orange flames and sparks around it." + THING.replace("nearly black", "black"),
+        "hive-wall": FLAT[0] + "rows of thick ribbed tubes of dark green brown horn, side by side from top to bottom, wet and shining, like the inside of a giant insect." + FLAT[1],
+        "hive-floor": FLAT[0] + "very dark slimy floor of a nest of aliens, black green winding ridges." + FLAT[1],
     },
     "robot": {
         "hero": STEEL
@@ -164,6 +159,69 @@ THEMES = {
         "fort-wall": FLAT[0] + "a wall of big dark stone blocks with iron bands and rivets, faint red light in the seams." + FLAT[1],
         "fort-floor": FLAT[0] + "cracked black rock with thin glowing orange lava in the cracks." + FLAT[1],
     },
+    "stars": {
+        "hero": SPACE
+        + "a knight of the stars, a young woman with short dark hair, a grey hood, a silver collar and a small scar on her cheek, "
+        "calm and brave, blue light on her face." + FACE + "dark blue.",
+        "tyrant": SPACE
+        + "a tyrant of an empire in space, an old man with ash grey skin, a tall crown of black iron spikes, burning orange eyes "
+        "and a high purple collar." + FACE + "dark red.",
+        "smuggler": SPACE
+        + "a sly smuggler with four eyes, lilac skin, a leather pilot cap and a gold tooth." + FACE + "dark ochre.",
+        "bounty": SPACE
+        + "a bounty hunter in an old round copper diving helmet with one round window that glows yellow, and a torn poncho." + FACE + "dark green.",
+        "oracle": SPACE
+        + "an oracle from space with a long smooth white face, no mouth, three glowing blue eyes and a golden veil." + FACE + "dark blue.",
+        "soldier": SPACE
+        + "a soldier in space with a tall smooth egg shaped helmet of dark red lacquer, quite plain, with one single round white lamp in the middle and a wide brass collar." + FACE + "dark red.",
+        "toad": SPACE + "a fat toad who leads a gang in space, with golden rings in his lip and a small silk hat." + FACE + "dark ochre.",
+        "yeti": SPACE + "a snow beast with thick white fur, curled horns and small black eyes, roaring." + FACE + "dark green.",
+        "probe": SPACE + "one round copper ball, a machine without a body, with one big glowing yellow lens and many small lenses around it, and three thin aerials." + FACE + "dark blue.",
+        "crystal": "An oil painting of one single bright blue crystal, cut as a star with four points, shining." + THING,
+        "sun": "An oil painting of a small white sun, blazing with blue light, held in a ring of polished silver." + THING,
+        "station-wall": FLAT[0] + "grey steel panels of a space station with rivets, vents and a few small orange and white lamps." + FLAT[1],
+        "station-floor": FLAT[0] + "very dark blue black polished metal floor plates with thin seams." + FLAT[1],
+        "desert-wall": FLAT[0] + "a wall of rough pale sandstone blocks, worn round by the wind." + FLAT[1],
+        "desert-floor": FLAT[0] + "dark orange brown desert sand with small ripples of the wind." + FLAT[1],
+    },
+    "elf": {
+        "hero": TALE
+        + "a young elf hero, a boy with long pointed ears, wild dark red hair, a blue scarf, a leather headband with a white "
+        "feather, a brave smile." + FACE + "dark green.",
+        "pumpkin": TALE + "a goblin knight with a helmet made of a carved pumpkin, yellow eyes glowing in it." + FACE + "dark red.",
+        "scarecrow": TALE + "a wicked scarecrow with a face of sackcloth, a stitched grin and a torn straw hat." + FACE + "dark ochre.",
+        "stag": TALE + "a spirit of the forest with the skull of a stag, big antlers with moss, and glowing green eyes." + FACE + "dark green.",
+        "witch": TALE + "a moth witch, a woman with grey skin, big black eyes, feathery feelers and a collar of moth wings." + FACE + "dark blue.",
+        "beetle": TALE + "a beetle knight, shiny dark green shell, one big horn on the head and a small iron visor." + FACE + "dark red.",
+        "chest": TALE + "a wooden treasure chest that is a monster, the lid open, long teeth, a red tongue and two eyes." + FACE + "dark ochre.",
+        "owl": TALE + "a grim horned owl with an iron monocle and ruffled brown feathers." + FACE + "dark green.",
+        "ghost": TALE + "a pale blue ghost with a hollow smile that carries a small lantern under its chin." + FACE + "dark blue.",
+        "gem": "A bright painting of one single round red ruby with clear facets, shining, with a thick dark outline." + THING,
+        "lamp": "A bright painting of one glass lantern in which a small golden fairy light shines very bright." + THING,
+        "meadow-wall": FLAT[0] + "a dense clipped green hedge with a few small white flowers." + FLAT[1],
+        "meadow-floor": FLAT[0] + "a trodden sandy path with short grass, pebbles and small leaves, light brown and dark." + FLAT[1],
+        "temple-wall": FLAT[0] + "big old blue grey stone blocks of a temple with carved spirals and moss in the joints." + FLAT[1],
+        "temple-floor": FLAT[0] + "very dark teal old square floor tiles, worn, with small cracks." + FLAT[1],
+    },
+    "plumber": {
+        "hero": PIPES
+        + "a cheerful plumber, a sturdy man with a big ginger beard, a bald head, a yellow miner's helmet with a lamp, a grey "
+        "overall and a big wrench over his shoulder." + FACE + "dark blue.",
+        "snail": PIPES + "an angry snail with an iron bucket as its house and eyes on stalks." + FACE + "dark red.",
+        "rat": PIPES + "a sneaky sewer rat with a torn ear, big front teeth and a fish bone in its mouth." + FACE + "dark ochre.",
+        "crab": PIPES + "a grumpy green crab holding a rusty tap in its claw." + FACE + "dark green.",
+        "frog": PIPES + "a grand frog with a shower cap, half closed eyes and a bubble pipe." + FACE + "dark blue.",
+        "turnip": PIPES + "a furious purple and white turnip with a face, thick eyebrows and a tuft of leaves." + FACE + "dark red.",
+        "roach": PIPES + "a cockroach with a broad shameless grin, long feelers and a stained bow tie." + FACE + "dark ochre.",
+        "eel": PIPES + "an electric eel with a nasty grin and small yellow sparks around its head." + FACE + "dark green.",
+        "clog": PIPES + "a monster of wet brown hair and soap foam out of a drain, two round white eyes and a wide mouth." + FACE + "dark blue.",
+        "nut": "A bright painting of one single shiny brass hexagonal nut with a round hole in the middle, seen straight from the front, with a thick dark outline." + THING,
+        "wrench": "A bright painting of one big golden pipe wrench, shining, standing diagonally, with a thick dark outline." + THING,
+        "cellar-wall": FLAT[0] + "rows of shining copper water pipes close together, with bends, rings and a few small red valves." + FLAT[1],
+        "cellar-floor": FLAT[0] + "dark wet cellar bricks, grey blue, with thin puddles." + FLAT[1],
+        "bath-wall": FLAT[0] + "glossy turquoise square bathroom tiles with white joints." + FLAT[1],
+        "bath-floor": FLAT[0] + "small dark navy blue hexagonal floor tiles, a few of them lighter." + FLAT[1],
+    },
     "icon": {
         "murloc": "A bright clear painting for the icon of a computer game: the head of a cheerful murloc, a green blue fish man with "
         "a big open mouth, round yellow eyes and a tall orange fin on its head, seen half from the side, thick dark outline, "
@@ -236,22 +294,6 @@ CUT = {
 }
 
 
-def club_floor(file):
-    """Tiles of glass with light under them, each of another colour."""
-    chance, tiles, size = random.Random(4), 8, 64
-    image = Image.new("RGB", (tiles * size, tiles * size), (8, 6, 14))
-    for x in range(tiles):
-        for y in range(tiles):
-            color = chance.choice(((52, 30, 150), (120, 26, 130), (30, 60, 160), (150, 30, 90), (70, 24, 140)))
-            light = chance.uniform(0.55, 1.15)
-            for ring in range(size // 2 - 3):
-                # Lighter towards its middle.
-                shade = light * (0.7 + 0.5 * ring / (size / 2))
-                box = (x * size + 3 + ring, y * size + 3 + ring, (x + 1) * size - 4 - ring, (y + 1) * size - 4 - ring)
-                ImageDraw.Draw(image).rectangle(box, fill=tuple(min(255, int(c * shade)) for c in color))
-    image.save(file, quality=88)
-
-
 def loose(image, file):
     """Somebody without what is behind them, which is one colour, in a frame of white perhaps."""
     image = image.resize((512, 512), Image.LANCZOS)
@@ -311,15 +353,13 @@ def main():
         return
     out = pathlib.Path("painted") / theme
     out.mkdir(parents=True, exist_ok=True)
-    for name in words:
+    for name in sys.argv[4:] or words:
         if is_stone(name):
             tile(opened(folder, name), out / f"{name}.jpg")
-        elif name.startswith("dancer") or name in LOOSE:
+        elif name in LOOSE:
             loose(opened(folder, name), out / f"{name}.png")
         else:
             round_(part(opened(folder, name), CUT.get((theme, name), (128, 128, 256))), out / f"{name}.png")
-    if theme == "duke":
-        club_floor(out / "club-floor.jpg")
 
 
 main()

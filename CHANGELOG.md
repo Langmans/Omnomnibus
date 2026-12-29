@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+- Duke Nukem 3D: the club is gone. The second board is a nest of the aliens, and who catches all four with one atom sets off
+  pipe bombs all over the place, with the game's own fire.
+- Duke's lines are sorted again: what makes no sense here is out, and the taunts that players sent each other are in. He
+  also has something to say when a level is done. Drag the Duke folder onto the window once more for all of this.
+- In every theme you hear, now and then, who hunts you as it comes near.
+
 ## 0.9.0
 
 - The game is called Omnomnibus now, so that nobody takes it for the World of Warcraft addon Murgulp. Your scores, settings

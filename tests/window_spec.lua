@@ -1677,7 +1677,15 @@ describe("the letters of a theme", function()
         for _, folder in ipairs({ "arcade", "dungeoncrawl", "kenney" }) do
             fonts[folder] = assert(io.open("packs/" .. folder .. "/theme.txt")):read("*a"):match("\nfont (%S+)")
         end
-        for _, module in ipairs({ "diablo", "aoe2", "duke", "yuri", "keeper", "jungle", "robot" }) do
+        for _, module in ipairs({
+            "diablo",
+            "aoe2",
+            "duke",
+            "yuri",
+            "keeper",
+            "jungle",
+            "robot",
+        }) do
             local text = assert(io.open("src/" .. module .. ".lua")):read("*a")
             fonts[module] = text:match('letters = "([^"]+)"')
         end
@@ -1937,6 +1945,15 @@ describe("the themes with an old game", function()
             assert.are.equal(0, #love.played)
         end)
 
+        it("has him say something when a level is done", function()
+            local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
+            art.OnEvent("cleared")
+            assert.are.equal(1, heard("duke3d.txt", "won"))
+            addon.db.profile.sounds = false
+            art.OnEvent("cleared")
+            assert.are.equal(1, heard("duke3d.txt", "won"))
+        end)
+
         it("lets an alien have its say when it catches him, and swears when that is over", function()
             local art = theme("src.duke", "duke3d.txt", "duke3d")
             for _, cast in ipairs({ art.voices.RACES, art.voices.CREATURES }) do
@@ -2005,31 +2022,58 @@ describe("the themes with an old game", function()
             assert.are.equal(1, #love.played)
         end)
 
-        it("has a club where people dance", function()
-            local art, addon = theme("src.duke", "duke3d.txt")
+        it("has a nest of the aliens, with a glow, of the game or painted", function()
+            local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
+            local street = art.Board("blackfathom", 1).data
             art.PaintBoard(game("playing"), 20)
-            assert.is_false(drew("dancer"))
+            assert.are.equal(0, love.circles)
+            art.PaintBoard(game("playing"), 20)
             addon.db.profile.board = "sunkentemple"
+            assert.are_not.equal(street, art.Board("sunkentemple", 1).data)
             art.PaintBoard(game("playing"), 20)
-            assert.is_true(drew("dancer.png") and drew("dancer2.png") and drew("dancer3.png"))
-            art.Play(416)
-            assert.is_truthy(love.played[1]:find("club", 1, true))
+            assert.is_true(love.circles > 0)
+            art = theme("src.duke", "duke3d.txt")
+            assert.are.equal("painted/duke/hive-wall.jpg", art.Board("sunkentemple", 1).data)
         end)
 
-        it("rains money on who catches all four with one atom", function()
-            local art = theme("src.duke", "duke3d.txt", "duke3d")
+        it("sets off one bomb after another when he catches all four with one atom", function()
+            local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
             catch(art, 3)
             assert.are.equal("", art.Message(game("playing"), ""))
             catch(art, 4)
             assert.are.equal(1, heard("duke3d.txt", "king"))
-            assert.are.equal("Hail to the king, baby!", art.Message(game("playing"), ""))
+            assert.are.equal("What a mess!", art.Message(game("playing"), ""))
             -- The joke about the last one does not come through it.
             assert.is_nil(art.Play(414))
-            local moves = #love.moves
+            for time = 1, 2 do
+                love.time = time
+                art.Watch(game("playing"))
+            end
+            local booms = heard("duke3d.txt", "boom")
+            assert.are.equal(2, booms)
+            local images = #love.images
             art.PaintOver(screen)
-            assert.is_true(#love.moves > moves)
+            assert.is_true(#love.images > images)
+            addon.db.profile.sounds = false
+            love.time = 3
+            art.Watch(game("playing"))
+            assert.are.equal(booms, heard("duke3d.txt", "boom"))
+            addon.db.profile.sounds = true
             love.time = 9
+            art.Watch(game("playing"))
+            assert.are.equal(booms, heard("duke3d.txt", "boom"))
+            images = #love.images
+            art.PaintOver(screen)
+            assert.are.equal(images, #love.images)
             assert.are.equal("", art.Message(game("playing"), ""))
+        end)
+
+        it("has a painted bomb without the game", function()
+            local art = theme("src.duke", "duke3d.txt")
+            catch(art, 4)
+            love.time = 1
+            art.PaintOver(screen)
+            assert.is_true(drew("painted/duke/blast.png"))
         end)
     end)
 

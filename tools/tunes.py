@@ -171,5 +171,6 @@ def disco():
     loop.save("painted/keeper/disco-1.ogg", 0.7, 1.2)
 
 
-jungle()
-disco()
+if __name__ == "__main__":
+    jungle()
+    disco()

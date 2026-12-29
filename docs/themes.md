@@ -113,7 +113,7 @@ Omnomnibus by Langmans; your own Age of Empires II: Definitive Edition adds its 
 
 ## Duke Nukem 3D
 
-Aliens in the city and in a club, bubble gum, and a hero who has something to say about everything. He swears. Painted for
+Aliens in the city and in their nest, bubble gum, pipe bombs, and a hero who has something to say about everything. He swears. Painted for
 Omnomnibus by Langmans; your own Duke Nukem 3D adds its figures, Duke's lines, its sounds and music:
 [how that goes](duke-nukem-3d.md).
 

@@ -20,19 +20,19 @@ local SOUNDS = {
     [120] = "coin",
 }
 -- What he says himself: one line at a time.
-local SAID = { level = true, club = true, get = true, gloat = true, king = true, idle = true, damn = true, over = true }
+local SAID = { level = true, get = true, gloat = true, king = true, won = true, idle = true, damn = true, over = true }
 -- He never holds his tongue this many seconds; he swears so long after he was caught.
 -- That is just after the alien has its say.
 local QUIET, SWEAR_AFTER = 9, 1.1
 -- The war far away, under his line.
 local WAR_VOLUME = 0.6
--- In the club: the middles of the thick walls, in cells, where a stage is each, and who is on it; how large that is,
--- how large the dancer is, and how many times a second they step.
-local DANCERS =
-    { { 1.5, 7.5, "dancer3" }, { 17.5, 7.5, "dancer2" }, { 1.5, 11.5, "dancer" }, { 17.5, 11.5, "dancer3" } }
-local STAGE_CELLS, DANCER_CELLS, BEAT = 2.7, 2.1, 2
--- Lights that go over that floor.
-local LIGHTS = { { 1, 0.1, 0.6 }, { 0.1, 0.7, 1 }, { 1, 0.75, 0.1 }, { 0.5, 0.2, 1 } }
+-- The slime in the nest of the aliens glows, and that glow moves slowly.
+local GLOWS, GLOW_PACE = { { 0.3, 0.9, 0.15 }, { 0.6, 0.8, 0.1 }, { 0.15, 0.7, 0.3 }, { 0.9, 0.4, 0.1 } }, 0.35
+-- The bombs for who catches all four: how many, how many seconds one burns, how large it gets, in parts of the window's
+-- width, and in how many pictures the game has it, of which the widest is so many dots.
+local SECONDS = 4
+local BOMBS, BURNS, BLAST, FRAMES, WIDEST = 9, 0.75, 0.2, 10, 121
+local BETWEEN = (SECONDS - BURNS) / BOMBS
 -- A portrait of the game's: the middle of the face and how much around it, in pixels of the figure, and the colour
 -- behind it. It is cut round, this wide.
 local ROUND = 128
@@ -51,7 +51,6 @@ local FACES = {
     atom = { x = 13, y = 12, size = 32, behind = { 0.5, 0.65, 0.7 } },
 }
 local STONE_LIGHT, STONE_CELLS = { 1.3, 1.7 }, 2.5
-local NOTE_WIDTH, NOTE_HEIGHT = 26, 12
 
 local THEME = {
     name = "duke",
@@ -96,7 +95,7 @@ local THEME = {
         coin = "potion",
         step = "step",
     },
-    made = { level = 4, club = 2, get = 3, gloat = 5, king = 2, idle = 4, damn = 3, over = 1 },
+    made = { level = 4, boom = 2, get = 3, gloat = 5, king = 2, idle = 4, damn = 3, over = 1 },
     Playable = require("src.oldsound"),
 }
 
@@ -121,11 +120,11 @@ return function(love, list, open, Addon, pack)
     require("src.painted")(love, art, own, {
         big = "atom",
         coin = "gum",
-        boards = { blackfathom = "street", sunkentemple = "club" },
+        boards = { blackfathom = "street", sunkentemple = "hive" },
         any = "street",
-        light = { street = { 0.9, 1.1 }, club = { 1.5, 2.2 } },
+        light = { street = { 0.9, 1.1 }, hive = { 1.1, 1.3 } },
         tint = CYAN,
-        seconds = 4,
+        seconds = SECONDS,
         Surprise = function()
             if Addon.db.profile.sounds then art.Play("king") end
         end,
@@ -202,11 +201,6 @@ return function(love, list, open, Addon, pack)
         return Board(name, part)
     end
 
-    -- In the club he has something else to say.
-    function own.Sound(sound)
-        return sound == "level" and own.Board(Addon.db.profile.board) == "club" and "club" or sound
-    end
-
     -- A joke about whom he caught waits for no one, but not over the best one.
     require("src.speaker")(love, art, own, Addon, {
         said = SAID,
@@ -220,9 +214,12 @@ return function(love, list, open, Addon, pack)
 
     -- Every level begins with the war far away, nearer the harder it is.
     local OnEvent, Watch, begins = own.OnEvent, art.Watch, false
+    -- How many of the bombs have gone off.
+    local gone = 0
     ---@param event string
     function own.OnEvent(event)
         if event == "level" then begins = true end
+        if event == "cleared" and Addon.db.profile.sounds then art.Play("won") end
         OnEvent(event)
     end
 
@@ -231,6 +228,10 @@ return function(love, list, open, Addon, pack)
     function art.Watch(game)
         if begins and Addon.db.profile.sounds then art.Play("war-" .. game.difficulty, WAR_VOLUME) end
         begins = false
+        local part = own.Part()
+        local now = part and math.min(BOMBS, math.floor(part * SECONDS / BETWEEN) + 1) or 0
+        if now > gone and Addon.db.profile.sounds then art.Play("boom") end
+        gone = now
         Watch(game)
     end
 
@@ -240,70 +241,55 @@ return function(love, list, open, Addon, pack)
     ---@return string
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "Come get some!" end
-        if text == "" and own.Part() then return "Hail to the king, baby!" end
+        if text == "" and own.Part() then return "What a mess!" end
         return text
     end
 
-    ---A stage in the wall: dark, with a floor, a lamp above it and a neon tube around it.
-    ---@param x number its middle
-    ---@param y number
-    ---@param half number half as wide as it is
-    ---@param floor number how low its floor is
-    ---@param color number[]
-    local function Stage(x, y, half, floor, color)
-        local r, green, b = color[1], color[2], color[3]
-        local left, top = x - half, y - half
-        g.setColor(0.05, 0.02, 0.09)
-        g.rectangle("fill", left, top, 2 * half, 2 * half, half * 0.16)
-        g.setColor(r, green, b, 0.2)
-        g.polygon("fill", x - half * 0.12, top, x + half * 0.12, top, x + half * 0.72, floor, x - half * 0.72, floor)
-        g.setColor(r * 0.45, green * 0.45, b * 0.45)
-        g.ellipse("fill", x, floor, half * 0.8, half * 0.16)
-        g.setColor(r, green, b, 0.35)
-        g.setLineWidth(5)
-        g.rectangle("line", left, top, 2 * half, 2 * half, half * 0.16)
-        g.setColor(r, green, b)
-        g.setLineWidth(2)
-        g.rectangle("line", left, top, 2 * half, 2 * half, half * 0.16)
-        g.setLineWidth(1)
-    end
-
-    ---The club: lights over its floor, and who dances there.
+    ---The nest glows.
     ---@param _ table
     ---@param cell number how large a cell is
     function art.PaintBoard(_, cell)
-        if own.Board(Addon.db.profile.board) ~= "club" then return end
-        local time = Now()
-        local width, height = Addon.Maze.WIDTH * cell, Addon.Maze.HEIGHT * cell
-        party.Lights(g, time, cell, width, height, LIGHTS)
-        for i, place in ipairs(DANCERS) do
-            local image = own.Painted(place[3] .. ".png", "clamp")
-            local step = math.sin((time * BEAT + i / 2) * math.pi)
-            local wide, high = image:getDimensions()
-            local scale = DANCER_CELLS * cell / high
-            local side = math.floor(time * BEAT / 2 + i / 2) % 2 == 0 and 1 or -1
-            local x, y, half = place[1] * cell, place[2] * cell, STAGE_CELLS * cell / 2
-            -- Where the feet are.
-            local floor = y + half * 0.74
-            Stage(x, y, half, floor, LIGHTS[i])
-            -- Who dances leans from the feet, which stay on the floor.
-            g.setColor(1, 1, 1)
-            g.draw(image, x, floor, step * 0.06, scale * side, scale * (1 - 0.03 * math.abs(step)), wide / 2, high)
-        end
+        if own.Board(Addon.db.profile.board) ~= "hive" then return end
+        party.Lights(g, Now(), cell, Addon.Maze.WIDTH * cell, Addon.Maze.HEIGHT * cell, GLOWS, GLOW_PACE)
     end
 
-    ---It rains money on who caught them all.
+    ---The bombs, each in its own place, of the game or painted.
     ---@param view table
     function art.PaintOver(view)
         local part = own.Part()
         if not part then return end
-        party.Rain(g, view, part, function()
-            g.setColor(0.2, 0.52, 0.27)
-            g.rectangle("fill", -NOTE_WIDTH / 2, -NOTE_HEIGHT / 2, NOTE_WIDTH, NOTE_HEIGHT, 1.5)
-            g.setColor(0.72, 0.88, 0.66)
-            g.rectangle("line", -NOTE_WIDTH / 2 + 1.5, -NOTE_HEIGHT / 2 + 1.5, NOTE_WIDTH - 3, NOTE_HEIGHT - 3, 1)
-            g.circle("fill", 0, 0, 3.4)
-        end)
+        local _, _, _, fullWidth, fullHeight = view:Frame()
+        local time = part * SECONDS
+        g.push("all")
+        for i = 1, BOMBS do
+            local burnt = (time - (i - 1) * BETWEEN) / BURNS
+            if burnt >= 0 and burnt < 1 then
+                local x, y = (0.12 + 0.76 * (i * 0.618 % 1)) * fullWidth, (0.12 + 0.72 * (i * 0.7549 % 1)) * fullHeight
+                local file = own.pictures["blast" .. math.floor(burnt * FRAMES) + 1]
+                local image = file
+                    and OfGame(file, file, function(pixels)
+                        local fire = g.newImage(pixels)
+                        fire:setFilter("nearest", "nearest")
+                        return fire
+                    end)
+                -- The pictures of the game differ in size, as the fire does.
+                local size, across = BLAST * fullWidth, WIDEST
+                if image then
+                    g.setBlendMode("alpha")
+                    g.setColor(1, 1, 1)
+                else
+                    image = own.Painted("blast.png", "clamp")
+                    across = image:getWidth()
+                    size = size * (0.35 + 0.65 * math.sqrt(burnt))
+                    g.setBlendMode("add")
+                    g.setColor(1, 1, 1, 1 - burnt * burnt)
+                end
+                local wide, high = image:getDimensions()
+                local scale = size / across
+                g.draw(image, x, y, 0, scale, scale, wide / 2, high / 2)
+            end
+        end
+        g.pop()
     end
 
     return art

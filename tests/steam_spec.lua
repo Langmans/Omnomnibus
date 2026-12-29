@@ -336,3 +336,24 @@ describe("the package of Dungeon Keeper 2", function()
         assert.are.same({}, found("src.sdt", "", { ["ip_die_1.mp2"] = "one" }))
     end)
 end)
+
+describe("the taunts of Duke Nukem 3D", function()
+    local function entry(at, size, name)
+        return int(at, size) .. name .. ("\0"):rep(8 - #name)
+    end
+    local rts = "IWAD"
+        .. int(3, 15)
+        .. "one"
+        .. entry(12, 0, "REMOSTRT")
+        .. entry(12, 2, "UGLY01")
+        .. entry(14, 1, "BCNTRL01")
+
+    it("are by their name in a list at the end", function()
+        assert.are.same({ a = "on", b = "e" }, found("src.rts", rts, { UGLY01 = "a", BCNTRL01 = "b", NONE = "c" }))
+    end)
+
+    it("are nothing when the file is cut short, or is something else", function()
+        assert.are.same({}, found("src.rts", rts:sub(1, 13), { UGLY01 = "a" }))
+        assert.are.same({}, found("src.rts", "PK" .. rts, { UGLY01 = "a" }))
+    end)
+end)

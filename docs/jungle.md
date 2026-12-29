@@ -20,7 +20,7 @@ and in the mine you have a lamp. Who catches all four with one barrel has it rai
   license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py).
 - The sounds of the animals by [MOSS-SoundEffect](https://github.com/OpenMOSS), also Apache 2.0, from the words in
   [tools/jungle-sounds.json](../tools/jungle-sounds.json). The two footsteps were cut out of one sound, and the second try of
-  `animal-death` was too soft to use.
+  `foe-death` was too soft to use.
 - The music and the notes, on a marimba and drums that are only sums, by [tools/tunes.py](../tools/tunes.py).
 
 No picture, sound or music of any game went into it.

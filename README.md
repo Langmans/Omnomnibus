@@ -62,7 +62,7 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
   drags its folder onto the window for the sounds.
 - [Age of Empires II](docs/age-of-empires-2.md): a monk who sings his enemies over to his side. Painted, and with the
   game's own portraits and sounds for whoever drags its folder onto the window.
-- [Duke Nukem 3D](docs/duke-nukem-3d.md): aliens in the city, a club where people dance, and a hero who swears about all of
+- [Duke Nukem 3D](docs/duke-nukem-3d.md): aliens in the city and in their nest, pipe bombs, and a hero who swears about all of
   it. With the game he is Duke himself.
 - [Robot from the future](docs/robot.md): steel, red eyes and the last people. All our own, there is no game of it.
 - [Red Alert 2: Yuri's Revenge](docs/red-alert-2.md): a brain in a jar gives you the minds of who hunts you. Painted, and with
