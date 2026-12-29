@@ -18,12 +18,40 @@ local SOUNDS = {
     [878] = "cleared",
     [888] = "extraLife",
     [120] = "coin",
+    [3339] = "haste",
+    [3076] = "freeze",
+    [3077] = "blast",
+    [3324] = "vanish",
+    [2562] = "ward",
+    [39] = "broken",
+}
+-- What is said when he takes a power.
+local POWERS = {
+    haste = "Steroids!",
+    freeze = "Freezethrower!",
+    blast = "Pipe bomb!",
+    vanish = "Holoduke!",
+    ward = "Much better!",
 }
 -- What he says himself: one line at a time.
-local SAID = { level = true, get = true, gloat = true, king = true, won = true, idle = true, damn = true, over = true }
+local SAID = {
+    level = true,
+    get = true,
+    groovy = true,
+    relief = true,
+    gloat = true,
+    king = true,
+    won = true,
+    idle = true,
+    chat = true,
+    damn = true,
+    over = true,
+}
 -- He never holds his tongue this many seconds; he swears so long after he was caught.
 -- That is just after the alien has its say.
 local QUIET, SWEAR_AFTER = 9, 1.1
+-- So long after he found a toilet he flushes it and feels better, as in the game: 26 of its ticks.
+local RELIEF_AFTER = 1
 -- The war far away, under his line.
 local WAR_VOLUME = 0.6
 -- The slime in the nest of the aliens glows, and that glow moves slowly.
@@ -49,6 +77,11 @@ local FACES = {
     slime = { x = 34, y = 20, size = 62, behind = { 0.08, 0.3, 0.14 } },
     queen = { x = 56, y = 38, size = 84, behind = { 0.1, 0.2, 0.5 } },
     atom = { x = 13, y = 12, size = 32, behind = { 0.5, 0.65, 0.7 } },
+    haste = { x = 10, y = 16, size = 40, behind = { 0.5, 0.42, 0.1 } },
+    freeze = { x = 35, y = 13, size = 76, behind = { 0.12, 0.4, 0.55 } },
+    blast = { x = 43, y = 19, size = 92, behind = { 0.55, 0.2, 0.05 } },
+    vanish = { x = 20, y = 30, size = 68, behind = { 0.33, 0.16, 0.5 } },
+    ward = { x = 16, y = 28, size = 60, behind = { 0.2, 0.42, 0.5 } },
 }
 local STONE_LIGHT, STONE_CELLS = { 1.3, 1.7 }, 2.5
 
@@ -158,6 +191,7 @@ return function(love, list, open, Addon, pack)
     ---@return table? image
     function art.Icon(name)
         local who, flees = own.Which(name)
+        if POWERS[name] then who = name end
         local face = own.pictures[who] and FACES[who]
         return face
                 and OfGame(name, own.pictures[who], function(pixels, width, height)
@@ -206,6 +240,7 @@ return function(love, list, open, Addon, pack)
         said = SAID,
         joke = "gloat",
         idle = "idle",
+        chat = "chat",
         quiet = QUIET,
         caught = "damn",
         after = SWEAR_AFTER,
@@ -216,10 +251,19 @@ return function(love, list, open, Addon, pack)
     local OnEvent, Watch, begins = own.OnEvent, art.Watch, false
     -- How many of the bombs have gone off.
     local gone = 0
+    -- When he feels better.
+    local reliefAt
     ---@param event string
-    function own.OnEvent(event)
+    ---@param which number? the number of the power he took
+    function own.OnEvent(event, which)
         if event == "level" then begins = true end
         if event == "cleared" and Addon.db.profile.sounds then art.Play("won") end
+        if event == "take" then
+            local isToilet = Addon.Powers.ORDER[which] == "ward" and own.pictures.ward and open(own.pictures.ward)
+            reliefAt = isToilet and Now() + RELIEF_AFTER or nil
+            if not isToilet and Addon.db.profile.sounds and not art.Play("groovy") then art.Play("get") end
+        end
+        if event == "level" or event == "death" then reliefAt = nil end
         OnEvent(event)
     end
 
@@ -228,6 +272,13 @@ return function(love, list, open, Addon, pack)
     function art.Watch(game)
         if begins and Addon.db.profile.sounds then art.Play("war-" .. game.difficulty, WAR_VOLUME) end
         begins = false
+        if reliefAt and Now() >= reliefAt then
+            reliefAt = nil
+            if Addon.db.profile.sounds then
+                art.Play("flush")
+                art.Play("relief")
+            end
+        end
         local part = own.Part()
         local now = part and math.min(BOMBS, math.floor(part * SECONDS / BETWEEN) + 1) or 0
         if now > gone and Addon.db.profile.sounds then art.Play("boom") end
@@ -242,6 +293,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "Come get some!" end
         if text == "" and own.Part() then return "What a mess!" end
+        if game.took and text == Addon.L[game.took] then return POWERS[game.took] end
         return text
     end
 

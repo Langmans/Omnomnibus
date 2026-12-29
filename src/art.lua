@@ -2,27 +2,43 @@
 -- which file it is, is in files.txt.
 
 local Read = require("src.blp")
-local Try = require("src.games").Try
+local games = require("src.games")
+local Try = games.Try
 
 -- The icons are cut round, without their own border, this many pixels wide.
 local SIZE, INSET = 128, 0.08
 -- The sound kit of a murloc's wet feet.
 local STEPS = 2550
 
+-- The numbers of the classes and races in the game's table of who can be what. Skyborne are two there.
+local CLASSES = { warrior = "1", hunter = "3", rogue = "4", mage = "8" }
+local RACES = {
+    ["1"] = "human",
+    ["2"] = "orc",
+    ["3"] = "dwarf",
+    ["4"] = "nightElf",
+    ["5"] = "undead",
+    ["6"] = "tauren",
+    ["7"] = "gnome",
+    ["8"] = "troll",
+    ["95"] = "skyborne",
+    ["96"] = "skyborne",
+}
+
 ---@param love table
 ---@param list string of files.txt
 ---@param open fun(id: string): string? the data of a file
 return function(love, list, open)
-    local icons, sounds, boards, tracks, font = {}, {}, {}, {}, nil
-    for kind, name, rest in list:gmatch("(%l+) (%w+) ([%d ]+)") do
-        local numbers = {}
-        for number in rest:gmatch("%d+") do
-            numbers[#numbers + 1] = number
+    local icons, sounds, boards, tracks, font, combos = {}, {}, {}, {}, nil, nil
+    for kind, name, numbers in games.Lines(list) do
+        if kind == "icon" then
+            icons[name] = icons[name] or {}
+            table.insert(icons[name], numbers)
         end
-        if kind == "icon" then icons[name] = numbers end
         if kind == "board" then boards[name] = numbers end
         if kind == "music" then tracks = numbers end
         if kind == "font" then font = numbers[1] end
+        if kind == "table" then combos = numbers[1] end
         if kind == "sound" then sounds[tonumber(name)] = numbers end
     end
 
@@ -93,12 +109,6 @@ return function(love, list, open)
 
     art.Taken = art.Ready
 
-    ---What was taken for an older version can lack an icon of this one.
-    ---@return boolean
-    function art.Complete()
-        return art.Icon("big") ~= nil
-    end
-
     ---An icon cut round; made when it is first asked for.
     ---@param name string
     ---@param grey boolean
@@ -106,14 +116,40 @@ return function(love, list, open)
     function art.Icon(name, grey)
         local key = name .. (grey and "-" or "")
         if images[key] == nil then
-            local numbers = icons[name]
-            local picture = numbers and Try(Read, open(numbers[1]))
-            local left, top = tonumber(numbers[2]) or 0, tonumber(numbers[3]) or 0
-            local size = tonumber(numbers[4]) or picture and picture.width
-            local fits = picture and left + size <= picture.width and top + size <= picture.height
-            images[key] = fits and Round(picture, left, top, size, grey) or false
+            images[key] = false
+            for _, numbers in ipairs(icons[name] or {}) do
+                local picture = not images[key] and Try(Read, open(numbers[1]))
+                local left, top = tonumber(numbers[2]) or 0, tonumber(numbers[3]) or 0
+                local size = tonumber(numbers[4]) or picture and picture.width
+                if picture and left + size <= picture.width and top + size <= picture.height then
+                    images[key] = Round(picture, left, top, size, grey)
+                end
+            end
         end
         return images[key] or nil
+    end
+
+    ---Which races a class can have, in the versions of the game that the files are of. Only those with a face.
+    ---@param usual table<string, string[]> for when their table is not there
+    ---@return table<string, string[]>
+    function art.Classes(usual)
+        local rows, all = combos and open(combos) or "", {}
+        for class, number in pairs(CLASSES) do
+            local races, seen = {}, {}
+            for race, of in rows:gmatch("(%d+) (%d+)") do
+                local name = of == number and RACES[race]
+                if name and not seen[name] then
+                    seen[name] = true
+                    races[#races + 1] = name
+                end
+            end
+            all[class] = {}
+            for _, race in ipairs(races[1] and races or usual[class]) do
+                if art.Icon(race .. "1") then table.insert(all[class], race) end
+            end
+            if not all[class][1] then all[class] = usual[class] end
+        end
+        return all
     end
 
     ---The stone of a board, to repeat.
@@ -155,6 +191,7 @@ return function(love, list, open)
     ---Plays one of the files of a sound kit.
     ---@param kit number
     ---@param volume number?
+    ---@return table? source nil when there is none
     function art.Play(kit, volume)
         local numbers = sounds[kit]
         local id = numbers and numbers[math.random(#numbers)]
@@ -164,6 +201,7 @@ return function(love, list, open)
         sources[id]:stop()
         sources[id]:setVolume(volume or 1)
         sources[id]:play()
+        return sources[id]
     end
 
     ---One step of the murloc.

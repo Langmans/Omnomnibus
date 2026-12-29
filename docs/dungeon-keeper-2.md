@@ -2,10 +2,10 @@
 
 You are an imp in its own cellar, and the heroes have come for your gold. **T** has it in the list of [themes](themes.md).
 
-![The rock with veins of gold, the reaper, and the disco in the fort](keeper.jpg)
+![The rock with veins of gold, the reaper, and the fort](keeper.jpg)
 
 You gather coins. The big potion is the heart of the dungeon: as long as it works you are the reaper, and they run. The adviser
-sees everything, and makes fun of who stands still. Who catches all four with one heart has a jackpot, with a disco.
+sees everything, and makes fun of who stands still.
 
 | Key | |
 |---|---|
@@ -16,11 +16,14 @@ sees everything, and makes fun of who stands still. Who catches all four with on
 
 ## With the game
 
-The portraits and boards were made for Omnomnibus and come along, and so do lines and a disco of our own. With **Dungeon Keeper 2**
+The portraits and boards were made for Omnomnibus and come along, and so do lines of our own. With **Dungeon Keeper 2**
 on your computer you hear the game itself:
 
 **Drag the folder `Dungeon Keeper 2` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and then
 go up one folder.
+
+The adviser speaks the language Steam has the game in. For another one: right-click the game, *Properties*, *Language*, and drag
+the folder once more when Steam is done.
 
 That takes a second, and is needed once. The adviser, the creatures, the reaper, the music and the song of its casino are the
 game's from then on, in the language you have the game in. The pictures stay ours.
@@ -39,5 +42,5 @@ and then per sound a head with its size and name, and MPEG audio. [src/sdt.lua](
 The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
 the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0, with voices of its own:
-[tools/voices.py](../tools/voices.py). The disco without the game is calculated by [tools/tunes.py](../tools/tunes.py). No
+[tools/voices.py](../tools/voices.py). No
 picture or sound of the game went into them.

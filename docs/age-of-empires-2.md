@@ -2,11 +2,10 @@
 
 You are a monk, and the soldiers of four players hunt you. **T** has it in the list of [themes](themes.md).
 
-![The village with the soldiers, those a relic sang over to the monk, and the car](aoe2.jpg)
+![The village with the soldiers, and those a relic sang over to the monk](aoe2.jpg)
 
 The big potion is a relic: *wololo*, and as long as it works everybody wants to be yours. They wear your colour, with who
-they were small beside them, and run; whoever you catch is converted. Every level is an age further. Who converts all four
-with one relic sees something that does not belong in the Middle Ages.
+they were small beside them, and run; whoever you catch is converted. Every level is an age further.
 
 | Key | |
 |---|---|

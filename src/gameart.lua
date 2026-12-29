@@ -89,7 +89,6 @@ return function(love, list, open, pack, theme)
     function art.Taken()
         return own.sounds.coin ~= nil and open(own.sounds.coin[1]) ~= nil
     end
-    art.Complete = art.Taken
 
     ---@return boolean always, as the pictures come along
     function art.Ready()

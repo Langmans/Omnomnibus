@@ -38,10 +38,12 @@ local games = require("src.games")
 local view = require("src.view")(Addon, love)
 
 local packs = require("src.packs")(love)
+local Treat = require("src.treat")
 -- The pack that lends its sounds to a theme without its game.
 local lender
 for _, pack in ipairs(packs) do
     if pack.name == "dungeoncrawl" then lender = pack end
+    Treat(love, Addon, pack)
 end
 
 ---The theme of an installed game. A file of it: fetch/ put it in .art, or it was taken from a folder that was
@@ -49,7 +51,7 @@ end
 ---@param game DesktopGame
 ---@return table art
 local function MakeArt(game)
-    return require(game.module)(love, love.filesystem.read(game.list), function(name)
+    local art = require(game.module)(love, love.filesystem.read(game.list), function(name)
         name = games.Kept(name)
         local file = io.open(".art/" .. name, "rb")
         if not file then return (love.filesystem.read(game.folder .. "/" .. name)) end
@@ -57,10 +59,12 @@ local function MakeArt(game)
         file:close()
         return data
     end, Addon, lender)
+    if not art.OnEvent then Treat(love, Addon, art) end
+    return art
 end
 
--- Where the pictures and sounds can come from: the installed games of which the files are there, the packs, and
--- then the themes that can do without those files.
+-- Where the pictures and sounds can come from: the packs, of which the first is the game's own face, the themes that are of
+-- no game, and those of the games.
 local arts, ofGames = {}, {}
 for i, game in ipairs(games.list) do
     ofGames[i] = MakeArt(game)
@@ -68,28 +72,16 @@ end
 
 -- The themes that are of no game.
 local originals = {}
-for i, name in ipairs({ "jungle", "robot" }) do
+for i, name in ipairs({ "jungle", "robot", "stars", "elf", "plumber" }) do
     originals[i] = require("src." .. name)(love, Addon)
 end
 
----@param method string "Taken" or "Complete"
----@return number count of the games of which the files are there
-local function Count(method)
-    local count = 0
+---@return boolean whether the files of any game are there
+local function HasGame()
     for _, art in ipairs(ofGames) do
-        if art[method]() then count = count + 1 end
+        if art.Taken() then return true end
     end
-    return count
-end
-
----The games of which something is not there yet.
----@return string? titles nil when there are none
-local function Missing()
-    local titles = {}
-    for i, art in ipairs(ofGames) do
-        if not art.Complete() then titles[#titles + 1] = games.list[i].title end
-    end
-    return titles[1] and table.concat(titles, " / ")
+    return false
 end
 
 ---Fills the list of themes anew.
@@ -97,19 +89,19 @@ local function ListArts()
     for i = #arts, 1, -1 do
         arts[i] = nil
     end
-    for _, art in ipairs(ofGames) do
-        if art.Taken() then arts[#arts + 1] = art end
-    end
     for _, pack in ipairs(packs) do
         arts[#arts + 1] = pack
     end
-    -- Without any, the first does with discs.
-    if #arts == 0 then arts[1] = setmetatable({ title = "Plain discs", credits = {} }, { __index = ofGames[1] }) end
-    for _, art in ipairs(ofGames) do
-        if art.Ready() and not art.Taken() then arts[#arts + 1] = art end
+    -- Without any, the first of the games does, with discs when its files are not there.
+    local first = #arts == 0 and ofGames[1]
+    if first then
+        arts[1] = first.Taken() and first or setmetatable({ title = "Plain discs", credits = {} }, { __index = first })
     end
     for _, art in ipairs(originals) do
         arts[#arts + 1] = art
+    end
+    for _, art in ipairs(ofGames) do
+        if art ~= arts[1] and (art.Taken() or art.Ready()) then arts[#arts + 1] = art end
     end
 end
 ListArts()
@@ -118,16 +110,24 @@ view.art = arts[1]
 local windows = require("src.windows")
 local language = require("src.language")(Addon, love, windows.Font, windows.Language())
 view.fonts = language.fonts
+local checklist = require("src.checklist")(love, view, Addon.L, function(game, name)
+    if love.filesystem.getInfo(game.folder .. "/" .. name) then return true end
+    local file = io.open(".art/" .. name, "rb")
+    if file then file:close() end
+    return file ~= nil
+end)
 -- The theme is kept by its name, once one is chosen.
-local themes = require("src.themes")(love, view, Addon.L, arts, function(chosen)
+local themes
+themes = require("src.themes")(love, view, Addon.L, arts, function(chosen)
     Addon.db.profile.theme = chosen.name
     view:SetArt(chosen)
+end, function()
+    themes.shown, checklist.shown = false, true
 end)
-themes.missing = Missing()
 
 -- The welcome asks for a folder when there is none yet, or when one was taken for an older version.
 local welcome = require("src.welcome")(love, view, Addon.L, language, function()
-    if Count("Taken") == 0 or Count("Complete") < Count("Taken") then return Missing() end
+    if not HasGame() or checklist.Again() > 0 then return checklist.Missing() end
 end, function()
     view:Title()
 end)
@@ -135,24 +135,36 @@ end)
 ---Takes what a theme needs out of a folder that was dragged onto the window, whichever game that is.
 ---@param folder string
 local function Take(folder)
+    -- One version of World of Warcraft: the files are in the folder that is around it.
+    local parent, client = folder:match("^(.+)[/\\](_[%l_]+_)[/\\]?$")
+    if parent then folder = parent end
     -- Only through a mount can LÖVE list a folder that is not its own.
     local mounted, taken, busy = love.filesystem.mount(folder, "dropped"), nil, false
     for i, game in ipairs(games.list) do
         local count, problem
+        local saved = {}
         if mounted and not taken then
-            count, problem = require("src.take")(love, game, love.filesystem.read(game.list), folder, function(path)
-                return love.filesystem.getDirectoryItems("dropped/" .. path)
-            end, function(name, data)
-                love.filesystem.createDirectory(game.folder)
-                love.filesystem.write(game.folder .. "/" .. name, data)
-            end)
+            count, problem = require("src.take")(
+                love,
+                game,
+                love.filesystem.read(game.list),
+                folder,
+                client,
+                function(path)
+                    return love.filesystem.getDirectoryItems("dropped/" .. path)
+                end,
+                function(name, data)
+                    love.filesystem.createDirectory(game.folder)
+                    love.filesystem.write(game.folder .. "/" .. name, data)
+                    saved[name] = true
+                end
+            )
         end
         busy = busy or problem == "busy"
+        if count then checklist.Took(i, saved) end
         local art = count and MakeArt(game)
         if art and art.Taken() then
             ofGames[i], taken = art, art
-            -- What this game does not have now, it will not have after another try.
-            art.Complete = art.Taken
         end
     end
     love.filesystem.unmount(folder)
@@ -161,7 +173,7 @@ local function Take(folder)
         return
     end
     ListArts()
-    themes.missing, themes.message = Missing(), nil
+    themes.message = nil
     themes.Choose(taken)
 end
 -- The folder to take from, once the window has said so.
@@ -176,7 +188,7 @@ local timers = {}
 local VOLUMES = { [120] = 0.35 } -- the coins, under the voices
 _G.PlaySound = function(kit)
     -- A sound that was planned can come after another theme was chosen; a pack has none of these.
-    if view.art.Play then view.art.Play(kit, VOLUMES[kit]) end
+    if view.art.Play and not view.art.Play(kit, VOLUMES[kit]) then view.powers.Play(kit, VOLUMES[kit]) end
 end
 _G.GetTime = love.timer.getTime
 _G.C_Timer = {
@@ -235,6 +247,7 @@ local function SaveSettings()
         lines[i] = name .. " " .. tostring(Addon.db.profile[name])
     end
     if Addon.db.profile.theme then lines[#lines + 1] = "theme " .. Addon.db.profile.theme end
+    lines[#lines + 1] = "asked " .. (Addon.db.profile.asked or 0)
     lines[#lines + 1] = "language " .. language.current.code
     love.filesystem.write(SETTINGS, table.concat(lines, "\n"))
 end
@@ -246,6 +259,7 @@ local function LoadSettings()
         if one.name == Addon.db.profile.theme then view.art = one end
     end
     language.Set(text:match("language (%l+)"))
+    Addon.db.profile.asked = tonumber(text:match("asked (%d+)"))
     for name, value in text:gmatch("(%l+) (%l+)") do
         if CHOICES[name] and CHOICES[name][value] then
             if CHOICES[name] == ON_OFF then
@@ -272,6 +286,10 @@ function love.load(words)
     Addon.controller = controller
     if Addon.db.profile.fullscreen then love.window.setFullscreen(true) end
     welcome.shown = not demo and not Addon.db.profile.welcomed
+    -- A new version can ask for more of a game than was taken: that is said once.
+    local again = checklist.Again()
+    checklist.shown = not demo and not welcome.shown and again > (Addon.db.profile.asked or 0)
+    Addon.db.profile.asked = again
     if demo then
         controller:StartDemo()
     else
@@ -285,7 +303,7 @@ function love.directorydropped(folder)
     -- Whoever drags it on has read what it is for.
     Addon.db.profile.welcomed = true
     dropped = { folder = folder }
-    welcome.shown = false
+    welcome.shown, checklist.shown = false, false
     themes.shown, themes.message = true, Addon.L.MOMENT
 end
 
@@ -294,7 +312,7 @@ function love.update(elapsed)
         Take(dropped.folder)
         dropped = nil
     end
-    if themes.shown or welcome.shown then
+    if themes.shown or welcome.shown or checklist.shown then
         if view.art.Stop then view.art.Stop() end
         view:PlayMusic(Addon.db.profile.music)
     else
@@ -306,9 +324,10 @@ function love.update(elapsed)
 end
 
 function love.draw()
-    view:Paint(themes.shown or welcome.shown)
+    view:Paint(themes.shown or welcome.shown or checklist.shown)
     if themes.shown then themes.Paint() end
     if welcome.shown then welcome.Paint() end
+    if checklist.shown then checklist.Paint() end
     if dropped then dropped.said = true end
 end
 
@@ -339,7 +358,10 @@ function love.keypressed(key)
     elseif welcome.shown then
         welcome.Key(key)
         AfterWelcome()
-    elseif themes.shown then
+    elseif checklist.shown then
+        checklist.Key(key)
+        if not checklist.shown then controller.game.paused = false end
+    elseif themes.shown and key ~= "g" then
         themes.Key(key)
         if not themes.shown then controller.game.paused = false end
     elseif DIFFICULTY_KEYS[key] then
@@ -356,6 +378,11 @@ function love.keypressed(key)
         until not view.art.HasBoard or view.art.HasBoard(profile.board)
     elseif key == "t" then
         themes.shown = true
+    elseif key == "c" then
+        -- On no list of keys: whoever finds it, finds it.
+        if controller.game:State() == "playing" and not controller.game.paused then view.art.Secret() end
+    elseif key == "g" then
+        themes.shown, themes.message, checklist.shown = false, nil, true
     elseif key == "h" then
         welcome.shown = true
     elseif key == "f" then

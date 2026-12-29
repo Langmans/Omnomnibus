@@ -1,6 +1,6 @@
 OMNOMNIBUS
 
-Je bent een murloc in een doolhof. Slurp alles op en blijf uit de handen van de vier die op je jagen.
+Een arcadespel in een doolhof. Je hebt honger: slurp alles op en blijf uit de handen van de vier die op je jagen.
 Na een grote potion vluchten ze, en jaag jij op hen.
 
 Starten: dubbelklik op Omnomnibus.exe. Laat hem in deze map staan, met de bestanden ernaast.

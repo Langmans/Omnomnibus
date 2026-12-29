@@ -22,8 +22,10 @@ local STEP_CELLS, STEP_VOLUME, MUSIC_VOLUME = 3, 0.35, 0.3
 
 -- A text in a theme's letters that is more than this many times too wide wraps after all.
 local MOST_OVER = 1.8
--- How much is seen of a rogue that is vanished.
-local VANISHED = 0.3
+-- How much is seen of a rogue that is vanished, and of a player nobody can find.
+local VANISHED, HIDDEN = 0.3, 0.45
+-- How large a power is, beside someone in the maze.
+local POWER_SIZE = 0.85
 
 ---@param Addon table the addon's namespace
 ---@param love table
@@ -40,6 +42,8 @@ return function(Addon, love)
     local fonts = {}
     local stones, keys = {}, {}
     local Print = require("src.ink")(love)
+    local powers = require("src.powers")(love, Addon)
+    view.powers = powers
     local murlocLooksLeft = true
 
     ---The letters are made for the size they are shown at, else they blur.
@@ -129,7 +133,8 @@ return function(Addon, love)
 
     ---@return table? image nil for the look of plain discs, and for an icon that is not there
     local function Icon(name, grey)
-        return name and Addon.db.profile.look ~= "discs" and view.art.Icon(name, grey) or nil
+        if not name or Addon.db.profile.look == "discs" then return end
+        return view.art.Icon(name, grey) or powers.Icon(name)
     end
 
     local function DrawIcon(image, x, y, size, alpha, mirrored)
@@ -205,6 +210,13 @@ return function(Addon, love)
         if size == 1 then Disc(x + Maze.DX[actor.dir] * 0.22, y + Maze.DY[actor.dir] * 0.22, 0.25, "background") end
     end
 
+    ---A ring behind somebody in a pack, where nobody has one else.
+    local function Halo(game, actor, color, alpha)
+        if not view.art.own then return end
+        local x, y = game:Where(actor)
+        Disc(x, y, Window.RING_SIZE * 1.15, color, 0.6 * alpha)
+    end
+
     ---Who a hunter is, small at its top right and left, as the addon has it. A pack's figures say it themselves.
     ---@param name string the icon it has now
     ---@param face string the one it has when it hunts
@@ -260,6 +272,11 @@ return function(Addon, love)
         for name in pairs(ours) do
             Addon.Voices[name] = (view.art.voices or ours)[name]
         end
+        local art = view.art
+        if art.Classes then
+            art.classes = art.classes or art.Classes(ours.CLASSES)
+            Addon.Voices.CLASSES = art.classes
+        end
         Addon.Voices.Cast(math.random)
         castFor = view.art
     end
@@ -277,11 +294,12 @@ return function(Addon, love)
 
     function view:OnEvent(event, which)
         if event == "level" then Cast() end
-        if self.art.OnEvent then self.art.OnEvent(event) end
+        if self.art.OnEvent then self.art.OnEvent(event, which) end
         if not self.art.own then
             Addon.Voices.Play(event, which)
         elseif Addon.db.profile.sounds then
             self.art.Event(event)
+            powers.Event(event, which)
         end
     end
 
@@ -461,15 +479,22 @@ return function(Addon, love)
         local blink = game.shield < WARNING and math.floor(game.shield * 6) % 2 == 0
         local bite = view.art.own and math.floor(love.timer.getTime() * 2 * BITES) % 2 == 1
         local murloc = bite and Icon("murloc2") or Icon("murloc")
-        if game.shield > 0 and not blink then
+        if game.shield > 0 and not blink or game.shield <= 0 and game.ward then
             local x, y = game:Where(player)
-            Disc(x, y, murloc and 1.7 or 1.5, "shield", 0.45)
+            Disc(x, y, murloc and 1.7 or 1.5, game.shield > 0 and "shield" or "ward", 0.45)
+        end
+        local power = game.power
+        -- It blinks before it goes.
+        if power and (power.time > WARNING or math.floor(power.time * 6) % 2 == 1) then
+            Figure(game, power, power.kind, Icon(power.kind), POWER_SIZE, 1)
         end
         -- Its icon looks right; up and down it stays as it was.
         if Maze.DX[player.dir] ~= 0 then murlocLooksLeft = player.dir == Maze.LEFT end
         -- Slain, it shrinks away.
         local size = game:State() == "dying" and math.max(1 - game.machine.time, 0.05) or 1
-        Figure(game, player, "murloc", murloc, size, 1, murlocLooksLeft)
+        local hidden = game.vanish > 0 and HIDDEN or 1
+        if game.haste > 0 then Halo(game, player, "haste", hidden) end
+        Figure(game, player, game.haste > 0 and "haste" or "murloc", murloc, size, hidden, murlocLooksLeft)
         for _, hunter in ipairs(game.hunters) do
             local state = hunter.machine.name
             local isSpirit = state == "spirit"
@@ -485,10 +510,11 @@ return function(Addon, love)
                 color = state
                 alpha = hunter.kind.key == "rogue" and VANISHED or 1
                 image = Icon(hunter.kind.key .. "Escape") or image
-                if view.art.own then
-                    local x, y = game:Where(hunter)
-                    Disc(x, y, Window.RING_SIZE * 1.15, color, 0.6 * alpha)
-                end
+                Halo(game, hunter, color, alpha)
+            end
+            if game.freeze > 0 and not isSpirit then
+                color = "freeze"
+                Halo(game, hunter, color, alpha)
             end
             Figure(game, hunter, color, image, 1, alpha)
             DrawBadges(game, hunter, name, face, alpha)

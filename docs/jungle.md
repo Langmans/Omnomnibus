@@ -3,10 +3,10 @@
 You are a gorilla, and the animals of the jungle have your bananas. **T** has it in the list of [themes](themes.md). There is no
 game of it: everything was made for Omnomnibus and comes along.
 
-![The forest, who runs from the barrel, and bananas in the mine](jungle.jpg)
+![The forest, who runs from the barrel, and the mine](jungle.jpg)
 
 You eat bananas. The big potion is a barrel to throw: as long as it works they run. Sun falls through the leaves of the forest,
-and in the mine you have a lamp. Who catches all four with one barrel has it rain bananas.
+and in the mine you have a lamp.
 
 | Key | |
 |---|---|

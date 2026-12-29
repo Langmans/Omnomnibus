@@ -1,178 +1,207 @@
-# The game's own files that tools/desktop uses, by FileDataID; tools/desktop/fetch takes them out of the
-# game on this computer.
-# icon <name> <file> [left top size: its part of the picture]
+# The files of World of Warcraft that its theme uses, by FileDataID. They are taken out of the
+# player's own game. After the # is what it is, and what the file is called in the game.
+# icon <name> <file> [left top size: its part of the picture]; the next one of that name is for when it is not there
 # board <name> <wall> <floor>
 # font title <file>
 # sound <sound kit> <files, one of them by chance>
 # music <name> <files, one after another by chance>
-board blackfathom 126995 188997
-board sunkentemple 128956 128924
-board stranglethorn 188817 188819
-board wailingcaverns 129653 189003
-font title 615960
-icon murloc 134169
-icon fleeing 136071
-icon big 135896
-icon ogre 236695
-icon gnoll 134163
-icon centaur 134151
-icon kobold 134168
-icon coin 1667824 197 1 20
-icon warrior 626008
-icon rogue 626005
-icon hunter 626000
-icon mage 626001
-icon warriorEscape 132362
-icon rogueEscape 132331
-icon hunterEscape 132369
-icon mageEscape 135841
-icon human1 236448
-icon human2 236447
-icon orc1 236452
-icon orc2 236451
-icon dwarf1 236444
-icon dwarf2 236443
-icon nightElf1 236450
-icon nightElf2 236449
-icon undead1 236458
-icon undead2 236457
-icon tauren1 236454
-icon tauren2 236453
-icon gnome1 236446
-icon gnome2 236445
-icon troll1 236456
-icon troll2 236455
-icon skyborne1 8200220 259 1 256
-icon skyborne2 8200220 1 1 256
-sound 213 541156
-sound 229 542439
-sound 1489 569738
-sound 414 555993 556002
-sound 396 557656
-sound 397 557659 557663 557654
-sound 400 557653
-sound 1015 550351
-sound 306 550350 550345 550339 550333 550335 550337 550336
-sound 308 550348
-sound 1044 546050
-sound 1040 546042 546048 546051 546046
-sound 1043 546049
-sound 694 553311
-sound 314 553318
-sound 120 567428
-sound 416 556000
-sound 417 556003 556004 556005
-sound 2550 540184 540103 540165 540098
-music battle 53591 53592 53605 53609 53610 53225 53226 53227 53228 53229 53230
-sound 420 555995
-sound 878 567439
-sound 888 567431
-sound 1318 542490
-sound 1322 541234
-sound 1356 542447
-sound 1364 542480
-sound 2679 540695
-sound 2691 540626
-sound 2703 541414
-sound 2715 541321
-sound 2727 540083
-sound 2739 539995
-sound 2751 541124
-sound 2763 541024
-sound 2775 542746
-sound 2787 542698
-sound 2800 543044
-sound 2812 542977
-sound 2837 540494
-sound 2861 543317
-sound 2873 543251
-sound 2928 542308
-sound 2932 542325 542324
-sound 2936 542388
-sound 2940 542359
-sound 2944 542372
-sound 2959 542401
-sound 3272 542341
-sound 3278 542347
-sound 3304 542459
-sound 3310 542463
-sound 6894 539798
-sound 6896 539805
-sound 6899 539884
-sound 6903 539883
-sound 6904 540272
-sound 6908 540268
-sound 6909 540270
-sound 6913 540267
-sound 6914 540538
-sound 6918 540540
-sound 6919 540738
-sound 6923 540739
-sound 6924 540867
-sound 6928 540877
-sound 6929 540948
-sound 6933 540945
-sound 6934 541159
-sound 6938 541153
-sound 6939 541229
-sound 6943 541230
-sound 6944 542805
-sound 6948 542806
-sound 6949 542903
-sound 6953 542898
-sound 6954 543086
-sound 6958 543091
-sound 6959 543087
-sound 6963 543094
-sound 6965 542517
-sound 6969 542518
-sound 6970 542609
-sound 6974 542595
-sound 354610 7973521 7973523 7973525 7973527 7973529
-sound 354617 7972812 7972814 7972816 7972818 7972820 7972822 7972824
-sound 356822 8036411 8036413 8036415
-sound 356874 8036475 8036477 8036479 8036481
-sound 356880 7744914
-sound 357271 8062211 8062213 8062215
-sound 357323 8062277 8062279 8062282
-sound 357329 7744508
-sound 1484 569764
-sound 2559 569765
-sound 3324 568798
-sound 3660 568510
-sound 6100 540003 540012 539996
-sound 6110 540054 540056 540040 540074
-sound 6119 540440 540429 540433
-sound 6128 540496 540514 540506
-sound 6137 540614 540658 540607
-sound 6165 540673 540683 540700 540698
-sound 6174 541068 541039 541074
-sound 6183 541128 541094 541083
-sound 6354 541340 541326 541343
-sound 6363 541428 541390 541416
-sound 6372 542980 543005 542979
-sound 6381 543042 543080 543059
-sound 6390 543252 543240 543239
-sound 6399 543324 543296 543286 543295
-sound 6408 542681 542675 542723
-sound 6417 542749 542743 542780
-sound 356875 7744906 7744907 7744908
-sound 357324 7744500 7744501 7744502
-sound 6895 539792
-sound 6901 539875
-sound 6906 540273
-sound 6911 540264
-sound 6916 540533
-sound 6921 540736
-sound 6926 540873
-sound 6931 540957
-sound 6936 541149
-sound 6941 541240
-sound 6946 542815
-sound 6951 542887
-sound 6956 543084
-sound 6961 543090
-sound 6967 542519
-sound 6972 542601
-sound 356824 8036417 8036419
-sound 357273 8062218 8062220 8062222
+# table <name> <file: rows of numbers, which are kept as text>
+table classes 1343386  # charbaseinfo
+board blackfathom 126995 188997  # bm_bf_stonewall01 + westfalloceanfloorbase
+board sunkentemple 128956 128924  # stu_sunken_underwaterbrick + stu_sunken_floor02
+board stranglethorn 188817 188819  # stranglethorncobblestoneroad + stranglethorndirt03
+board wailingcaverns 129653 189003  # stu_wc_interiorrock1 + westfallsandbase
+font title 615960  # frizqt__
+icon murloc 134169  # inv_misc_head_murloc_01
+icon fleeing 136071  # spell_nature_polymorph
+icon big 135896  # spell_holy_divineintervention
+icon ogre 236695  # achievement_reputation_ogre
+icon gnoll 134163  # inv_misc_head_gnoll_01
+icon centaur 134151  # inv_misc_head_centaur_01
+icon kobold 134168  # inv_misc_head_kobold_01
+icon coin 1667824 197 1 20  # moneyframe
+icon warrior 626008  # classicon_warrior
+icon rogue 626005  # classicon_rogue
+icon hunter 626000  # classicon_hunter
+icon mage 626001  # classicon_mage
+icon warriorEscape 132362  # ability_warrior_shieldwall
+icon rogueEscape 132331  # ability_vanish
+icon hunterEscape 132369  # ability_whirlwind
+icon mageEscape 135841  # spell_frost_frost
+icon haste 132307  # ability_rogue_sprint
+icon freeze 135848  # spell_frost_frostnova
+icon blast 135826  # spell_fire_selfdestruct
+icon vanish 132331  # ability_vanish
+icon ward 135940  # spell_holy_powerwordshield
+icon human1 236448  # achievement_character_human_male
+icon human2 236447  # achievement_character_human_female
+icon orc1 236452  # achievement_character_orc_male
+icon orc2 236451  # achievement_character_orc_female
+icon dwarf1 236444  # achievement_character_dwarf_male
+icon dwarf2 236443  # achievement_character_dwarf_female
+icon nightElf1 236450  # achievement_character_nightelf_male
+icon nightElf2 236449  # achievement_character_nightelf_female
+icon undead1 236458  # achievement_character_undead_male
+icon undead2 236457  # achievement_character_undead_female
+icon tauren1 236454  # achievement_character_tauren_male
+icon tauren2 236453  # achievement_character_tauren_female
+icon gnome1 236446  # achievement_character_gnome_male
+icon gnome2 236445  # achievement_character_gnome_female
+icon troll1 236456  # achievement_character_troll_male
+icon troll2 236455  # achievement_character_troll_female
+icon human1 340851 0 0 64  # ui-charactercreate-racesround
+icon dwarf1 340851 64 0 64  # ui-charactercreate-racesround
+icon gnome1 340851 128 0 64  # ui-charactercreate-racesround
+icon nightElf1 340851 192 0 64  # ui-charactercreate-racesround
+icon tauren1 340851 0 64 64  # ui-charactercreate-racesround
+icon undead1 340851 64 64 64  # ui-charactercreate-racesround
+icon troll1 340851 128 64 64  # ui-charactercreate-racesround
+icon orc1 340851 192 64 64  # ui-charactercreate-racesround
+icon human2 340851 0 128 64  # ui-charactercreate-racesround
+icon dwarf2 340851 64 128 64  # ui-charactercreate-racesround
+icon gnome2 340851 128 128 64  # ui-charactercreate-racesround
+icon nightElf2 340851 192 128 64  # ui-charactercreate-racesround
+icon tauren2 340851 0 192 64  # ui-charactercreate-racesround
+icon undead2 340851 64 192 64  # ui-charactercreate-racesround
+icon troll2 340851 128 192 64  # ui-charactercreate-racesround
+icon orc2 340851 192 192 64  # ui-charactercreate-racesround
+icon skyborne1 8200220 259 1 256  # Skyborne, their portraits of the character screen
+icon skyborne2 8200220 1 1 256  # Skyborne, their portraits of the character screen
+icon chicken 133971  # inv_misc_food_15
+sound 213 541156  # orc woman dies: morcfemaledeathvoxa
+sound 229 542439  # tauren woman dies: taurenfemalefinaldeatha
+sound 1489 569738  # divineshield
+sound 414 555993 556002  # mmurlocfidget2a
+sound 396 557656  # mogreaggro1
+sound 397 557659 557663 557654  # mogreattack1
+sound 400 557653  # mogredeath1
+sound 1015 550351  # mgnollaggro1
+sound 306 550350 550345 550339 550333 550335 550337 550336  # mgnollattack1
+sound 308 550348  # mgnolldeath1
+sound 1044 546050  # centauraggroa
+sound 1040 546042 546048 546051 546046  # centaurattacka
+sound 1043 546049  # centaurdeatha
+sound 694 553311  # mkoboldaggroa
+sound 314 553318  # mkobolddeatha
+sound 120 567428  # lootcoinsmall
+sound 416 556000  # mmurlocaggroold
+sound 417 556003 556004 556005  # mmurlocattacka
+sound 2550 540184 540103 540165 540098  # footstepfisha
+music battle 53591 53592 53605 53609 53610 53225 53226 53227 53228 53229 53230  # naxxramasabominationboss1, naxxramasabominationboss2, naxxramasplagueboss1, naxxramasspiderboss1, naxxramasspiderboss2, battle01, battle02, battle03, battle04, battle05, battle06
+sound 420 555995  # mmurlocdeath2a
+sound 878 567439  # iquestcomplete
+sound 888 567431  # levelup
+sound 1318 542490  # undead man dies: undeadmalemaindeath
+sound 1322 541234  # orc man dies: orcmaledeath
+sound 1356 542447  # tauren man dies: taurenmalemaindeatha
+sound 1364 542480  # undead woman dies: undeadfemalefinaldeath
+sound 2679 540695  # human man, /rude: humanmaleraspberry01
+sound 2691 540626  # human woman, /rude: humanfemaleraspberry01
+sound 2703 541414  # orc man, /rude: orcmaleraspberry01
+sound 2715 541321  # orc woman, /rude: orcfemaleraspberry01
+sound 2727 540083  # dwarf man, /rude: dwarfmaleraspberry01
+sound 2739 539995  # dwarf woman, /rude: dwarffemaleraspberry01
+sound 2751 541124  # night elf man, /rude: nightelfmaleraspberry01
+sound 2763 541024  # night elf woman, /rude: nightelffemaleraspberry01
+sound 2775 542746  # undead man, /rude: undeadmaleraspberry01
+sound 2787 542698  # undead woman, /rude: undeadfemaleraspberry01
+sound 2800 543044  # tauren man, /rude: taurenmaleraspberry01
+sound 2812 542977  # tauren woman, /rude: taurenfemaleraspberry01
+sound 2837 540494  # gnome man, /rude: gnomemaleraspberry01
+sound 2861 543317  # troll man, /rude: trollmaleraspberry01
+sound 2873 543251  # troll woman, /rude: trollfemaleraspberry01
+sound 2928 542308  # dwarf woman dies: dwarffemalemaindeatha
+sound 2932 542325 542324  # dwarf man dies: dwarfmalemaindeatha
+sound 2936 542388  # night elf woman dies: nightelffemalemaindeath
+sound 2940 542359  # human woman dies: humanfeamlemaindeatha
+sound 2944 542372  # human man dies: humanmalemaindeatha
+sound 2959 542401  # night elf man dies: nightelfmalemaindeath
+sound 3272 542341  # gnome woman dies: gnomefemalemaindeatha
+sound 3278 542347  # gnome man dies: gnomemalemaindeatha
+sound 3304 542459  # troll woman dies: trollfemalmaindeath
+sound 3310 542463  # troll man dies: trollmalemaindeath
+sound 6894 539798  # dwarf woman, /lol: dwarffemalelaugh01
+sound 6896 539805  # dwarf woman, /chicken: dwarffemalechicken01
+sound 6899 539884  # dwarf man, /chicken: dwarfmalechicken01
+sound 6903 539883  # dwarf man, /lol: dwarfmalelaugh01
+sound 6904 540272  # gnome woman, /chicken: gnomefemalechicken01
+sound 6908 540268  # gnome woman, /lol: gnomefemalelaugh01
+sound 6909 540270  # gnome man, /chicken: gnomemalechicken01
+sound 6913 540267  # gnome man, /lol: gnomemalelaugh01
+sound 6914 540538  # human woman, /chicken: humanfemalechicken01
+sound 6918 540540  # human woman, /lol: humanfemalelaugh01
+sound 6919 540738  # human man, /chicken: humanmalechicken01
+sound 6923 540739  # human man, /lol: humanmalelaugh01
+sound 6924 540867  # night elf woman, /chicken: nightelffemalechicken01
+sound 6928 540877  # night elf woman, /lol: nightelffemalelaugh01
+sound 6929 540948  # night elf man, /chicken: nightelfmalechicken01
+sound 6933 540945  # night elf man, /lol: nightelfmalelaugh01
+sound 6934 541159  # orc woman, /chicken: orcfemalechicken01
+sound 6938 541153  # orc woman, /lol: orcfemalelaugh01
+sound 6939 541229  # orc man, /chicken: orcmalechicken01
+sound 6943 541230  # orc man, /lol: orcmalelaugh01
+sound 6944 542805  # tauren woman, /chicken: taurenfemalechicken01
+sound 6948 542806  # tauren woman, /lol: taurenfemalelaugh01
+sound 6949 542903  # tauren man, /chicken: taurenmalechicken01
+sound 6953 542898  # tauren man, /lol: taurenmalelaugh01
+sound 6954 543086  # troll woman, /chicken: trollfemalechicken01
+sound 6958 543091  # troll woman, /lol: trollfemalelaugh01
+sound 6959 543087  # troll man, /chicken: trollmalechicken01
+sound 6963 543094  # troll man, /lol: trollmalelaugh01
+sound 6965 542517  # undead woman, /chicken: undeadfemalechicken01
+sound 6969 542518  # undead woman, /lol: undeadfemalelaugh01
+sound 6970 542609  # undead man, /chicken: undeadmalechicken01
+sound 6974 542595  # undead man, /lol: undeadmalelaugh01
+sound 354610 7973521 7973523 7973525 7973527 7973529  # skyborne woman dies
+sound 354617 7972812 7972814 7972816 7972818 7972820 7972822 7972824  # skyborne man dies
+sound 356822 8036411 8036413 8036415  # skyborne woman, /chicken
+sound 356874 8036475 8036477 8036479 8036481  # skyborne woman, /lol
+sound 356880 7744914  # skyborne woman, /rude
+sound 357271 8062211 8062213 8062215  # skyborne man, /chicken
+sound 357323 8062277 8062279 8062282  # skyborne man, /lol
+sound 357329 7744508  # skyborne man, /rude
+sound 1484 569764  # firecast
+sound 2559 569765  # icecast
+sound 3324 568798  # vanish
+sound 3339 568146  # bullrush
+sound 3076 569378  # frostnova
+sound 3077 568641  # flamestrike
+sound 2562 569763  # holycast
+sound 39 569738  # divineshield
+sound 3660 568510  # defensivestance
+sound 6100 540003 540012 539996  # dwarf woman, /no: dwarffemaleno01
+sound 6110 540054 540056 540040 540074  # dwarf man, /no: dwarfmaleno01
+sound 6119 540440 540429 540433  # gnome woman, /no: gnomefemaleno01
+sound 6128 540496 540514 540506  # gnome man, /no: gnomemaleno01
+sound 6137 540614 540658 540607  # human woman, /no: humanfemaleno01
+sound 6165 540673 540683 540700 540698  # human man, /no: humanmaleno01
+sound 6174 541068 541039 541074  # night elf woman, /no: nightelffemaleno01
+sound 6183 541128 541094 541083  # night elf man, /no: nightelfmaleno01
+sound 6354 541340 541326 541343  # orc woman, /no: orcfemaleno01
+sound 6363 541428 541390 541416  # orc man, /no: orcmaleno01
+sound 6372 542980 543005 542979  # tauren woman, /no: taurenfemaleno01
+sound 6381 543042 543080 543059  # tauren man, /no: taurenmaleno01
+sound 6390 543252 543240 543239  # troll woman, /no: trollfemaleno01
+sound 6399 543324 543296 543286 543295  # troll man, /no: trollmaleno01
+sound 6408 542681 542675 542723  # undead woman, /no: undeadfemaleno01
+sound 6417 542749 542743 542780  # undead man, /no: undeadmaleno01
+sound 356875 7744906 7744907 7744908  # skyborne woman, /no
+sound 357324 7744500 7744501 7744502  # skyborne man, /no
+sound 6895 539792  # dwarf woman, /cry: dwarffemalecry01
+sound 6901 539875  # dwarf man, /cry: dwarfmalecry01
+sound 6906 540273  # gnome woman, /cry: gnomefemalecry01
+sound 6911 540264  # gnome man, /cry: gnomemalecry01
+sound 6916 540533  # human woman, /cry: humanfemalecry01
+sound 6921 540736  # human man, /cry: humanmalecry01
+sound 6926 540873  # night elf woman, /cry: nightelffemalecry01
+sound 6931 540957  # night elf man, /cry: nightelfmalecry01
+sound 6936 541149  # orc woman, /cry: orcfemalecry01
+sound 6941 541240  # orc man, /cry: orcmalecry01
+sound 6946 542815  # tauren woman, /cry: taurenfemalecry01
+sound 6951 542887  # tauren man, /cry: taurenmalecry01
+sound 6956 543084  # troll woman, /cry: trollfemalecry01
+sound 6961 543090  # troll man, /cry: trollmalecry01
+sound 6967 542519  # undead woman, /cry: undeadfemalecry01
+sound 6972 542601  # undead man, /cry: undeadmalecry01
+sound 356824 8036417 8036419  # skyborne woman, /cry
+sound 357273 8062218 8062220 8062222  # skyborne man, /cry

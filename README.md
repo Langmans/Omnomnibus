@@ -1,8 +1,18 @@
 # Omnomnibus
 
-You are a murloc in a maze. Swallow every coin, and stay out of the hands of the four who hunt you: after a
-big potion they flee, and you hunt them. The game of the World of Warcraft addon
-[Murgulp](https://github.com/Langmans/Murgulp), in a window of its own. You need no World of Warcraft for it.
+An arcade maze game. You are hungry: swallow every coin, and stay out of the hands of the four who hunt you. After a big
+potion they flee, and you hunt them.
+
+What it looks and sounds like is up to you. It begins with lines of neon, and there are thirteen more
+[themes](docs/themes.md): a gorilla in the jungle, a knight of the stars, a plumber among what lives in a drain. World of Warcraft,
+Diablo II, Age of Empires II, Duke Nukem 3D, Red Alert 2 and Dungeon Keeper 2 are themes too, with the pictures and voices of
+the game itself for whoever has it.
+
+![Six themes, one after the other, as the game plays by itself](docs/omnomnibus.webp)
+
+**[See and hear all fourteen](docs/films.md)**
+
+There are fourteen easter eggs too, one in every theme. Which, and how, is for you to find out.
 
 ![Three themes: Arcade, Dungeon Crawl and Kenney's Animals](docs/themes.jpg)
 
@@ -23,6 +33,7 @@ Windows has been tried.
 | P | pause; it also pauses when you go to another window |
 | 1 2 3 4 | a new game on Easy, Normal, Hard without spells or Hard |
 | T | the [theme](docs/themes.md), and who made it |
+| G | your games: which of them lend their theme something, and what is missing |
 | Tab | the game plays by itself, and back |
 | M | sounds off and on |
 | N | music off and on |
@@ -31,8 +42,24 @@ Windows has been tried.
 | F11 or Alt+Enter | full screen |
 | Esc | stop |
 
+### Powers
+
+Now and then a power lies where the coins are gone. It is there for ten seconds, and works as soon as you are on it.
+
+![Lightning, a snowflake, a bomb, a ghost and a shield](docs/powers.png)
+
+| | |
+|---|---|
+| Lightning | you are faster for 6 seconds |
+| Snowflake | they stand still for 4 seconds, and you can catch them |
+| Bomb | catches everyone near you |
+| Ghost | for 6 seconds they do not know where you are |
+| Shield | the next hit does nothing |
+
+World of Warcraft and Duke Nukem 3D have pictures of their own for them.
+
 The game is in English, Dutch, German, Spanish, French, Russian and Korean. At first it takes the language of
-Windows; the welcome has them all to choose from.
+Windows; the welcome has them all to choose from. The voices of your own games speak the language you have the game in.
 
 ![The theme Diablo II](docs/diablo2.jpg)
 
@@ -57,8 +84,9 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 
 ## More
 
+- [Films](docs/films.md) of every theme.
 - [Themes](docs/themes.md): those that come along, with their makers, and how to make one of your own.
-- [Diablo II](docs/diablo-2.md): a painted theme with a cow, the heroes who hunt it, and some surprises. Whoever has the game
+- [Diablo II](docs/diablo-2.md): a painted theme with a cow, and the heroes who hunt it. Whoever has the game
   drags its folder onto the window for the sounds.
 - [Age of Empires II](docs/age-of-empires-2.md): a monk who sings his enemies over to his side. Painted, and with the
   game's own portraits and sounds for whoever drags its folder onto the window.
@@ -67,9 +95,10 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [Robot from the future](docs/robot.md): steel, red eyes and the last people. All our own, there is no game of it.
 - [Red Alert 2: Yuri's Revenge](docs/red-alert-2.md): a brain in a jar gives you the minds of who hunts you. Painted, and with
   the game's own voices and music for whoever has it.
-- [Dungeon Keeper 2](docs/dungeon-keeper-2.md): an imp in its own cellar, a heart that wakes the reaper, and a disco. Painted, and
+- [Dungeon Keeper 2](docs/dungeon-keeper-2.md): an imp in its own cellar, and a heart that wakes the reaper. Painted, and
   with the game's own adviser, creatures and music for whoever has it.
 - [Gorilla in the jungle](docs/jungle.md): bananas, a barrel and a crocodile with a hat. All our own.
+- [Knight of the stars, the elf and the lantern, and the plumber in the pipes](docs/own-tales.md): all our own.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.

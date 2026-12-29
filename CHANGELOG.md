@@ -1,9 +1,27 @@
 # Changelog
 
+## 0.10.0
+
+- Powers: now and then one lies where the coins are gone, for ten seconds. You are faster, they freeze, a bomb goes off, they lose
+  sight of you, or the next hit does nothing.
+- Duke Nukem 3D has its own: steroids, a freezethrower, a pipe bomb, the Holoduke, and a toilet. Drag the Duke folder onto the window
+  once more for them, and that of World of Warcraft for its spells.
+- World of Warcraft can be any of its versions now, not only Forever: Classic Era, TBC, Mists and Retail too. Who hunts you is
+  of a race and class that go together in the versions you have. Drag the folder of one version to have only that one.
+- **G** shows your games: which are here, what is missing of them, and which folder to drag. When a new version needs more of a
+  game, that screen comes by itself, once.
+- Duke and the adviser of Dungeon Keeper 2 only ask what you are waiting for when you stand still.
+- The adviser of Dungeon Keeper 2 finishes his line before he begins another.
+- Every theme has an easter egg now, Arcade, Dungeon Crawl, Kenney's Animals and World of Warcraft too. That makes fourteen, and
+  finding them is up to you.
+- Three themes of our own: Knight of the stars, The elf and the lantern, and The plumber in the pipes. Each has eight who hunt you,
+  two boards, its own music and an easter egg.
+- The game begins as the arcade game it is, also for whoever has World of Warcraft: that is one of the themes, under T. It
+  has an icon of its own: a hungry bus.
+
 ## 0.9.1
 
-- Duke Nukem 3D: the club is gone. The second board is a nest of the aliens, and who catches all four with one atom sets off
-  pipe bombs all over the place, with the game's own fire.
+- Duke Nukem 3D: the club is gone. The second board is a nest of the aliens, and the easter egg is another one.
 - Duke's lines are sorted again: what makes no sense here is out, and the taunts that players sent each other are in. He
   also has something to say when a level is done. Drag the Duke folder onto the window once more for all of this.
 - In every theme you hear, now and then, who hunts you as it comes near.
@@ -23,7 +41,7 @@
 
 ## 0.8.0
 
-- A new theme, Dungeon Keeper 2: an imp in its own cellar, a heart that wakes the reaper, and a disco for who catches all four.
+- A new theme, Dungeon Keeper 2: an imp in its own cellar, a heart that wakes the reaper, and an easter egg.
   Painted, with lines of our own; with the game's own adviser, creatures and music when you drag its folder onto the window.
 - A new theme, Gorilla in the jungle: bananas, a barrel to throw, and a crocodile with a hat. All our own.
 - On Hard one in three of those who flee has a spell against you, once a level: a warrior and a rogue hunt on,

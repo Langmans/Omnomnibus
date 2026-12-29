@@ -23,7 +23,8 @@ local SOUNDS = {
     [120] = "coin",
 }
 -- What the adviser says himself: one line at a time.
-local SAID = { level = true, idle = true, damn = true, cleared = true, extraLife = true, king = true, over = true }
+local SAID =
+    { level = true, idle = true, chat = true, damn = true, cleared = true, extraLife = true, king = true, over = true }
 -- He makes fun of who does nothing after this many seconds, and of who was caught after so many.
 local QUIET, AFTER = 12, 1.6
 local EMBER, GOLD = { 1, 0.16, 0.05 }, { 1, 0.75, 0.25 }
@@ -45,7 +46,8 @@ local made = {
     cleared = 2,
     extraLife = 1,
     king = 1,
-    idle = 5,
+    idle = 2,
+    chat = 3,
     over = 1,
     disco = 1,
 }
@@ -137,7 +139,9 @@ return function(love, list, open, Addon, pack)
     require("src.speaker")(love, art, own, Addon, {
         said = SAID,
         idle = "idle",
+        chat = "chat",
         quiet = QUIET,
+        patient = true,
         caught = "damn",
         after = AFTER,
     })

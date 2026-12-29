@@ -1,4 +1,4 @@
-"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber and icon, as painted.py does painted/diablo2.
+"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf and plumber, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
     python tools/painted_more.py cut <folder> <theme> [names]
@@ -8,7 +8,6 @@ The folder has a folder per theme. The heroes are nobody who exists, and no copi
 
 import pathlib
 import random
-import struct
 import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -209,12 +208,12 @@ THEMES = {
         "overall and a big wrench over his shoulder." + FACE + "dark blue.",
         "snail": PIPES + "an angry snail with an iron bucket as its house and eyes on stalks." + FACE + "dark red.",
         "rat": PIPES + "a sneaky sewer rat with a torn ear, big front teeth and a fish bone in its mouth." + FACE + "dark ochre.",
-        "crab": PIPES + "a grumpy green crab holding a rusty tap in its claw." + FACE + "dark green.",
+        "crab": PIPES + "a grumpy crab, a crustacean with a wide flat hard green shell, two eyes on short stalks and two huge pincers, one of them pinching a rusty tap." + FACE + "dark green.",
         "frog": PIPES + "a grand frog with a shower cap, half closed eyes and a bubble pipe." + FACE + "dark blue.",
         "turnip": PIPES + "a furious purple and white turnip with a face, thick eyebrows and a tuft of leaves." + FACE + "dark red.",
         "roach": PIPES + "a cockroach with a broad shameless grin, long feelers and a stained bow tie." + FACE + "dark ochre.",
-        "eel": PIPES + "an electric eel with a nasty grin and small yellow sparks around its head." + FACE + "dark green.",
-        "clog": PIPES + "a monster of wet brown hair and soap foam out of a drain, two round white eyes and a wide mouth." + FACE + "dark blue.",
+        "eel": PIPES + "a long snake-like yellow fish, an electric eel, coiled like a spring, with a nasty toothy grin, a fin along its back and small lightning bolts around it." + FACE + "dark green.",
+        "clog": PIPES + "a round fuzzy blob of slimy tangled dark brown fibres that rises out of a metal drain grate, a creature without skin, arms or neck, with two round white eyes, one bigger than the other, a wide mouth full of crooked teeth and some soap bubbles." + FACE + "dark blue.",
         "nut": "A bright painting of one single shiny brass hexagonal nut with a round hole in the middle, seen straight from the front, with a thick dark outline." + THING,
         "wrench": "A bright painting of one big golden pipe wrench, shining, standing diagonally, with a thick dark outline." + THING,
         "cellar-wall": FLAT[0] + "rows of shining copper water pipes close together, with bends, rings and a few small red valves." + FLAT[1],
@@ -222,16 +221,10 @@ THEMES = {
         "bath-wall": FLAT[0] + "glossy turquoise square bathroom tiles with white joints." + FLAT[1],
         "bath-floor": FLAT[0] + "small dark navy blue hexagonal floor tiles, a few of them lighter." + FLAT[1],
     },
-    "icon": {
-        "murloc": "A bright clear painting for the icon of a computer game: the head of a cheerful murloc, a green blue fish man with "
-        "a big open mouth, round yellow eyes and a tall orange fin on its head, seen half from the side, thick dark outline, "
-        "in a round golden bubble. The background is plain black, empty, and reaches all edges. Bold clear shapes that read well when very small. No letters.",
-    },
 }
 # The middle of what is shown and how much around it, of 256; the rest is shown whole.
 # Without what is behind them.
 LOOSE = ("banana",)
-ICON_SIZES, ICON_SHOWN = (16, 32, 48, 64, 128, 256), 0.945
 CUT = {
     ("duke", "hero"): (128, 96, 190),
     ("duke", "pig"): (128, 112, 206),
@@ -291,6 +284,39 @@ CUT = {
     ("keeper", "goblin"): (138, 100, 180),
     ("keeper", "skeleton"): (142, 100, 180),
     ("keeper", "warlock"): (134, 78, 152),
+    ("stars", "hero"): (142, 96, 186),
+    ("stars", "tyrant"): (138, 96, 196),
+    ("stars", "smuggler"): (130, 94, 180),
+    ("stars", "bounty"): (150, 102, 192),
+    ("stars", "oracle"): (118, 104, 196),
+    ("stars", "soldier"): (120, 100, 196),
+    ("stars", "toad"): (142, 176, 160),
+    ("stars", "yeti"): (128, 120, 220),
+    ("stars", "probe"): (122, 108, 206),
+    ("stars", "crystal"): (128, 126, 240),
+    ("stars", "sun"): (128, 126, 232),
+    ("elf", "hero"): (128, 104, 196),
+    ("elf", "pumpkin"): (128, 116, 220),
+    ("elf", "scarecrow"): (132, 114, 190),
+    ("elf", "stag"): (126, 112, 220),
+    ("elf", "witch"): (126, 126, 220),
+    ("elf", "beetle"): (136, 96, 196),
+    ("elf", "chest"): (134, 120, 210),
+    ("elf", "owl"): (132, 104, 204),
+    ("elf", "ghost"): (126, 100, 190),
+    ("elf", "gem"): (130, 118, 222),
+    ("elf", "lamp"): (128, 130, 250),
+    ("plumber", "hero"): (126, 110, 200),
+    ("plumber", "snail"): (134, 120, 226),
+    ("plumber", "rat"): (134, 128, 206),
+    ("plumber", "frog"): (128, 118, 222),
+    ("plumber", "turnip"): (128, 130, 250),
+    ("plumber", "roach"): (128, 140, 210),
+    ("plumber", "nut"): (128, 132, 206),
+    ("plumber", "wrench"): (128, 128, 250),
+    ("plumber", "crab"): (128, 128, 250),
+    ("plumber", "eel"): (134, 96, 170),
+    ("plumber", "clog"): (128, 124, 236),
 }
 
 
@@ -310,28 +336,6 @@ def loose(image, file):
     image.resize((image.width // 2, image.height // 2), Image.LANCZOS).save(file, optimize=True)
 
 
-def icon(image):
-    """That of the window, and the one for the program: in the sizes LÖVE's has, not squeezed, so tools/build.py can put
-    each in the place of LÖVE's. https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)"""
-    middle, half = (image.width // 2, image.height // 2), round(image.width * ICON_SHOWN / 2)
-    image = image.crop((middle[0] - half, middle[1] - half, middle[0] + half, middle[1] + half))
-    large = image.resize((1024, 1024), Image.LANCZOS).convert("RGBA")
-    mask = Image.new("L", large.size)
-    ImageDraw.Draw(mask).ellipse((4, 4, 1019, 1019), fill=255)
-    large.putalpha(mask)
-    large.resize((128, 128), Image.LANCZOS).save("painted/icon.png", optimize=True)
-    heads, pictures, at = b"", b"", 6 + 16 * len(ICON_SIZES)
-    for size in ICON_SIZES:
-        small = large.resize((size, size), Image.LANCZOS).transpose(Image.FLIP_TOP_BOTTOM)
-        colours = small.tobytes("raw", "BGRA")
-        # Behind the colours, a bit per dot for old programs: all of it is to be drawn.
-        bits = bytes((size + 31) // 32 * 4 * size)
-        data = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, len(colours), 0, 0, 0, 0) + colours + bits
-        heads += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), at + len(pictures))
-        pictures += data
-    pathlib.Path("tools/omnomnibus.ico").write_bytes(struct.pack("<HHH", 0, 1, len(ICON_SIZES)) + heads + pictures)
-
-
 def is_stone(name):
     return name.endswith(("-wall", "-floor"))
 
@@ -347,9 +351,6 @@ def main():
             {name: (1, text) for name, text in words.items() if not is_stone(name)},
             {name: (1, text) for name, text in words.items() if is_stone(name)},
         )
-        return
-    if theme == "icon":
-        icon(opened(folder, "murloc"))
         return
     out = pathlib.Path("painted") / theme
     out.mkdir(parents=True, exist_ok=True)

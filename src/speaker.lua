@@ -5,9 +5,11 @@
 ---@field said table<string, boolean> which sounds are lines of his
 ---@field joke string? the line about whom he caught, which does not come through the surprise
 ---@field idle string the lines for who does nothing
----@field quiet number after how many seconds without a line there is one of those
+---@field chat string those for in between, while he is on his way
+---@field quiet number after how many seconds without a line there is one of those, and who stands still that long does nothing
 ---@field caught string the lines after he was caught
 ---@field after number how many seconds after that
+---@field patient boolean? he finishes a line before the next; else that one cuts it off
 ---@field foe string? a pattern: the lines of the others, which he does not talk through
 
 ---@param love table
@@ -19,6 +21,10 @@ return function(love, art, own, Addon, speaker)
     local Now = love.timer.getTime
     -- His last line, when he began it, and when he has something to say about being caught.
     local line, lineAt, caughtAt = nil, 0, nil
+    -- Where he was, and since when.
+    local cell, cellAt = nil, 0
+    -- What a patient one says next.
+    local waiting
     -- The last line of another.
     local theirs
 
@@ -35,7 +41,13 @@ return function(love, art, own, Addon, speaker)
         end
         if not speaker.said[name] then return PlayAny(sound, volume) end
         if name == speaker.joke and own.Part() then return end
-        if line then line:stop() end
+        if line and line:isPlaying() then
+            if speaker.patient then
+                waiting = { name, volume }
+                return line
+            end
+            line:stop()
+        end
         line, lineAt = PlayAny(sound, volume), Now()
         return line
     end
@@ -50,13 +62,24 @@ return function(love, art, own, Addon, speaker)
     ---Every frame.
     ---@param game table
     function art.Watch(game)
+        if game.player.cell ~= cell then
+            cell, cellAt = game.player.cell, Now()
+        end
+        if not Addon.db.profile.sounds then waiting = nil end
         if not Addon.db.profile.sounds or theirs and theirs:isPlaying() then return end
+        if line and line:isPlaying() then
+            lineAt = Now()
+        elseif waiting then
+            local name, volume = unpack(waiting)
+            waiting = nil
+            art.Play(name, volume)
+        end
         if caughtAt and Now() >= caughtAt then
             caughtAt = nil
             art.Play(speaker.caught)
         end
         -- Also while the game waits for the player, but not when he is in another window.
         if game:State() == "over" or Now() - lineAt < speaker.quiet or not love.window.hasFocus() then return end
-        art.Play(speaker.idle)
+        art.Play(Now() - cellAt < speaker.quiet and speaker.chat or speaker.idle)
     end
 end

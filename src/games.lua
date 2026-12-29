@@ -2,7 +2,10 @@
 
 ---@class DesktopGame
 ---@field title string
+---@field drop string the folder to drag
 ---@field products string[]? of Blizzard's: what .build.info calls it; "" when it leaves that open
+---@field clients table<string, string>? of World of Warcraft: per folder in it, which product that is
+---@field names table<string, string>? what the player calls such a product
 ---@field program string? of Steam's: a file that only this game has
 ---@field manifest string? of Steam's: what Steam keeps of it, from the game's folder
 ---@field roots string[]? where in its folder the game can be
@@ -12,9 +15,33 @@
 
 ---@type DesktopGame[]
 local games = {
-    { title = "WoW: Forever", products = { "wowf" }, list = "files.txt", folder = "art", module = "src.art" },
+    {
+        title = "World of Warcraft",
+        drop = "World of Warcraft",
+        products = { "wowf", "wow_classic_era", "wow_anniversary", "wow_classic", "wow_classic_titan", "wow" },
+        clients = {
+            _forever_ = "wowf",
+            _classic_era_ = "wow_classic_era",
+            _anniversary_ = "wow_anniversary",
+            _classic_ = "wow_classic",
+            _classic_titan_ = "wow_classic_titan",
+            _retail_ = "wow",
+        },
+        names = {
+            wowf = "Forever",
+            wow_classic_era = "Classic Era",
+            wow_anniversary = "TBC",
+            wow_classic = "Mists",
+            wow_classic_titan = "Titan",
+            wow = "Retail",
+        },
+        list = "files.txt",
+        folder = "art",
+        module = "src.art",
+    },
     {
         title = "Diablo II: Resurrected",
+        drop = "Diablo II Resurrected",
         products = { "osi", "" },
         list = "diablo2.txt",
         folder = "diablo2",
@@ -22,6 +49,7 @@ local games = {
     },
     {
         title = "Age of Empires II: DE",
+        drop = "AoE2DE",
         program = "AoE2DE_s.exe",
         manifest = "../../appmanifest_813780.acf",
         list = "aoe2.txt",
@@ -30,6 +58,7 @@ local games = {
     },
     {
         title = "Duke Nukem 3D",
+        drop = "Duke Nukem 3D",
         program = "duke3d.grp",
         manifest = "../../appmanifest_225140.acf",
         -- Steam's has it in a folder, others do not.
@@ -40,6 +69,7 @@ local games = {
     },
     {
         title = "Red Alert 2: Yuri's Revenge",
+        drop = "Command & Conquer Red Alert II",
         program = "gamemd.exe",
         manifest = "../../appmanifest_2229850.acf",
         list = "ra2.txt",
@@ -48,6 +78,7 @@ local games = {
     },
     {
         title = "Dungeon Keeper 2",
+        drop = "Dungeon Keeper 2",
         program = "DKII.EXE",
         manifest = "../../appmanifest_2616460.acf",
         list = "dk2.txt",
@@ -56,7 +87,7 @@ local games = {
     },
 }
 
----The lines of such a list: what kind of thing, its name, and its files.
+---The lines of such a list: what kind of thing, its name, and its files. What comes after a # is for people.
 ---@param list string
 ---@return fun(): string?, string, string[]
 local function Lines(list)
@@ -67,13 +98,28 @@ local function Lines(list)
             line = next()
         end
         if not line then return end
-        local kind, name, rest = line:match("^(%S+) (%S+) (.+)$")
+        local kind, name, rest = line:gsub("%s+#.*", ""):match("^(%S+) (%S+) (.+)$")
         local files = {}
         for file in rest:gmatch("%S+") do
             files[#files + 1] = file
         end
         return kind, name, files
     end
+end
+
+---Every file of such a list, also one that is in it twice.
+---@param list string
+---@return fun(): string?, string, string kind, name, file
+local function Files(list)
+    return coroutine.wrap(function()
+        for kind, name, files in Lines(list) do
+            for _, file in ipairs(files) do
+                coroutine.yield(kind, name, file)
+                -- What follows an icon's file is which part of it.
+                if kind == "icon" then break end
+            end
+        end
+    end)
 end
 
 ---What a file is kept as: a name in a game can have folders in it.
@@ -93,4 +139,4 @@ local function Try(make, data)
     return fine and made or nil
 end
 
-return { list = games, Lines = Lines, Kept = Kept, Try = Try }
+return { list = games, Lines = Lines, Files = Files, Kept = Kept, Try = Try, VERSIONS = "versions" }

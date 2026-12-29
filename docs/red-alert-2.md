@@ -5,7 +5,7 @@ You are Yuri, with a taste for the minds of others. **T** has it in the list of 
 ![The base, those who obey, and the snow](yuri.jpg)
 
 You gather ore. The big potion is a brain in a jar: as long as it works your thoughts are theirs. Who obeys wears your purple,
-and runs. Who takes all four with one jar has the whole board.
+and runs.
 
 | Key | |
 |---|---|

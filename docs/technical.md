@@ -10,15 +10,20 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/packs.lua`, `src/themes.lua` | the themes, and the screen to choose one |
 | `src/home.lua` | the name of the folder the scores are kept in, moved once from the game's old name |
 | `src/original.lua` | what the themes that are of no game share |
+| `src/four.lua`, `src/treat.lua` | the surprises, which are not told here |
+| `src/checklist.lua` | the screen with the games: what is there of each list, and what the player's own copy lacked when it was taken |
+| `src/powers.lua`, `painted/powers/` | the pictures and sounds of the powers, for a theme that has none of its own |
 | `src/rts.lua` | reads the taunts of Duke Nukem 3D |
 | `src/letters.lua`, `src/ink.lua`, `fonts/` | the letters of each theme, and the shadow, edge and colours they are drawn with |
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/robot.lua`, `src/jungle.lua` | the themes of other games, and two of our own, on what they share: `src/gameart.lua`; the last five also `src/painted.lua` |
+| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/robot.lua` | the themes of other games, and one of our own, on what they share: `src/gameart.lua`; the last four also `src/painted.lua` |
+| `src/jungle.lua`, `src/stars.lua`, `src/elf.lua`, `src/plumber.lua` | themes of our own, on `src/original.lua` |
 | `src/speaker.lua`, `src/party.lua` | what some of those have: somebody who has something to say about everything; and rain and lights |
 | `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt` |
-| `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's |
+| `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's, of World of Warcraft out of every version that is there |
+| `src/db2.lua` | reads a table of World of Warcraft, for who can be what |
 | `src/steam.lua` | the same for a game of Steam's, out of its folders and its packages |
 | `src/pck.lua`, `src/grp.lua`, `src/mix.lua`, `src/mixname.lua`, `src/sdt.lua` | the packages of Wwise, of Duke Nukem 3D, of Red Alert 2 and of Dungeon Keeper 2 |
 | `src/oldsound.lua`, `src/voc.lua`, `src/ima.lua`, `src/bytes.lua` | make the sounds of Duke Nukem 3D and Red Alert 2 into WAV; `src/unpackold.lua` does the next track next to the game |
@@ -26,12 +31,17 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
 | `tools/painted.py`, `tools/painted_aoe2.py` | paint the pictures of Diablo II and Age of Empires II, and cut them |
-| `tools/painted_more.py` | the same for the themes after those, and the icon |
+| `tools/painted_more.py` | the same for the themes after those |
 | `tools/voices.py` | makes the lines they say without the game |
 | `tools/night.py`, `tools/robot-sounds.json` | the music and the sounds of the robot |
-| `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and the disco of Dungeon Keeper 2 |
-| `tools/horn.py` | makes the horn of a surprise in Age of Empires II |
+| `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and a tune |
+| `tools/tales.py`, `tools/tale-sounds.json` | those of the stars, the elf and the plumber, and Duke's bombs |
+| `tools/powers.py` | draws the powers, and makes their sounds |
+| `tools/film.py`, `tools/film.lua` | makes the [films](films.md) |
+| `tools/posters.py` | makes the stills of those films, and the moving picture of the README |
+| `tools/horn.py` | makes a horn |
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
+| `tools/icon.svg`, `tools/icon.py` | the hungry bus, and the icons that are made of it |
 | `tools/build.py` | makes the program, with `tools/omnomnibus.ico` in the place of LÖVE's icon |
 
 ## From the source

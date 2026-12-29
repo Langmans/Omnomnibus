@@ -86,8 +86,8 @@ local STONE_CELLS = 10
 -- How much of the colour a painted portrait gets of who it goes over to.
 local TINT = 0.45
 local AGES = { "Dark Age", "Feudal Age", "Castle Age", "Imperial Age" }
--- Who catches this many with one relic sees a car, for so many seconds.
-local ALL, DRIVE, CAR_SIZE = 4, 3.5, 110
+-- Who catches all four with one relic sees a car, for so many seconds.
+local DRIVE, CAR_SIZE = 3.5, 110
 -- After this part of its way its engine runs.
 local STARTED = 0.3
 
@@ -261,27 +261,20 @@ return function(love, list, open, Addon, pack)
         return own.Painted(part == 1 and "village-wall.jpg" or "village-floor.jpg", "repeat"), part == 2 and 2 or 1
     end
 
-    local caught, driveFrom, isStarted = 0, nil, false
-
-    ---@param event string
-    function art.OnEvent(event)
-        if event == "shield" then caught = 0 end
-        if event == "level" or event == "death" then driveFrom = nil end
-        if event == "over" and Addon.db.profile.sounds then art.Play("over") end
-        if event ~= "slay" then return end
-        caught = caught + 1
-        if caught < ALL then return end
-        driveFrom, isStarted = love.timer.getTime(), false
+    local isStarted = false
+    -- `Drive` is how far the car is on its way.
+    local Tell, Drive, Begin = require("src.four")(love, DRIVE, function()
+        isStarted = false
         if not Addon.db.profile.sounds then return end
         art.Play("car")
         art.Play("engine")
-    end
+    end)
+    art.Secret = Begin
 
-    ---How far the car is on its way.
-    ---@return number? part from 0 to 1, nil when there is none
-    local function Drive()
-        local part = driveFrom and (love.timer.getTime() - driveFrom) / DRIVE
-        return part and part < 1 and part or nil
+    ---@param event string
+    function art.OnEvent(event)
+        if event == "over" and Addon.db.profile.sounds then art.Play("over") end
+        Tell(event)
     end
 
     ---Every frame: the engine has started, and off it goes.

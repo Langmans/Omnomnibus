@@ -55,7 +55,7 @@ local SPRITE_HEADER = 40
 -- then the largest, in DXT5.
 local TEXTURE_SIZES = 36
 -- The secret is told this many seconds, to who catches this many with one leg.
-local SECRET_TIME, ALL = 4, 4
+local SECRET_TIME = 4
 
 ---@param data string
 ---@param at number
@@ -259,19 +259,11 @@ return function(love, list, open, Addon, pack)
 
     -- The surprises. The leg, or a shrine, makes you the king as long as it works; who catches all four with one is told a
     -- secret; and there is a story for whoever waits.
-    local caught, secretUntil = 0, 0
-    local story, waited = nil, false
-
-    ---@param event string
-    function art.OnEvent(event)
-        if event == "shield" then caught = 0 end
-        if event == "level" or event == "death" then secretUntil = 0 end
-        if event ~= "slay" then return end
-        caught = caught + 1
-        if caught < ALL then return end
-        secretUntil = love.timer.getTime() + SECRET_TIME
+    local Tell, Secret, Begin = require("src.four")(love, SECRET_TIME, function()
         if Addon.db.profile.sounds then art.Play("king") end
-    end
+    end)
+    art.OnEvent, art.Secret = Tell, Begin
+    local story, waited = nil, false
 
     ---Every frame.
     ---@param game table
@@ -292,7 +284,7 @@ return function(love, list, open, Addon, pack)
         if game:State() == "over" then return text end
         if game.paused then return "" end
         if game:State() == "ready" then return "Moo moo, moo moo moo!" end
-        if text == "" and love.timer.getTime() < secretUntil then return "There is no cow level." end
+        if text == "" and Secret() then return "There is no cow level." end
         return text
     end
 

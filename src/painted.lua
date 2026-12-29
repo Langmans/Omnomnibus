@@ -11,8 +11,6 @@
 ---@field seconds number how long the surprise lasts
 ---@field Surprise fun() as it begins
 
--- That many are all.
-local ALL = 4
 -- How much of the colour who flees gets.
 local TINT = 0.6
 
@@ -69,24 +67,15 @@ return function(love, art, own, theme)
             light and light[part] or 1
     end
 
-    local caught, from = 0, nil
+    local Tell, Part, Begin = require("src.four")(love, theme.seconds, function()
+        theme.Surprise()
+    end)
+    own.Part, art.Secret = Part, Begin
 
     ---@param event string
-    function art.OnEvent(event)
-        if own.OnEvent then own.OnEvent(event) end
-        if event == "shield" then caught = 0 end
-        if event == "level" or event == "death" then from = nil end
-        if event ~= "slay" then return end
-        caught = caught + 1
-        if caught < ALL then return end
-        from = love.timer.getTime()
-        theme.Surprise()
-    end
-
-    ---How far the surprise is.
-    ---@return number? part from 0 to 1, nil when there is none
-    function own.Part()
-        local part = from and (love.timer.getTime() - from) / theme.seconds
-        return part and part < 1 and part or nil
+    ---@param which number?
+    function art.OnEvent(event, which)
+        if own.OnEvent then own.OnEvent(event, which) end
+        Tell(event)
     end
 end

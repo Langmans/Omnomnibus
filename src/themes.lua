@@ -10,8 +10,9 @@ local TEXT, CHOSEN, LINK = { 0.8, 0.85, 0.85 }, { 1, 0.85, 0.3 }, { 0.45, 0.75, 
 ---@param L table<string, string>
 ---@param arts table[] everything to choose from: art.lua or packs.lua
 ---@param Choose fun(art: table)
+---@param ShowGames fun() goes to the screen with the games
 ---@return table screen
-return function(love, view, L, arts, Choose)
+return function(love, view, L, arts, Choose, ShowGames)
     local screen
     screen = require("src.panel")(love, view, function()
         local rows = { { text = L.THEME, size = 18, color = TEXT, gap = 10, art = view.art } }
@@ -43,13 +44,13 @@ return function(love, view, L, arts, Choose)
                 end,
             })
         end
-        local message = screen.message or screen.missing and L.DROP_SHORT:format(screen.missing)
-        if message then Row({ text = message, size = 10, color = CHOSEN, gap = 10 }) end
+        if screen.message then Row({ text = screen.message, size = 10, color = CHOSEN, gap = 10 }) end
+        Row({ text = L.GAMES_HINT, size = 10, color = CHOSEN, gap = 10, run = ShowGames })
         Row({ text = L.THEME_HELP, size = 9, color = TEXT })
         return rows
     end)
-    -- `message` is said until the screen closes; `missing` names the games that can still be dragged on.
-    screen.missing, screen.message, screen.Choose = nil, nil, Choose
+    -- `message` is said until the screen closes.
+    screen.message, screen.Choose = nil, Choose
 
     ---@param key string
     function screen.Key(key)

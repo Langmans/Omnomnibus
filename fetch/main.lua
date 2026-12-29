@@ -20,7 +20,7 @@ function love.load(words)
     for _, game in ipairs(games.list) do
         if not count then
             local list = assert(io.open(game.list))
-            count, total = require("src.take")(love, game, list:read("*a"), folder, List, function(name, data)
+            count, total = require("src.take")(love, game, list:read("*a"), folder, nil, List, function(name, data)
                 local file = assert(io.open(".art/" .. name, "wb"))
                 file:write(data)
                 file:close()

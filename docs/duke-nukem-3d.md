@@ -2,10 +2,17 @@
 
 You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
 
-![The city with the game's own figures, the nest of the aliens, and bombs for who catches all four](duke.jpg)
+![The city with the game's own figures, and the nest of the aliens](duke.jpg)
 
 You eat bubble gum. The big potion is an atom, and as long as it works the aliens run. Duke has something to say about all
-of it, and gets impatient when nothing happens. **He swears, a lot.** Who catches all four with one atom sets off his pipe bombs, all of them. Now and then you hear an alien as it comes near.
+of it, and gets impatient when nothing happens. **He swears, a lot.**
+Now and then you hear an alien as it comes near.
+
+The [powers](../README.md#powers) are his too: steroids make him faster, a freezethrower freezes the aliens, a pipe bomb blows up who
+is near, and the Holoduke has them look elsewhere. For the one that takes a hit he visits a toilet, which heals him in the game too, with the
+sounds [as far apart](https://github.com/jonof/jfduke3d/blob/master/src/player.c) as there. The pictures and sounds of these are the game's; without it they look as in the other themes.
+
+![Steroids, a freezethrower, a pipe bomb, the Holoduke and a toilet](duke-powers.png)
 
 With the game, every level begins with the war far away, and that comes nearer with the difficulty: the game's four
 `WAR_AMBIENCE` sounds, from the softest to the loudest. And the aliens talk back: who catches you may have a line for you, and
@@ -26,7 +33,7 @@ The hero there is a tough guy, but not Duke. With **Duke Nukem 3D** on your comp
 **Drag the folder `Duke Nukem 3D` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and
 then go up until you see that folder.
 
-That takes a second, and is needed once. The figures, both boards, the fire of the bombs, the sounds, the music and nearly seventy lines of Duke are
+That takes a second, and is needed once. The figures, both boards, the sounds, the music and nearly seventy lines of Duke are
 the game's from then on.
 
 Those files are not ours to give, so they are not in this repository or in a release, and may not be handed on. They are kept

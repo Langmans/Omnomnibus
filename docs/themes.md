@@ -8,7 +8,7 @@ the list is who made it, with links that open in your browser.
 | Theme | What you need |
 |---|---|
 | [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | nothing |
-| [World of Warcraft](#world-of-warcraft) | your own WoW: Forever |
+| [World of Warcraft](#world-of-warcraft) | your own copy: Forever, Classic Era, TBC, Mists or Retail |
 | [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
 | [Age of Empires II](#age-of-empires-ii) | nothing; your own Definitive Edition adds portraits, sounds and music |
 | [Duke Nukem 3D](#duke-nukem-3d) | nothing; your own copy adds Duke, his lines, the aliens and the music |
@@ -16,6 +16,7 @@ the list is who made it, with links that open in your browser.
 | [Red Alert 2](#red-alert-2) | nothing; your own Yuri's Revenge adds voices, sounds and music |
 | [Dungeon Keeper 2](#dungeon-keeper-2) | nothing; your own copy adds the adviser, the creatures and the music |
 | [Gorilla in the jungle](#gorilla-in-the-jungle) | nothing |
+| [Knight of the stars](#knight-of-the-stars), [The elf and the lantern](#the-elf-and-the-lantern), [The plumber in the pipes](#the-plumber-in-the-pipes) | nothing |
 | [Your own](#your-own) | a folder with pictures and sounds |
 
 ## Letters
@@ -23,6 +24,17 @@ the list is who made it, with links that open in your browser.
 Every theme has letters of its own, with a black shadow and the colours that go with it: fire for Duke, bone for the
 dungeon, ripe bananas for the jungle. They are for the score, for what is said across the board and for the names in the
 list. A language they have no letters for gets the plain ones.
+
+## Your games
+
+**G** shows which games are here, what is missing of them, and which folder to drag onto the window. When a new version of
+Omnomnibus needs more of a game than you dragged before, this screen comes by itself, once.
+
+![Your games: one that misses some files, and others that are not here yet](games.jpg)
+
+The voices of a game speak the language you have it in, as they are taken out of your own copy. For another one, change the
+language of the game in Steam (right-click, *Properties*, *Language*) or in Battle.net, and drag its folder onto the window
+once more.
 
 With the game on your computer, World of Warcraft, Diablo II and Duke Nukem 3D have the font of the game itself. The others,
 and those three without it, have a free one. All of these come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl)
@@ -32,18 +44,18 @@ and are under the [SIL Open Font License](https://openfontlicense.org), which is
 | Theme | Font |
 |---|---|
 | Arcade, Dungeon Crawl | VT323 |
-| Kenney's Animals | Fredoka |
-| Diablo II | Cinzel Decorative |
+| Kenney's Animals, The plumber in the pipes | Fredoka |
+| Diablo II, The elf and the lantern | Cinzel Decorative |
 | Age of Empires II | MedievalSharp |
 | Duke Nukem 3D | Black Ops One |
-| Red Alert 2 | Russo One |
+| Red Alert 2, Knight of the stars | Russo One |
 | Dungeon Keeper 2 | New Rocker |
 | Gorilla in the jungle | Bangers |
 | Robot from the future | Orbitron |
 
 ## Arcade
 
-Lines of blue light, four jellyfish and a hungry yellow murloc.
+Lines of blue light, four jellyfish and something round and yellow with a fin and a big mouth. The game begins with this one.
 
 ![Arcade](arcade.jpg)
 
@@ -98,7 +110,7 @@ Icons, stone and sounds are Blizzard Entertainment's, and do not come along with
 
 ## Diablo II
 
-A cow in a gothic church, or in a field, hunted by eight heroes, and some surprises. Painted for Omnomnibus by Langmans;
+A cow in a gothic church, or in a field, hunted by eight heroes. Painted for Omnomnibus by Langmans;
 your own Diablo II: Resurrected adds its voices, sounds and music: [how that goes](diablo-2.md).
 
 ![Diablo II](diablo2.jpg)
@@ -148,6 +160,27 @@ sounds and the music too, was made for Omnomnibus by Langmans: [more about it](j
 
 ![Gorilla in the jungle](jungle.jpg)
 
+## Knight of the stars
+
+A knight who gathers crystals on a station and in a desert under two suns, out of the hands of an empire. All of it, the sounds
+and the music too, was made for Omnomnibus by Langmans: [more about it](own-tales.md).
+
+![Knight of the stars](stars.jpg)
+
+## The elf and the lantern
+
+A young elf who gathers rubies in a meadow and in an old temple, with a fairy in a lantern. All of it, the sounds and the music
+too, was made for Omnomnibus by Langmans: [more about it](own-tales.md).
+
+![The elf and the lantern](elf.jpg)
+
+## The plumber in the pipes
+
+A plumber among all that lives in a drain, in a cellar and in a bathroom. All of it, the sounds and the music too, was made for
+Omnomnibus by Langmans: [more about it](own-tales.md).
+
+![The plumber in the pipes](plumber.jpg)
+
 ## Your own
 
 1. Make a folder for it, such as `coralreef`, in the folder named below. The name of the folder has no dot in it.
@@ -166,6 +199,7 @@ file may be left out: a disc, or silence, takes its place.
 | `fleeing.png` | one of them that flees |
 | `coin.png` | a coin, small |
 | `big.png` | the big potion |
+| `haste.png` `freeze.png` `blast.png` `vanish.png` `ward.png` | the [powers](../README.md#powers); without them they look as in the other themes |
 | `wall.png` `floor.png` | the maze, repeated every five cells; the floor is shown darker |
 | [`music` and ten sounds](#sounds-step-by-step) | what you hear |
 | `theme.txt` | its name and makers, see below |

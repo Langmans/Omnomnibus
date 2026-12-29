@@ -289,6 +289,9 @@ local function FakeLove(files)
         end,
         load = loadfile,
         createDirectory = function() end,
+        getInfo = function(name)
+            return love.files[name] and {} or nil
+        end,
         mount = function(path)
             love.mounted = path
             return true
@@ -334,6 +337,8 @@ local function start(files, art, ...)
     if not files["settings.txt"]:find("welcomed") then
         files["settings.txt"] = files["settings.txt"] .. "\nwelcomed true"
     end
+    -- What is missing of the games was said before.
+    if not files["settings.txt"]:find("asked") then files["settings.txt"] = files["settings.txt"] .. "\nasked 9999" end
     local love = FakeLove(files)
     local disk = {
         open = function(path)
@@ -350,8 +355,15 @@ local function start(files, art, ...)
     local env = setmetatable({ love = love, io = disk }, { __index = _G })
     -- What runs the game is its own; here it is handed out.
     local file = assert(io.open("main.lua"))
-    love.controller =
-        setfenv(assert(loadstring(file:read("*a") .. "\nreturn function() return controller end", "@main.lua")), env)()
+    love.controller, love.voices = setfenv(
+        assert(
+            loadstring(
+                file:read("*a") .. "\nreturn function() return controller end, function() return Addon.Voices end",
+                "@main.lua"
+            )
+        ),
+        env
+    )()
     file:close()
     love.load({ ... })
     return love
@@ -371,8 +383,8 @@ local function int(n)
 end
 
 ---A picture as the game keeps it, 4 by 4, with its pixels right after the header.
-local function blp(encoding, alphaSize, format, pixels)
-    local header = "BLP2" .. int(1) .. string.char(encoding, alphaSize, format, 0) .. int(4) .. int(4)
+local function blp(encoding, alphaSize, format, pixels, width)
+    local header = "BLP2" .. int(1) .. string.char(encoding, alphaSize, format, 0) .. int(width or 4) .. int(width or 4)
     header = header .. int(148) .. int(0):rep(15) .. int(#pixels) .. int(0):rep(15)
     return header .. pixels
 end
@@ -534,7 +546,7 @@ describe("the welcome", function()
     it("is there at the first start, while the game waits, and not again", function()
         local love = first()
         assert.is_true(love.says("Welcome to Omnomnibus"))
-        assert.is_true(love.says("WoW: Forever"))
+        assert.is_true(love.says("World of Warcraft"))
         assert.are.equal("0", Stat(love, "score"))
         run(love, 5)
         assert.is_true(love.says("Mrglglgl!"))
@@ -649,19 +661,21 @@ describe("the window", function()
     end)
 end)
 
-describe("the desktop game with the game's own files", function()
-    ---Every file of files.txt: the icons a picture, the sounds their number.
-    local function art()
-        local all = {}
-        for line in io.lines("files.txt") do
-            local kind, rest = line:match("^(%l+) %S+ (.+)$")
-            for id in (rest or ""):gmatch("%d+") do
-                all[id] = (kind == "icon" or kind == "board") and PLAIN or id
-                if kind == "icon" then break end
-            end
+---Every file of files.txt: the icons a picture, the sounds their number.
+local function WowFiles()
+    local all = {}
+    for line in io.lines("files.txt") do
+        local kind, rest = line:match("^(%l+) %S+ (.+)$")
+        for id in (rest or ""):gmatch("%d+") do
+            all[id] = (kind == "icon" or kind == "board") and PLAIN or id
+            if kind == "icon" then break end
         end
-        return all
     end
+    return all
+end
+
+describe("the desktop game with the game's own files", function()
+    local art = WowFiles
 
     it("knows a file for every sound and every icon the window has", function()
         local Addon = LoadAddon()
@@ -791,7 +805,7 @@ describe("the desktop game with the game's own files", function()
         end
         love.quit()
         assert.are.equal(
-            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false\nfullscreen false\nwelcomed true\nlanguage en",
+            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false\nfullscreen false\nwelcomed true\nasked 0\nlanguage en",
             love.files["settings.txt"]
         )
         local again = start(love.files, art())
@@ -804,7 +818,7 @@ describe("the desktop game with the game's own files", function()
         local odd = start({ ["settings.txt"] = "look upside\nboard moon\nsounds perhaps\nrubbish" }, art())
         odd.quit()
         assert.are.equal(
-            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true\nfullscreen false\nwelcomed true\nlanguage en",
+            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true\nfullscreen false\nwelcomed true\nasked 0\nlanguage en",
             odd.files["settings.txt"]
         )
     end)
@@ -874,14 +888,13 @@ describe("a folder dragged onto the window", function()
     it("gives the theme World of Warcraft, which is there the next time too", function()
         installed({ [134169] = PLAIN, [1] = "not asked for" })
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
-        love.keypressed("t")
+        love.keypressed("g")
         run(love, 0.1)
-        assert.is_true(love.says("WoW: Forever"))
+        assert.is_true(love.says("Drag the folder World of Warcraft onto"))
         drop(love)
         assert.is_falsy(love.title:find("Coral Reef", 1, true))
         assert.is_true(love.says("World of Warcraft"))
         assert.is_true(love.says("Coral Reef"))
-        assert.is_false(love.says("WoW: Forever"))
         -- Dragging went by way of another window, which pauses; Enter plays on all the same.
         love.focus(false)
         love.keypressed("return")
@@ -915,10 +928,114 @@ describe("a folder dragged onto the window", function()
         drop(love)
         assert.is_true(love.says("None of the games that lend a theme"))
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
-        love.keypressed("escape")
+    end)
+end)
+
+describe("the screen with the games", function()
+    local casc = package.loaded["src.casc"]
+    after_each(function()
+        package.loaded["src.casc"], package.loaded["src.take"] = casc, nil
+    end)
+
+    ---All files of Duke Nukem 3D, but these.
+    ---@param without string? a pattern
+    local function duke(without, settings)
+        local files = { ["settings.txt"] = settings or "theme robot" }
+        for name in LISTS["duke3d.txt"]:gsub("#[^\n]*", ""):gmatch("%S+/%S+") do
+            local kept = name:gsub("/", "-")
+            if not (without and kept:find(without)) then files["duke3d/" .. kept] = "x" end
+        end
+        return files
+    end
+    local function open(files)
+        local love = start(files)
+        love.keypressed("g")
+        run(love, 0.1)
+        return love
+    end
+
+    it("says which folder to drag for a game that is not there", function()
+        local love = open()
+        assert.is_true(love.says("Your games"))
+        for _, folder in ipairs({
+            "World of Warcraft",
+            "Diablo II Resurrected",
+            "AoE2DE",
+            "Command & Conquer Red Alert II",
+        }) do
+            assert.is_true(love.says("Drag the folder " .. folder .. " onto"), folder)
+        end
+        love.keypressed("g")
+        run(love, 0.1)
+        assert.is_false(love.says("Your games"))
+        assert.is_false(love.says("Paused"))
+    end)
+
+    it("is a step from the themes and back to the game", function()
+        local love = start(duke())
         love.keypressed("t")
         run(love, 0.1)
-        assert.is_true(love.says("WoW: Forever"))
+        assert.is_true(love.says("G: your games"))
+        love.keypressed("g")
+        run(love, 0.1)
+        assert.is_false(love.says("Up and down to choose"))
+        assert.is_true(love.says("files are here."))
+        love.keypressed("return")
+        run(love, 0.1)
+        assert.is_false(love.says("Your games"))
+    end)
+
+    it("names what a new version asks for, and to drag the folder once more", function()
+        local love = open(duke("tile%-55$"))
+        assert.is_true(love.says("missing: haste. Drag the folder Duke Nukem 3D onto this window once more"))
+        love = open(duke("tile"))
+        assert.is_true(love.says("and "))
+        assert.is_true(love.says("missing: hero, pig, lizard and "))
+    end)
+
+    it("comes by itself when a new version asks for more, but once", function()
+        local love = start(duke("tile%-55$", "theme robot\nasked 0"))
+        run(love, 0.1)
+        assert.is_true(love.says("Your games"))
+        love.keypressed("return")
+        love.quit()
+        love = start(love.files)
+        run(love, 0.1)
+        assert.is_false(love.says("Your games"))
+        love = start(duke(nil, "theme robot\nasked 0"))
+        run(love, 0.1)
+        assert.is_false(love.says("Your games"))
+    end)
+
+    it("does not ask again for what the player's own copy does not have", function()
+        package.loaded["src.take"] = nil
+        package.loaded["src.casc"] = function(_, _, list)
+            list("Data/data")
+            return function(ids, found)
+                for id in pairs(ids) do
+                    if id ~= 132307 then found(id, PLAIN) end
+                end
+            end
+        end
+        package.loaded["src.db2"] = function()
+            return { { 1, 1 } }
+        end
+        finally(function()
+            package.loaded["src.db2"] = nil
+        end)
+        local love = start()
+        love.directorydropped("D:\\Games\\World of Warcraft\\_classic_era_")
+        love.draw()
+        run(love, 0.1)
+        love.keypressed("g")
+        run(love, 0.1)
+        assert.is_true(love.says("Your copy of the game does not have: haste."))
+        assert.is_true(love.says("Races and classes of: Classic Era."))
+        love.quit()
+        love.files["settings.txt"] = love.files["settings.txt"]:gsub("asked %d+", "asked 0")
+        love = start(love.files)
+        run(love, 0.1)
+        assert.is_false(love.says("Your games"))
     end)
 end)
 
@@ -963,9 +1080,20 @@ describe("the desktop game with a pack of someone's own", function()
         assert.is_true(has(love.played, "splash"))
     end)
 
+    it("begins a level with a plain word, as nobody in it is a murloc", function()
+        local love = start(packs())
+        love.draw()
+        assert.is_true(love.says("Ready!"))
+        assert.is_false(love.says("Mrglglgl!"))
+        love = start({})
+        love.draw()
+        assert.is_true(love.says("Mrglglgl!"))
+    end)
+
     it("has a screen of themes on T, which shows each at once while the game waits", function()
         local love = start(packs(), { ["134169"] = PLAIN })
-        assert.is_falsy(love.title:find("Coral Reef", 1, true))
+        -- The packs come first, also for who has World of Warcraft.
+        assert.is_truthy(love.title:find("Coral Reef", 1, true))
         love.keypressed("left")
         run(love, 1)
         love.keypressed("t")
@@ -973,8 +1101,6 @@ describe("the desktop game with a pack of someone's own", function()
         for _, text in ipairs({ "World of Warcraft", "Coral Reef", "torn" }) do
             assert.is_true(love.says(text), text)
         end
-        love.keypressed("down")
-        assert.is_truthy(love.title:find("Coral Reef", 1, true))
         run(love, 1)
         assert.is_true(love.music.playing)
         local score = love.texts[1]
@@ -1019,9 +1145,11 @@ describe("the desktop game with a pack of someone's own", function()
         love.keypressed("t")
         love.keypressed("down")
         love.quit()
-        assert.is_truthy(start(love.files, { ["134169"] = PLAIN }).title:find("Coral Reef", 1, true))
-        local files = { ["settings.txt"] = love.files["settings.txt"] }
-        assert.is_falsy(start(files, { ["134169"] = PLAIN }).title:find("Coral Reef", 1, true))
+        assert.is_truthy(start(love.files, { ["134169"] = PLAIN }).title:find("torn", 1, true))
+        local files = packs()
+        files["packs/torn/murloc.png"] = nil
+        files["settings.txt"] = love.files["settings.txt"]
+        assert.is_truthy(start(files, { ["134169"] = PLAIN }).title:find("Coral Reef", 1, true))
     end)
 
     it("can have walls of lines, and a second picture of the murloc for its mouth", function()
@@ -1142,10 +1270,14 @@ describe("the theme Diablo II", function()
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
         love.keypressed("t")
-        love.keypressed("down")
-        run(love, 0.1)
+        for _ = 1, 20 do
+            if not drew(love, "painted/diablo2/cow") then
+                love.keypressed("down")
+                run(love, 0.1)
+            end
+        end
         assert.is_true(love.says("Diablo II"))
-        assert.is_true(love.says("WoW: Forever / Diablo II: Resurrected / Age of Empires II: DE"))
+        assert.is_true(love.says("G: your games"))
         for _, name in ipairs({ "cow", "coin", "shrine", "church" }) do
             assert.is_true(drew(love, "painted/diablo2/" .. name), name)
         end
@@ -1349,11 +1481,6 @@ describe("the theme Diablo II", function()
         run(love, 0.1)
         package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
         assert.is_true(love.says("Diablo II"))
-        assert.is_true(
-            love.says(
-                "Have WoW: Forever / Age of Empires II: DE / Duke Nukem 3D / Red Alert 2: Yuri's Revenge / Dungeon Keeper 2? Drag"
-            )
-        )
         assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
         love.quit()
         assert.is_truthy(love.files["settings.txt"]:find("theme diablo2", 1, true))
@@ -1685,6 +1812,9 @@ describe("the letters of a theme", function()
             "keeper",
             "jungle",
             "robot",
+            "stars",
+            "elf",
+            "plumber",
         }) do
             local text = assert(io.open("src/" .. module .. ".lua")):read("*a")
             fonts[module] = text:match('letters = "([^"]+)"')
@@ -1696,7 +1826,7 @@ describe("the letters of a theme", function()
             local license = "fonts/" .. file:match("^%w+"):lower() .. "-OFL.txt"
             assert.is_truthy(assert(io.open(license), license):read("*a"):find("SIL OPEN FONT LICENSE", 1, true))
         end
-        assert.are.equal(10, count)
+        assert.are.equal(13, count)
     end)
 end)
 
@@ -1704,7 +1834,11 @@ describe("a hunter that saves itself from the shield", function()
     ---@param settings string
     ---@param art? table<string, string>
     local function escape(settings, art)
-        local love = start({ ["settings.txt"] = settings }, art)
+        local files = { ["settings.txt"] = settings }
+        for _, name in ipairs({ "murloc", "warrior", "rogue", "hunter", "mage" }) do
+            files["packs/arcade/" .. name .. ".png"] = name
+        end
+        local love = start(files, art)
         run(love, 0.1)
         for _, hunter in ipairs(love.controller().game.hunters) do
             hunter.machine:Go("escape")
@@ -1731,6 +1865,195 @@ describe("a hunter that saves itself from the shield", function()
 
     it("has a ring too in a pack, where nobody else has one", function()
         assert.are.equal(4, escape("theme arcade").escapes)
+    end)
+end)
+
+describe("a power in the maze", function()
+    -- By their number in the addon's Powers.ORDER.
+    local HASTE, BLAST = 1, 3
+
+    ---@param settings string
+    local function begin(settings)
+        local love = start({ ["settings.txt"] = settings, ["packs/arcade/murloc.png"] = "bus" })
+        run(love, 0.1)
+        love.images, love.played, love.circles = {}, {}, 0
+        return love, love.controller().game
+    end
+    local function count(list, pattern)
+        local found = 0
+        for _, one in ipairs(list) do
+            if type(one) == "string" and one:find(pattern, 1, true) then found = found + 1 end
+        end
+        return found
+    end
+
+    it("lies there with a picture of ours in a theme that has none, and blinks before it goes", function()
+        for _, theme in ipairs({ "arcade", "robot" }) do
+            local love, game = begin("theme " .. theme)
+            game.power = { kind = "freeze", time = 9, cell = 20, progress = 0, dir = 1 }
+            love.draw()
+            assert.are.equal(1, count(love.images, "painted/powers/freeze"), theme)
+            love.images = {}
+            game.power.time = 0.05
+            love.draw()
+            assert.are.equal(0, count(love.images, "painted/powers/freeze"), theme)
+        end
+    end)
+
+    it("is a disc in the look of plain discs", function()
+        local love, game = begin("theme robot\nlook discs")
+        love.draw()
+        local before = love.circles
+        love.circles, game.power = 0, { kind = "ward", time = 9, cell = 20, progress = 0, dir = 1 }
+        love.draw()
+        assert.is_true(love.circles > before)
+        assert.are.equal(0, count(love.images, "painted/powers/"))
+    end)
+
+    it("is heard when it is taken, but not with the sounds off", function()
+        for _, theme in ipairs({ "arcade", "robot" }) do
+            for _, sounds in ipairs({ "true", "false" }) do
+                local love, game = begin(("theme %s\nsounds %s"):format(theme, sounds))
+                game:Tell("take", BLAST)
+                game:Tell("ward", HASTE)
+                local wanted = sounds == "true" and 1 or 0
+                assert.are.equal(wanted, count(love.played, "painted/powers/blast.ogg"), theme)
+                assert.are.equal(wanted, count(love.played, "painted/powers/broken.ogg"), theme)
+            end
+        end
+    end)
+
+    it("lends no other sound to a theme that lacks one", function()
+        local love = begin("theme duke")
+        for _, sound in ipairs({ "pig", "pig-death", 416 }) do
+            love.controller().view.powers.Play(sound)
+        end
+        assert.are.equal(0, #love.played)
+    end)
+
+    it("shows in a pack what it does: a ring, and a bubble", function()
+        local love, game = begin("theme arcade")
+        love.draw()
+        local before = love.circles
+        for _, does in ipairs({ { "haste", 3, 1 }, { "freeze", 3, #game.hunters }, { "ward", true, 1 } }) do
+            local was = game[does[1]]
+            game[does[1]], love.circles = does[2], 0
+            love.draw()
+            assert.are.equal(before + does[3], love.circles, does[1])
+            game[does[1]] = was
+        end
+    end)
+end)
+
+describe("the themes that are only pictures and sounds", function()
+    local function catch(love, count)
+        local view = love.controller().view
+        view:OnEvent("shield")
+        for _ = 1, count do
+            view:OnEvent("slay", 1)
+        end
+        run(love, 0.5)
+    end
+
+    for theme, said in pairs({ arcade = "LEVEL 256", kenney = "Conga!", dungeoncrawl = "You are burdened." }) do
+        it("have something for who catches all four with one: " .. theme, function()
+            local files = { ["settings.txt"] = "theme " .. theme }
+            for _, name in ipairs({ "arcade", "kenney", "dungeoncrawl" }) do
+                for _, icon in ipairs({ "big", "murloc", "hunter", "mage", "rogue", "warrior" }) do
+                    files["packs/" .. name .. "/" .. icon .. ".png"] = name .. icon
+                end
+            end
+            local love = start(files)
+            love.keypressed("right")
+            run(love, 3)
+            catch(love, 3)
+            assert.is_false(love.says(said))
+            catch(love, 4)
+            assert.is_true(love.says(said))
+            run(love, 4)
+            assert.is_false(love.says(said))
+        end)
+    end
+
+    it("have no hunter of a race that this World of Warcraft lacks", function()
+        local files = WowFiles()
+        files["8200220"] = nil
+        local love = start({ ["settings.txt"] = "theme wow" }, files)
+        love.keypressed("right")
+        run(love, 0.1)
+        local Voices, count = love.voices(), 0
+        for _, races in pairs(Voices.CLASSES) do
+            for _, race in ipairs(races) do
+                assert.are_not.equal("skyborne", race)
+                count = count + 1
+            end
+        end
+        assert.are.equal(26, count)
+    end)
+
+    it("have only hunters that can be, in the versions of the game that are there", function()
+        local files = WowFiles()
+        files["8200220"] = blp(3, 8, 8, ("\10\20\30\255"):rep(520 * 520), 520)
+        files["1343386"] = "1 1\n5 1\n95 1\n96 1\n11 1\n5 3\n2 5"
+        local love = start({ ["settings.txt"] = "theme wow" }, files)
+        love.keypressed("right")
+        run(love, 0.1)
+        local classes = love.voices().CLASSES
+        assert.are.same({ "human", "undead", "skyborne" }, classes.warrior)
+        assert.are.same({ "undead" }, classes.hunter)
+        assert.are.equal(6, #classes.mage)
+    end)
+
+    it("have the face from another picture in a version of the game without the first one", function()
+        local files = WowFiles()
+        files["236447"] = nil
+        local love = start({ ["settings.txt"] = "theme wow" }, files)
+        assert.is_nil(love.controller().view.art.Icon("human2"))
+        files["340851"] = blp(3, 8, 8, ("\10\20\30\255"):rep(256 * 256), 256)
+        love = start({ ["settings.txt"] = "theme wow" }, files)
+        assert.is_not_nil(love.controller().view.art.Icon("human2"))
+    end)
+
+    it("have it on a key that is on no list, once at a time and only in a game", function()
+        local love = start({ ["settings.txt"] = "theme wow" })
+        love.keypressed("c")
+        run(love, 0.1)
+        assert.is_false(love.says("chicken"))
+        love.keypressed("right")
+        run(love, 3)
+        love.keypressed("p")
+        love.keypressed("c")
+        love.keypressed("p")
+        run(love, 0.1)
+        assert.is_false(love.says("chicken"))
+        love.keypressed("c")
+        run(love, 3)
+        love.keypressed("c")
+        run(love, 0.5)
+        assert.is_true(love.says("chicken"))
+        run(love, 1)
+        assert.is_false(love.says("chicken"))
+    end)
+
+    it("have it in every theme", function()
+        local love = start()
+        local view, seen = love.controller().view, 0
+        local first = view.art
+        love.keypressed("t")
+        repeat
+            assert.is_function(view.art.Secret, view.art.title)
+            seen = seen + 1
+            love.keypressed("down")
+        until view.art == first or seen > 30
+        assert.is_true(seen > 8)
+    end)
+
+    it("have it in World of Warcraft too", function()
+        local love = start({ ["settings.txt"] = "theme wow" })
+        love.keypressed("right")
+        run(love, 3)
+        catch(love, 4)
+        assert.is_true(love.says("At least I have chicken."))
     end)
 end)
 
@@ -1839,6 +2162,9 @@ describe("the themes with an old game", function()
         robot = "UNIT 01 ONLINE",
         keeper = "The cellar is open.",
         jungle = "Ook ook!",
+        stars = "To the stars!",
+        elf = "The road is yours.",
+        plumber = "Who called a plumber?",
     }) do
         it("are there without a game, painted, with lines of their own: " .. name, function()
             love = start({ ["settings.txt"] = "theme " .. name })
@@ -1911,6 +2237,49 @@ describe("the themes with an old game", function()
             end
             assert.are.equal(1, heard("duke3d.txt", "level"))
             assert.is_truthy(love.music.data:find("^music/"))
+        end)
+
+        it("has powers of its own, and says something about them", function()
+            love = start(taken("duke3d.txt", "duke3d", "theme duke"))
+            run(love, 0.1)
+            local one = love.controller().game
+            love.played, love.images = {}, {}
+            one.power = { kind = "ward", time = 9, cell = 20, progress = 0, dir = 1 }
+            love.draw()
+            assert.is_false(drew("painted/powers/"))
+            one:Tell("take", 1)
+            assert.are.equal(1, heard("duke3d.txt", "haste"))
+            assert.are.equal(1, heard("duke3d.txt", "groovy"))
+        end)
+
+        it("has a toilet for the power that takes a hit: he uses it, and then feels better", function()
+            local art = theme("src.duke", "duke3d.txt", "duke3d")
+            love.played = {}
+            art.OnEvent("take", 5)
+            art.Watch(game("playing"))
+            assert.are.equal(0, heard("duke3d.txt", "groovy") + heard("duke3d.txt", "relief"))
+            love.time = love.time + 0.9
+            art.Watch(game("playing"))
+            assert.are.equal(0, heard("duke3d.txt", "flush"))
+            love.time = love.time + 0.2
+            art.Watch(game("playing"))
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("duke3d.txt", "flush"))
+            assert.are.equal(1, heard("duke3d.txt", "relief"))
+        end)
+
+        it("says what a power is in the game, and has a line of ours without it", function()
+            local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
+            local taking = game("playing", { took = "vanish" })
+            assert.are.equal("Holoduke!", art.Message(taking, addon.L.vanish))
+            love = start({ ["settings.txt"] = "theme duke" })
+            run(love, 0.1)
+            love.played = {}
+            love.controller().game:Tell("take", 1)
+            assert.is_true(
+                love.played[1]:find("painted/duke/get-", 1, true) ~= nil
+                    or love.played[2]:find("painted/duke/get-", 1, true) ~= nil
+            )
         end)
 
         it("does without files that are damaged", function()
@@ -2022,6 +2391,22 @@ describe("the themes with an old game", function()
             assert.are.equal(1, #love.played)
         end)
 
+        it("asks what he waits for only when he stands still", function()
+            local art = theme("src.duke", "duke3d.txt", "duke3d")
+            for time = 1, 10 do
+                love.time = time
+                art.Watch(game("playing", { player = { cell = time } }))
+            end
+            assert.are.equal(1, heard("duke3d.txt", "chat"))
+            assert.are.equal(0, heard("duke3d.txt", "idle"))
+            for _, source in pairs(love.sources) do
+                source.stop()
+            end
+            love.time = 20
+            art.Watch(game("playing", { player = { cell = 10 } }))
+            assert.are.equal(1, heard("duke3d.txt", "idle"))
+        end)
+
         it("has a nest of the aliens, with a glow, of the game or painted", function()
             local art, addon = theme("src.duke", "duke3d.txt", "duke3d")
             local street = art.Board("blackfathom", 1).data
@@ -2117,6 +2502,28 @@ describe("the themes with an old game", function()
             assert.are.equal("painted/keeper/hero.png", art.Icon("murloc").data)
         end)
 
+        it("lets the adviser finish, and then has the last of what he had to say", function()
+            local art, addon = theme("src.keeper", "dk2.txt", "dk2")
+            local first = art.Play("cleared")
+            art.Play("damn")
+            art.Play("level")
+            art.Watch(game("playing"))
+            assert.is_true(first.isPlaying())
+            assert.are.equal(1, #love.played)
+            first:stop()
+            art.Watch(game("playing"))
+            assert.are.equal(2, #love.played)
+            assert.are.equal(1, heard("dk2.txt", "level"))
+            assert.are.equal(0, heard("dk2.txt", "damn"))
+            -- What waits while the sounds go off does not come later.
+            art.Play("damn")
+            addon.db.profile.sounds = false
+            art.Watch(game("playing"))
+            addon.db.profile.sounds = true
+            art.Watch(game("playing"))
+            assert.are.equal(0, heard("dk2.txt", "damn"))
+        end)
+
         it("makes fun of who does nothing", function()
             local art = theme("src.keeper", "dk2.txt", "dk2")
             love.time = 13
@@ -2185,6 +2592,40 @@ describe("the themes with an old game", function()
             assert.are.equal(0.4, music:getVolume())
         end)
     end)
+
+    for name, own in pairs({
+        stars = { said = "Light speed!", tune = "march.ogg" },
+        elf = { said = "Treasure!", tune = "road.ogg" },
+        plumber = { said = "Flush!", tune = "pipes.ogg" },
+    }) do
+        describe("the theme " .. name, function()
+            it("has a surprise for who catches all four, and music", function()
+                local art = original("src." .. name)
+                assert.are.equal("painted/" .. name .. "/" .. own.tune, art.Music().data)
+                local moves = #love.moves
+                art.PaintOver(screen)
+                assert.are.equal(moves, #love.moves)
+                catch(art, 4)
+                assert.are.equal(own.said, art.Message(game("playing"), ""))
+                -- Just after it began, as in the middle nothing may be there yet.
+                love.time = love.time + 0.5
+                art.PaintOver(screen)
+                assert.is_true(#love.moves > moves)
+            end)
+
+            it("has two boards, each with a light of its own, and the plain one without", function()
+                local art, addon = original("src." .. name)
+                local lights = {}
+                for i, board in ipairs({ "blackfathom", "sunkentemple", "plain" }) do
+                    addon.db.profile.board = board
+                    local before = love.circles
+                    art.PaintBoard(game("playing"), 20)
+                    lights[i] = love.circles - before
+                end
+                assert.is_true(lights[1] > 0 and lights[2] > 0 and lights[3] == 0)
+            end)
+        end)
+    end
 
     describe("the jungle", function()
         it("rains bananas on who catches all four with one barrel", function()
