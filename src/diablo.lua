@@ -129,6 +129,14 @@ local THEME = {
     heroes = HEROES,
     foes = SERVANTS,
     hunter = "barbarian",
+    letters = "CinzelDecorative-Bold.ttf",
+    -- The gold of its menus, worn at the bottom.
+    ink = {
+        said = { { 1, 0.88, 0.6 }, { 0.78, 0.54, 0.24 } },
+        score = { { 0.92, 0.88, 0.78 }, { 0.55, 0.49, 0.38 } },
+        edge = 1.2,
+        bold = 0.7,
+    },
     -- A ring of blood around the cow.
     colors = { murloc = { 0.8, 0.07, 0.05 } },
     kits = SOUNDS,
@@ -334,7 +342,7 @@ return function(love, list, open, Addon, pack)
         g.setColor(1, 1, 1)
         g.draw(picture, x, y, 0, size / picture:getWidth())
         g.setColor(0.85, 0.72, 0.42)
-        view.Text("Stay a while and listen!", 14, x - 10, y + size + 10, size + 20, "center", scale)
+        view.Text("Stay a while and listen!", 14, x - 10, y + size + 10, size + 20, "center", scale, art, "said")
         g.setColor(0.75, 0.75, 0.72)
         view.Text(Addon.L.PAUSED, 9, x - 10, y + size + 38, size + 20, "center", scale)
     end

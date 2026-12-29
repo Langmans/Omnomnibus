@@ -8,6 +8,7 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `main.lua` | the window, the keys and the saved scores |
 | `src/view.lua` | draws: the same interface as the addon's window ([UI/View.lua](https://github.com/Langmans/Murgulp/blob/main/UI/View.lua)) |
 | `src/packs.lua`, `src/themes.lua` | the themes, and the screen to choose one |
+| `src/letters.lua`, `src/ink.lua`, `fonts/` | the letters of each theme, and the shadow, edge and colours they are drawn with |
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |

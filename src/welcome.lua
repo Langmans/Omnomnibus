@@ -17,7 +17,7 @@ return function(love, view, L, language, Missing, Changed)
     local screen
     screen = require("src.panel")(love, view, function()
         local rows = {
-            { text = L.WELCOME, size = 20, color = STRONG, gap = 10 },
+            { text = L.WELCOME, size = 20, color = STRONG, gap = 10, art = view.art },
             { text = L.STORY, size = 13, color = TEXT, gap = 12, picture = "murloc", disc = "murloc" },
             { text = L.COINS, size = 11, color = TEXT, picture = "coin", disc = "potion" },
             { text = L.POTION, size = 11, color = TEXT, picture = "big", disc = "big" },
@@ -57,6 +57,7 @@ return function(love, view, L, language, Missing, Changed)
         rows[#rows + 1] = {
             text = L.START,
             size = 15,
+            art = view.art,
             color = STRONG,
             run = function()
                 screen.Key("return")

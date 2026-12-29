@@ -2,6 +2,8 @@
 -- interface as the addon's window (murgulp/UI/View.lua), its colours, and its icons when they are there.
 
 local MARGIN, TOP, BOTTOM = 14, 46, 54
+-- Above the board: the middle of that line, how far the faces for the lives are apart, and how many there are at most.
+local STATS_MIDDLE, FACE_WIDTH, MOST_FACES = 23, 27, 5
 -- The keys at the bottom: their letters, the height of a line, and the room in a key and after its text.
 local KEY_SIZE, KEY_LINE, KEY_PAD, KEY_GAP = 8.5, 17, 4, 11
 -- What each key at the bottom switches off, and which do nothing in a pack.
@@ -18,6 +20,8 @@ local REPEAT, FLOOR = 5, 0.32
 -- A step is heard every so many cells. Both are under the voices.
 local STEP_CELLS, STEP_VOLUME, MUSIC_VOLUME = 3, 0.35, 0.3
 
+-- A text in a theme's letters that is more than this many times too wide wraps after all.
+local MOST_OVER = 1.8
 -- How much is seen of a rogue that is vanished.
 local VANISHED = 0.3
 
@@ -35,25 +39,59 @@ return function(Addon, love)
     local view = Addon.View.New({ art = nil, fonts = {} })
     local fonts = {}
     local stones, keys = {}, {}
+    local Print = require("src.ink")(love)
     local murlocLooksLeft = true
 
     ---The letters are made for the size they are shown at, else they blur.
-    local function Font(size, scale)
+    ---@param size number
+    ---@param scale number
+    ---@param data table? the letters of a theme; without it the plain ones
+    local function Font(size, scale, data)
         local pixels = math.max(math.floor(size * scale + 0.5), 1)
-        if not fonts[pixels] then
-            local font, others = g.newFont(pixels), {}
-            for i, data in ipairs(view.fonts) do
-                others[i] = g.newFont(data, pixels)
+        local made = fonts[data or view] or {}
+        fonts[data or view] = made
+        if not made[pixels] then
+            local font, others = data and g.newFont(data, pixels) or g.newFont(pixels), {}
+            if data then others[1] = g.newFont(pixels) end
+            for _, letters in ipairs(view.fonts) do
+                others[#others + 1] = g.newFont(letters, pixels)
             end
             font:setFallbacks(unpack(others))
-            fonts[pixels] = font
+            made[pixels] = font
         end
-        return fonts[pixels]
+        return made[pixels]
     end
 
-    local function Text(text, size, x, y, limit, align, scale)
-        g.setFont(Font(size, scale))
-        g.printf(text, x, y, limit * scale, align, 0, 1 / scale)
+    ---@param text string
+    ---@param size number
+    ---@param x number
+    ---@param y number
+    ---@param limit number how wide it can be
+    ---@param align string
+    ---@param scale number
+    ---@param art table? the theme of which it has the letters; those get smaller before they wrap
+    ---@param kind string? which of the theme's colours it has; without it the one that is set
+    local function Text(text, size, x, y, limit, align, scale, art, kind)
+        local font = Font(size, scale)
+        local data, larger
+        if art and art.Letters then
+            data, larger = art.Letters(text)
+        end
+        if data then
+            local stands = font:getAscent()
+            size = size * larger
+            font = Font(size, scale, data)
+            local over = font:getWidth(text) / (limit * scale)
+            if over > 1 then font = Font(math.floor(size * scale / math.min(over, MOST_OVER)) / scale, scale, data) end
+            -- On the same line as the plain ones.
+            y = y + (stands - font:getAscent()) / scale
+        end
+        g.setFont(font)
+        if art then
+            Print(art.ink, kind, size, text, x, y, limit, align, scale)
+        else
+            g.printf(text, x, y, limit * scale, align, 0, 1 / scale)
+        end
     end
     view.Text = Text
 
@@ -104,14 +142,54 @@ return function(Addon, love)
     ---An icon by itself, or a disc when there is none.
     ---@param x number of its middle
     ---@param y number
-    function view.Picture(name, color, x, y)
+    ---@param size number? in cells
+    function view.Picture(name, color, x, y, size)
         local image = Icon(name)
+        size = size or 1.2
         x, y = x / CELL + 0.5, y / CELL + 0.5
         if image then
-            DrawIcon(image, x, y, 1.2)
+            DrawIcon(image, x, y, size)
         else
-            Disc(x, y, 0.8, color)
+            Disc(x, y, size * 0.67, color)
         end
+    end
+
+    ---A crown, for the best score.
+    ---@param x number its middle
+    ---@param y number
+    local function Crown(x, y)
+        local ink = view.art.ink
+        local light = ink and ink.score[1] or Window.COLORS.big
+        for _, layer in ipairs({ { 1, 0, 0, 0 }, { 0, light[1], light[2], light[3] } }) do
+            local left, top = x - 8 + layer[1], y - 7 + layer[1]
+            g.setColor(layer[2], layer[3], layer[4])
+            -- Three points, each a triangle, on a band.
+            g.polygon("fill", left, top + 2, left + 6, top + 10, left, top + 10)
+            g.polygon("fill", left + 8, top - 1, left + 13, top + 10, left + 3, top + 10)
+            g.polygon("fill", left + 16, top + 2, left + 16, top + 10, left + 10, top + 10)
+            g.rectangle("fill", left, top + 11.5, 16, 2.5)
+        end
+    end
+
+    ---How it stands, above the board: the coins, the best score, a face for every life, and the level.
+    ---@param game table
+    ---@param scale number
+    local function DrawStats(game, scale)
+        local quarter = width / 4
+        local best, lives = MARGIN + quarter, MARGIN + 2 * quarter
+        view.Picture("coin", "potion", MARGIN + 9, STATS_MIDDLE, 0.62)
+        Crown(best + 9, STATS_MIDDLE)
+        local shown = game.lives > MOST_FACES and 1 or game.lives
+        for i = 1, shown do
+            view.Picture("murloc", "murloc", lives + 11 + (i - 1) * FACE_WIDTH, STATS_MIDDLE, 0.72)
+        end
+        Color("warning")
+        Text(tostring(game.score), 15, MARGIN + 24, 14, quarter - 28, "left", scale, view.art, "score")
+        Text(tostring(view.best), 15, best + 24, 14, quarter - 28, "left", scale, view.art, "score")
+        if shown < game.lives then
+            Text("x" .. game.lives, 15, lives + 28, 14, quarter - 32, "left", scale, view.art, "score")
+        end
+        Text(L.LEVEL:format(game.level), 15, MARGIN + 3 * quarter, 14, quarter, "right", scale, view.art, "score")
     end
 
     ---Someone: an icon in a ring, or a disc with an eye.
@@ -487,16 +565,11 @@ return function(Addon, love)
         DrawMaze(game, scale)
         DrawEveryone(game)
         g.pop()
-        Color("warning")
-        local quarter = width / 4
-        Text(L.SCORE:format(game.score), 15, MARGIN, 14, quarter, "left", scale)
-        Text(L.BEST:format(self.best), 15, MARGIN + quarter, 14, quarter, "center", scale)
-        Text(L.LIVES:format(game.lives), 15, MARGIN + 2 * quarter, 14, quarter, "center", scale)
-        Text(L.LEVEL:format(game.level), 15, MARGIN + 3 * quarter, 14, quarter, "right", scale)
+        DrawStats(game, scale)
         Color("big")
         local message = self.Message(game)
         if self.art.Message then message = self.art.Message(game, message) end
-        Text(message, 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
+        Text(message, 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale, self.art, "said")
         DrawKeys(scale)
         if self.art.PaintOver and not covered then self.art.PaintOver(self, game) end
         g.pop()

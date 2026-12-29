@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+- Every theme has letters of its own, with a shadow and its own colours. World of Warcraft, Diablo II and Duke Nukem 3D have those
+  of the game itself: drag its folder onto the window once more for them.
+- The line at the top has pictures: a coin and your score, a crown and the best one, and a face for every life.
+- A fourth difficulty, *Hard, no spells*, on key 3; Hard itself is now on 4. Each has its own best score.
+- On Hard, whoever saves itself with a spell brags about it half of the time.
+- Duke has some fifteen lines and cries more, the aliens talk back when they catch him, and every level begins with
+  the war far away, nearer the harder it is.
+- W A S D are four keys at the bottom, as 1 2 3 4 are.
+
 ## 0.8.0
 
 - A new theme, Dungeon Keeper 2: an imp in its own cellar, a heart that wakes the reaper, and a disco for who catches all four.

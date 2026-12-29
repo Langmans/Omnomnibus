@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "Pijltjes WASD|bewegen  P|pauze  Tab|demo  1 2 3|moeilijkheid  T|thema  H|uitleg  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
+    BAR = "Pijltjes W A S D|bewegen  P|pauze  Tab|demo  1 2 3 4|moeilijkheid  T|thema  H|uitleg  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
     WELCOME = "Mrglglgl! Welkom bij Murgulp",
     STORY = "Je bent een murloc in een doolhof. Slurp alles op, en blijf uit de handen van de vier die op je jagen.",
     COINS = "10 punten per stuk. Heb je ze allemaal, dan begint het volgende level.",
@@ -21,6 +21,7 @@ return {
     easy = "Makkelijk",
     normal = "Normaal",
     hard = "Moeilijk",
+    nospells = "Moeilijk, zonder spreuken",
     DEMO = "demo, beweeg om zelf te spelen",
     SCORE = "Score %d",
     BEST = "Record %d",

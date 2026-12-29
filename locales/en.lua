@@ -2,7 +2,7 @@
 -- stylua: ignore start
 return {
     -- The keys, each with what it does behind the line; two spaces between them.
-    BAR = "Arrows WASD|move  P|pause  Tab|demo  1 2 3|difficulty  T|theme  H|help  F11|full screen  Esc|quit  L|look  B|board  F|foes  M|sound  N|music",
+    BAR = "Arrows W A S D|move  P|pause  Tab|demo  1 2 3 4|difficulty  T|theme  H|help  F11|full screen  Esc|quit  L|look  B|board  F|foes  M|sound  N|music",
     WELCOME = "Mrglglgl! Welcome to Murgulp",
     STORY = "You are a murloc in a maze. Slurp up everything, and stay out of the hands of the four who hunt you.",
     COINS = "10 points each. Take them all for the next level.",

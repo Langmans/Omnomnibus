@@ -26,6 +26,12 @@ return function(love)
             pack.title = line:match("^name (.+)") or pack.title
             local r, g, b = line:match("^lines (%d+) (%d+) (%d+)")
             if r then pack.lines = { r / 255, g / 255, b / 255 } end
+            local font = line:match("^font (%S+)")
+            if font then
+                pack.Letters = require("src.letters")(love, function()
+                    return love.filesystem.read(("%s/%s/%s"):format(FOLDER, name, font))
+                end, font)
+            end
         end
 
         ---@param file string

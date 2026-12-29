@@ -1,4 +1,5 @@
 name Dungeon Crawl
+font VT323-Regular.ttf
 credit Figures, potion and floor | the artists of Dungeon Crawl Stone Soup | CC0 | https://opengameart.org/content/dungeon-crawl-32x32-tiles
 credit Stone | MELLE | CC0 | https://opengameart.org/content/handpainted-stone-texture
 credit Coin | BdRGames | CC0 | https://opengameart.org/content/prerendered-underwater-sprites

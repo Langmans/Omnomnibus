@@ -14,7 +14,7 @@ local TEXT, CHOSEN, LINK = { 0.8, 0.85, 0.85 }, { 1, 0.85, 0.3 }, { 0.45, 0.75, 
 return function(love, view, L, arts, Choose)
     local screen
     screen = require("src.panel")(love, view, function()
-        local rows = { { text = L.THEME, size = 18, color = TEXT, gap = 10 } }
+        local rows = { { text = L.THEME, size = 18, color = TEXT, gap = 10, art = view.art } }
         local function Row(row)
             rows[#rows + 1] = row
         end
@@ -22,6 +22,7 @@ return function(love, view, L, arts, Choose)
             Row({
                 text = art.title,
                 size = 12,
+                art = art,
                 color = art == view.art and CHOSEN or TEXT,
                 run = function()
                     Choose(art)

@@ -1,8 +1,10 @@
 # Diablo II: Resurrected's own files that the theme uses, by their names in its storage (src/tvfs.lua).
 # picture <name> <file>
 # board <name> <wall> <floor>
+# font title <file>
 # sound <name> <files, one of them by chance>
 # music <name> <files, one after another by chance>
+font title data/hd/ui/fonts/exocetblizzardot-medium.otf
 board sanctuary data/hd/env/texture/act4/diab/act4_diab_walls_c_alb.texture data/hd/env/texture/act4/diab/act4_diab_cathedral_pentagram01_a_alb.texture
 picture coin data/hd/global/ui/items/misc/gold/gold.sprite
 picture leg data/hd/global/ui/items/weapon/club/wirts_leg.sprite

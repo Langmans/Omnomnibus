@@ -85,6 +85,13 @@ local THEME = {
     heroes = HEROES,
     foes = FOES,
     hunter = "knight",
+    letters = "NewRocker-Regular.ttf",
+    -- Bone, lit by the fire below.
+    ink = {
+        said = { { 1, 0.93, 0.72 }, { 0.9, 0.34, 0.06 } },
+        score = { { 0.96, 0.9, 0.76 }, { 0.72, 0.52, 0.32 } },
+        edge = 1,
+    },
     colors = { murloc = EMBER, shield = EMBER, fleeing = GOLD },
     kits = SOUNDS,
     standIn = { heart = "shield", coin = "potion", step = "step" },

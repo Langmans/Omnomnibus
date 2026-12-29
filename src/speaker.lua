@@ -8,6 +8,7 @@
 ---@field quiet number after how many seconds without a line there is one of those
 ---@field caught string the lines after he was caught
 ---@field after number how many seconds after that
+---@field foe string? a pattern: the lines of the others, which he does not talk through
 
 ---@param love table
 ---@param art table of painted.lua
@@ -18,6 +19,8 @@ return function(love, art, own, Addon, speaker)
     local Now = love.timer.getTime
     -- His last line, when he began it, and when he has something to say about being caught.
     local line, lineAt, caughtAt = nil, 0, nil
+    -- The last line of another.
+    local theirs
 
     local PlayAny = art.Play
     ---@param sound number|string
@@ -25,6 +28,11 @@ return function(love, art, own, Addon, speaker)
     ---@return table? source
     function art.Play(sound, volume)
         local name = own.Named(sound)
+        if speaker.foe and type(name) == "string" and name:find(speaker.foe) then
+            if line then line:stop() end
+            theirs = PlayAny(sound, volume)
+            return theirs
+        end
         if not speaker.said[name] then return PlayAny(sound, volume) end
         if name == speaker.joke and own.Part() then return end
         if line then line:stop() end
@@ -42,7 +50,7 @@ return function(love, art, own, Addon, speaker)
     ---Every frame.
     ---@param game table
     function art.Watch(game)
-        if not Addon.db.profile.sounds then return end
+        if not Addon.db.profile.sounds or theirs and theirs:isPlaying() then return end
         if caughtAt and Now() >= caughtAt then
             caughtAt = nil
             art.Play(speaker.caught)

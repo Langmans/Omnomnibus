@@ -3,8 +3,10 @@
 # A picture is a number there: https://infosuite.duke4.net has those too.
 # picture <name> <file>
 # board <name> <wall> <floor>
+# font title <file>
 # sound <name> <files, one of them by chance>
 # music <name> <files, one after another by chance>
+font title data/assets/dukefont.ttf
 picture hero duke3d.grp/tile/2452
 picture pig duke3d.grp/tile/2000
 picture lizard duke3d.grp/tile/1680
@@ -16,35 +18,48 @@ picture slime duke3d.grp/tile/2370
 picture queen duke3d.grp/tile/4740
 picture atom duke3d.grp/tile/100
 board street duke3d.grp/tile/191 duke3d.grp/tile/417
-sound level duke3d.grp/LETSRK03.VOC duke3d.grp/READY2A.VOC duke3d.grp/RIPEM08.VOC duke3d.grp/CHEW05.VOC duke3d.grp/DUKNUK14.VOC duke3d.grp/NAME01.VOC duke3d.grp/INTROC.VOC duke3d.grp/POSTAL01.VOC duke3d.grp/VACATN01.VOC duke3d.grp/PAY02.VOC
+sound level duke3d.grp/LETSRK03.VOC duke3d.grp/READY2A.VOC duke3d.grp/RIPEM08.VOC duke3d.grp/CHEW05.VOC duke3d.grp/DUKNUK14.VOC duke3d.grp/NAME01.VOC duke3d.grp/INTROC.VOC duke3d.grp/POSTAL01.VOC duke3d.grp/VACATN01.VOC duke3d.grp/PAY02.VOC duke3d.grp/2RIDE06.VOC duke3d.grp/INDPNC01.VOC
 sound club duke3d.grp/SHAKE2A.VOC duke3d.grp/DANCE01.VOC duke3d.grp/PARTY03.VOC duke3d.grp/NOBODY01.VOC
-sound get duke3d.grp/COOL01.VOC duke3d.grp/GROOVY02.VOC duke3d.grp/GETSOM1A.VOC duke3d.grp/WANSOM4A.VOC duke3d.grp/HAIL01.VOC duke3d.grp/NEEDED03.VOC duke3d.grp/ABORT01.VOC duke3d.grp/KICK01-I.VOC duke3d.grp/MDEVL01.VOC duke3d.grp/SMACK02.VOC
+sound get duke3d.grp/COOL01.VOC duke3d.grp/GROOVY02.VOC duke3d.grp/GETSOM1A.VOC duke3d.grp/WANSOM4A.VOC duke3d.grp/HAIL01.VOC duke3d.grp/NEEDED03.VOC duke3d.grp/ABORT01.VOC duke3d.grp/KICK01-I.VOC duke3d.grp/MDEVL01.VOC duke3d.grp/SMACK02.VOC duke3d.grp/ROCKIN02.VOC duke3d.grp/AHMUCH03.VOC
 sound atom duke3d.grp/TELEPORT.VOC
 sound caught duke3d.grp/BOMBEXPL.VOC duke3d.grp/SQUISH.VOC duke3d.grp/SHOTGUN7.VOC
-sound gloat duke3d.grp/BLOWIT01.VOC duke3d.grp/EATSHT01.VOC duke3d.grp/FACE01.VOC duke3d.grp/INHELL01.VOC duke3d.grp/SUKIT01.VOC duke3d.grp/DIESOB03.VOC duke3d.grp/LETGOD01.VOC duke3d.grp/RIP01.VOC duke3d.grp/AMESS06.VOC duke3d.grp/BITCHN04.VOC duke3d.grp/HOLYCW01.VOC duke3d.grp/HOLYSH02.VOC duke3d.grp/IMGOOD12.VOC duke3d.grp/PIECE02.VOC duke3d.grp/GOTHRT01.VOC duke3d.grp/TERMIN01.VOC duke3d.grp/MAKEDAY1.VOC duke3d.grp/AISLE402.VOC duke3d.grp/YIPPIE01.VOC duke3d.grp/GETCRAP1.VOC duke3d.grp/BOOKEM03.VOC
+sound gloat duke3d.grp/BLOWIT01.VOC duke3d.grp/EATSHT01.VOC duke3d.grp/FACE01.VOC duke3d.grp/INHELL01.VOC duke3d.grp/SUKIT01.VOC duke3d.grp/DIESOB03.VOC duke3d.grp/LETGOD01.VOC duke3d.grp/RIP01.VOC duke3d.grp/AMESS06.VOC duke3d.grp/BITCHN04.VOC duke3d.grp/HOLYCW01.VOC duke3d.grp/HOLYSH02.VOC duke3d.grp/IMGOOD12.VOC duke3d.grp/PIECE02.VOC duke3d.grp/GOTHRT01.VOC duke3d.grp/TERMIN01.VOC duke3d.grp/MAKEDAY1.VOC duke3d.grp/AISLE402.VOC duke3d.grp/YIPPIE01.VOC duke3d.grp/GETCRAP1.VOC duke3d.grp/BOOKEM03.VOC duke3d.grp/GUYSUK01.VOC duke3d.grp/ESCAPE01.VOC duke3d.grp/DOOMED16.VOC
 sound king duke3d.grp/IMGOOD12.VOC duke3d.grp/HAIL01.VOC
-sound idle duke3d.grp/WAITIN03.VOC duke3d.grp/COMEON02.VOC duke3d.grp/WHRSIT05.VOC duke3d.grp/MYSELF3A.VOC duke3d.grp/ONLYON03.VOC duke3d.grp/LOOKIN01.VOC duke3d.grp/SOHELP02.VOC duke3d.grp/BORN01.VOC duke3d.grp/SLACKER1.VOC duke3d.grp/YOHOHO01.VOC duke3d.grp/FORCE01.VOC duke3d.grp/QUAKE06.VOC
-sound death duke3d.grp/PAIN54.VOC duke3d.grp/PAIN75.VOC duke3d.grp/PAIN93.VOC duke3d.grp/DMDEATH.VOC
-sound damn duke3d.grp/DAMN03.VOC duke3d.grp/DAMNIT04.VOC duke3d.grp/THSUK13A.VOC duke3d.grp/PISSES01.VOC duke3d.grp/HAPPEN01.VOC duke3d.grp/ANNOY03.VOC duke3d.grp/CRY01.VOC
+sound idle duke3d.grp/WAITIN03.VOC duke3d.grp/COMEON02.VOC duke3d.grp/WHRSIT05.VOC duke3d.grp/MYSELF3A.VOC duke3d.grp/ONLYON03.VOC duke3d.grp/LOOKIN01.VOC duke3d.grp/SOHELP02.VOC duke3d.grp/BORN01.VOC duke3d.grp/SLACKER1.VOC duke3d.grp/YOHOHO01.VOC duke3d.grp/FORCE01.VOC duke3d.grp/QUAKE06.VOC duke3d.grp/KNUCKLE.VOC duke3d.grp/WHISTLE.VOC duke3d.grp/CON03.VOC duke3d.grp/RIDES09.VOC duke3d.grp/MEAT04-N.VOC duke3d.grp/YOHOHO09.VOC
+sound death duke3d.grp/PAIN54.VOC duke3d.grp/PAIN75.VOC duke3d.grp/PAIN93.VOC duke3d.grp/DMDEATH.VOC duke3d.grp/DSCREM18.VOC duke3d.grp/DSCREM04.VOC
+sound damn duke3d.grp/DAMN03.VOC duke3d.grp/DAMNIT04.VOC duke3d.grp/THSUK13A.VOC duke3d.grp/PISSES01.VOC duke3d.grp/HAPPEN01.VOC duke3d.grp/ANNOY03.VOC duke3d.grp/CRY01.VOC duke3d.grp/PISSIN01.VOC
 sound cleared duke3d.grp/BONUS.VOC
 sound extraLife duke3d.grp/GETITM19.VOC
 sound over duke3d.grp/GMEOVR05.VOC
 sound coin duke3d.grp/GETITM19.VOC
 sound step duke3d.grp/LAND02.VOC
+# The war far away, at the start of a level: the softest of the game's four on Easy, the loudest on Hard.
+sound war-easy duke3d.grp/WARAMB13.VOC
+sound war-normal duke3d.grp/WARAMB23.VOC
+sound war-nospells duke3d.grp/WARAMB21.VOC
+sound war-hard duke3d.grp/WARAMB29.VOC
 sound pig duke3d.grp/PIGRG.VOC duke3d.grp/ROAM29.VOC duke3d.grp/ROAM67.VOC
 sound pig-death duke3d.grp/PIGDY.VOC
+sound pig-rude duke3d.grp/!PIG.VOC duke3d.grp/PIGWRN.VOC
 sound lizard duke3d.grp/PREDRG.VOC duke3d.grp/ROAM06.VOC duke3d.grp/ROAM58.VOC
 sound lizard-death duke3d.grp/PREDDY.VOC
+sound lizard-rude duke3d.grp/MUSTDIE.VOC duke3d.grp/!PRISON.VOC
 sound brute duke3d.grp/PREDRM.VOC duke3d.grp/LIZSPIT.VOC
 sound brute-death duke3d.grp/PREDDY.VOC
+sound brute-rude duke3d.grp/COMMRG.VOC duke3d.grp/COMMAT.VOC
 sound brain duke3d.grp/OCTARM.VOC duke3d.grp/OCTARG.VOC
 sound brain-death duke3d.grp/OCTADY.VOC
+sound brain-rude duke3d.grp/OCTAAT1.VOC duke3d.grp/OCTAAT2.VOC
 sound ogre duke3d.grp/BOS1RM.VOC duke3d.grp/BOS1RG.VOC
 sound ogre-death duke3d.grp/BOS1DY.VOC
+sound ogre-rude duke3d.grp/!BOSS.VOC duke3d.grp/MUSTDIE.VOC
 sound drone duke3d.grp/SNAKRG.VOC duke3d.grp/SNAKATA.VOC
 sound drone-death duke3d.grp/SNAKDY.VOC
+sound drone-rude duke3d.grp/SNAKATB.VOC duke3d.grp/SNAKATA.VOC
 sound slime duke3d.grp/SLIREC06.VOC duke3d.grp/SLIROA02.VOC
 sound slime-death duke3d.grp/SLIDIE03.VOC
+sound slime-rude duke3d.grp/SLIMAT.VOC
 sound queen duke3d.grp/BQREC2A.VOC duke3d.grp/BQROAM2A.VOC
 sound queen-death duke3d.grp/BQDIE1A.VOC
+sound queen-rude duke3d.grp/BQREC2A.VOC duke3d.grp/BQEGG1A.VOC
 music all music/grabbag.ogg music/stalker.ogg music/dethtoll.ogg music/gotham.ogg music/robocrep.ogg music/gloomy.ogg music/intents.ogg

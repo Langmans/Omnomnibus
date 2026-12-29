@@ -18,6 +18,29 @@ the list is who made it, with links that open in your browser.
 | [Gorilla in the jungle](#gorilla-in-the-jungle) | nothing |
 | [Your own](#your-own) | a folder with pictures and sounds |
 
+## Letters
+
+Every theme has letters of its own, with a black shadow and the colours that go with it: fire for Duke, bone for the
+dungeon, ripe bananas for the jungle. They are for the score, for what is said across the board and for the names in the
+list. A language they have no letters for gets the plain ones.
+
+With the game on your computer, World of Warcraft, Diablo II and Duke Nukem 3D have the font of the game itself. The others,
+and those three without it, have a free one. All of these come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl)
+and are under the [SIL Open Font License](https://openfontlicense.org), which is next to each of them in
+[fonts/](https://github.com/Langmans/Murgulp-Desktop/tree/main/fonts).
+
+| Theme | Font |
+|---|---|
+| Arcade, Dungeon Crawl | VT323 |
+| Kenney's Animals | Fredoka |
+| Diablo II | Cinzel Decorative |
+| Age of Empires II | MedievalSharp |
+| Duke Nukem 3D | Black Ops One |
+| Red Alert 2 | Russo One |
+| Dungeon Keeper 2 | New Rocker |
+| Gorilla in the jungle | Bangers |
+| Robot from the future | Orbitron |
+
 ## Arcade
 
 Lines of blue light, four jellyfish and a hungry yellow murloc.
@@ -188,9 +211,11 @@ leave out is silent. In the game **M** turns the sounds off and on, and **N** th
 name Coral Reef
 credit Fish and coral | Someone | CC0 | https://example.com/fish
 lines 40 90 255
+font VT323-Regular.ttf
 ```
 
 With `lines` the walls are lines of that colour, in place of `wall.png` and `floor.png`.
+`font` is a `.ttf` or `.otf` in the folder of the theme, or one of [those that come along](#letters).
 
 A theme can only come into this repository when the licenses of all its parts allow that, with a `credit` for
 each.

@@ -21,7 +21,7 @@ Windows has been tried.
 |---|---|
 | Arrows, W A S D | move |
 | P | pause; it also pauses when you go to another window |
-| 1 2 3 | a new game on Easy, Normal or Hard |
+| 1 2 3 4 | a new game on Easy, Normal, Hard without spells or Hard |
 | T | the [theme](docs/themes.md), and who made it |
 | Tab | the game plays by itself, and back |
 | M | sounds off and on |
@@ -76,6 +76,6 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 
 ## License
 
-The program is under the [MIT license](LICENSE). Pictures, sounds and music are under those of their makers,
+The program is under the [MIT license](LICENSE). Pictures, sounds, music and fonts are under those of their makers,
 who are named in [Themes](docs/themes.md) and in the game itself. Murgulp is a fan's game, and no work of
 Blizzard Entertainment, Microsoft, 3D Realms or Electronic Arts.

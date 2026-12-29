@@ -13,7 +13,7 @@ local STEPS = 2550
 ---@param list string of files.txt
 ---@param open fun(id: string): string? the data of a file
 return function(love, list, open)
-    local icons, sounds, boards, tracks = {}, {}, {}, {}
+    local icons, sounds, boards, tracks, font = {}, {}, {}, {}, nil
     for kind, name, rest in list:gmatch("(%l+) (%w+) ([%d ]+)") do
         local numbers = {}
         for number in rest:gmatch("%d+") do
@@ -22,6 +22,7 @@ return function(love, list, open)
         if kind == "icon" then icons[name] = numbers end
         if kind == "board" then boards[name] = numbers end
         if kind == "music" then tracks = numbers end
+        if kind == "font" then font = numbers[1] end
         if kind == "sound" then sounds[tonumber(name)] = numbers end
     end
 
@@ -68,6 +69,8 @@ return function(love, list, open)
     local art = {
         name = "wow",
         title = "World of Warcraft",
+        -- The yellow of the game's own texts.
+        ink = { said = { { 1, 0.9, 0.35 }, { 1, 0.72, 0 } }, score = { { 1, 0.9, 0.35 }, { 1, 0.72, 0 } } },
         credits = {
             {
                 what = "Icons, stones, sounds and music",
@@ -76,6 +79,9 @@ return function(love, list, open)
                 link = "https://worldofwarcraft.blizzard.com",
             },
         },
+        Letters = require("src.letters")(love, function()
+            return font and open(font)
+        end),
     }
     local images, sources = {}, {}
 

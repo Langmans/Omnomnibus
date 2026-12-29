@@ -57,6 +57,13 @@ local THEME = {
     heroes = HEROES,
     foes = FOES,
     hunter = "crocodile",
+    letters = "Bangers-Regular.ttf",
+    -- Ripe bananas.
+    ink = {
+        said = { { 1, 0.95, 0.35 }, { 1, 0.55, 0.05 } },
+        score = { { 1, 0.97, 0.6 }, { 1, 0.72, 0.15 } },
+        edge = 1.6,
+    },
     colors = { murloc = BROWN, shield = YELLOW, fleeing = YELLOW },
     kits = SOUNDS,
     standIn = {},

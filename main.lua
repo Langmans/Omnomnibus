@@ -18,7 +18,7 @@ Addon.db = {
 }
 
 local SCORES, SETTINGS = "scores.txt", "settings.txt"
-local DIFFICULTY_KEYS = { ["1"] = "easy", ["2"] = "normal", ["3"] = "hard" }
+local DIFFICULTY_KEYS = { ["1"] = "easy", ["2"] = "normal", ["3"] = "nospells", ["4"] = "hard" }
 local NEXT_BOARD = {
     blackfathom = "sunkentemple",
     sunkentemple = "stranglethorn",
@@ -164,7 +164,7 @@ end
 -- The folder to take from, once the window has said so.
 local dropped
 
-local store = { name = Addon.NAME, bestScores = { easy = 0, normal = 0, hard = 0 }, records = {} }
+local store = { name = Addon.NAME, bestScores = { easy = 0, normal = 0, nospells = 0, hard = 0 }, records = {} }
 local controller
 
 -- What UI/Voices.lua asks of the game client.

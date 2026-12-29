@@ -2,12 +2,14 @@
 # game on this computer.
 # icon <name> <file> [left top size: its part of the picture]
 # board <name> <wall> <floor>
+# font title <file>
 # sound <sound kit> <files, one of them by chance>
 # music <name> <files, one after another by chance>
 board blackfathom 126995 188997
 board sunkentemple 128956 128924
 board stranglethorn 188817 188819
 board wailingcaverns 129653 189003
+font title 615960
 icon murloc 134169
 icon fleeing 136071
 icon big 135896

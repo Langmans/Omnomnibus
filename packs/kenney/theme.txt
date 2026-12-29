@@ -1,4 +1,5 @@
 name Kenney's Animals
+font Fredoka.ttf
 credit Animals | Kenney | CC0 | https://kenney.nl/assets/animal-pack-redux
 credit Fish and sand | Kenney | CC0 | https://kenney.nl/assets/fish-pack
 credit Coin | BdRGames | CC0 | https://opengameart.org/content/prerendered-underwater-sprites

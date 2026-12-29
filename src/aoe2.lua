@@ -111,6 +111,14 @@ local THEME = {
     heroes = SOLDIERS,
     foes = BEASTS,
     hunter = "knight",
+    letters = "MedievalSharp.ttf",
+    -- Parchment and old gold.
+    ink = {
+        said = { { 1, 0.93, 0.62 }, { 0.86, 0.6, 0.2 } },
+        score = { { 1, 0.98, 0.88 }, { 0.84, 0.76, 0.58 } },
+        edge = 1,
+        bold = 0.6,
+    },
     colors = COLORS,
     kits = SOUNDS,
     standIn = STAND_IN,

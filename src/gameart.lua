@@ -14,6 +14,8 @@ local games = require("src.games")
 ---@field kits table<number, string> what the addon's Voices calls a sound, by its kit there, and what it is here
 ---@field standIn table<string, string> what a pack calls it; a hunter's death is any "-death" that is not here
 ---@field made table<string, number> the sounds made for Murgulp, in painted/ too, and how many there are of each
+---@field ink Ink the colours of those letters
+---@field letters string? the font in fonts/, for who does not have the game's
 ---@field tune string? music made for Murgulp, for who does not have the game
 ---@field Voice fun(who: string, what: string): string the sound of somebody
 ---@field Playable fun(data: string): string, string a sound of the game as LÖVE reads it, and a name for it
@@ -34,6 +36,7 @@ return function(love, list, open, pack, theme)
         if kind == "board" then own.boards[name] = files end
         if kind == "sound" then own.sounds[name] = files end
         if kind == "music" then own.tracks = files end
+        if kind == "font" then own.font = files[1] end
     end
 
     local art = {
@@ -42,8 +45,12 @@ return function(love, list, open, pack, theme)
         credits = theme.credits,
         hunter = theme.hunter,
         colors = theme.colors,
+        ink = theme.ink,
         -- Who the addon's Voices draws from, in place of the races of World of Warcraft.
         voices = { CLASSES = theme.heroes, RACES = {}, CREATURES = {} },
+        Letters = require("src.letters")(love, own.font and function()
+            return open(own.font)
+        end, theme.letters),
     }
 
     ---@param who string

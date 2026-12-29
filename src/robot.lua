@@ -69,6 +69,14 @@ local THEME = {
     },
     foes = FOES,
     hunter = "soldier",
+    letters = "Orbitron.ttf",
+    -- A red display.
+    ink = {
+        said = { { 1, 0.5, 0.42 }, { 0.95, 0.12, 0.08 } },
+        score = { { 0.85, 0.92, 1 }, { 0.5, 0.6, 0.72 } },
+        edge = 1,
+        bold = 0.6,
+    },
     colors = { murloc = RED, shield = RED, fleeing = { 0.55, 0.12, 0.1 } },
     kits = SOUNDS,
     standIn = {},

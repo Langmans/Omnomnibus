@@ -7,6 +7,7 @@ local WIDTH, GAP, PICTURE = 400, 6, 34
 ---@field size? number of its letters
 ---@field color? number[]
 ---@field gap? number under it
+---@field art? table the theme of which it has the letters
 ---@field run? function for a click on it
 ---@field picture? string an icon before the text
 ---@field disc? string the colour of the disc when there is no such icon
@@ -59,7 +60,7 @@ return function(love, view, Rows)
         g.setColor(row.color)
         -- Beside a picture the text is in its middle.
         local down = row.picture and math.max((PICTURE - GAP - height) / 2, 0) or 0
-        view.Text(row.text, row.size, x, y + down, width, "left", scale)
+        view.Text(row.text, row.size, x, y + down, width, "left", scale, row.art)
         if row.run then places[#places + 1] = { x = x, y = y, width = width, height = height, run = row.run } end
     end
 

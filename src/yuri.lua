@@ -49,6 +49,13 @@ local THEME = {
     },
     foes = FOES,
     hunter = "tesla",
+    letters = "RussoOne-Regular.ttf",
+    -- A mind that shines through.
+    ink = {
+        said = { { 0.95, 0.8, 1 }, { 0.62, 0.25, 0.95 } },
+        score = { { 1, 0.92, 0.45 }, { 0.92, 0.62, 0.1 } },
+        edge = 1,
+    },
     colors = { murloc = PURPLE, shield = PURPLE, fleeing = PURPLE },
     kits = SOUNDS,
     standIn = {

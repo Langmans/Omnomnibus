@@ -22,7 +22,10 @@ local SOUNDS = {
 -- What he says himself: one line at a time.
 local SAID = { level = true, club = true, get = true, gloat = true, king = true, idle = true, damn = true, over = true }
 -- He never holds his tongue this many seconds; he swears so long after he was caught.
-local QUIET, SWEAR_AFTER = 9, 0.7
+-- That is just after the alien has its say.
+local QUIET, SWEAR_AFTER = 9, 1.1
+-- The war far away, under his line.
+local WAR_VOLUME = 0.6
 -- In the club: the middles of the thick walls, in cells, where a stage is each, and who is on it; how large that is,
 -- how large the dancer is, and how many times a second they step.
 local DANCERS =
@@ -76,6 +79,13 @@ local THEME = {
     heroes = { warrior = { "pig" }, rogue = { "lizard" }, hunter = { "brute" }, mage = { "brain" } },
     foes = FOES,
     hunter = "pig",
+    letters = "BlackOpsOne-Regular.ttf",
+    -- Fire.
+    ink = {
+        said = { { 1, 0.88, 0.2 }, { 0.93, 0.16, 0.04 } },
+        score = { { 1, 0.8, 0.3 }, { 0.95, 0.35, 0.08 } },
+        edge = 1.2,
+    },
     colors = { murloc = { 1, 0.5, 0.1 }, shield = CYAN, fleeing = CYAN },
     kits = SOUNDS,
     standIn = {
@@ -94,7 +104,7 @@ local THEME = {
 ---@param what string
 ---@return string
 function THEME.Voice(who, what)
-    return what == "death" and who .. "-death" or who
+    return (what == "death" or what == "rude") and who .. "-" .. what or who
 end
 
 ---@param love table
@@ -120,6 +130,14 @@ return function(love, list, open, Addon, pack)
             if Addon.db.profile.sounds then art.Play("king") end
         end,
     })
+
+    -- Nobody here cries for him: they have a line more often instead.
+    for _, cast in ipairs({ art.voices.RACES, art.voices.CREATURES }) do
+        for _, voice in pairs(cast) do
+            voice = voice[1] or voice
+            voice.cry = voice.rude
+        end
+    end
 
     local images = {}
     ---@param key string of what is made
@@ -197,7 +215,24 @@ return function(love, list, open, Addon, pack)
         quiet = QUIET,
         caught = "damn",
         after = SWEAR_AFTER,
+        foe = "%-rude$",
     })
+
+    -- Every level begins with the war far away, nearer the harder it is.
+    local OnEvent, Watch, begins = own.OnEvent, art.Watch, false
+    ---@param event string
+    function own.OnEvent(event)
+        if event == "level" then begins = true end
+        OnEvent(event)
+    end
+
+    ---Every frame.
+    ---@param game table
+    function art.Watch(game)
+        if begins and Addon.db.profile.sounds then art.Play("war-" .. game.difficulty, WAR_VOLUME) end
+        begins = false
+        Watch(game)
+    end
 
     ---What is said across the board, in place of the addon's own text.
     ---@param game table

@@ -7,6 +7,10 @@ You are Duke, and aliens hunt you through the city. **T** has it in the list of 
 You eat bubble gum. The big potion is an atom, and as long as it works the aliens run. Duke has something to say about all
 of it, and gets impatient when nothing happens. **He swears, a lot.** Who catches all four with one atom gets paid.
 
+With the game, every level begins with the war far away, and that comes nearer with the difficulty: the game's four
+`WAR_AMBIENCE` sounds, from the softest to the loudest. And the aliens talk back: who catches you may have a line for you, and
+Duke only swears when it is done.
+
 | Key | |
 |---|---|
 | F | who hunts you: a pig cop, a lizard, a crocodile and a brain, or a battlelord, a drone, slime and an alien queen |
@@ -22,7 +26,7 @@ The hero there is a tough guy, but not Duke. With **Duke Nukem 3D** on your comp
 **Drag the folder `Duke Nukem 3D` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and
 then go up until you see that folder.
 
-That takes a second, and is needed once. The figures, the street, the sounds, the music and over fifty lines of Duke are
+That takes a second, and is needed once. The figures, the street, the sounds, the music and eighty lines of Duke are
 the game's from then on. The club and who dances there stay ours.
 
 Those files are not ours to give, so they are not in this repository or in a release, and may not be handed on. They are kept
