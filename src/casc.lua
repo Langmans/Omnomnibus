@@ -1,6 +1,7 @@
--- Reads files out of an installed World of Warcraft by their FileDataID, out of the storage in its
--- folder Data. From an id to its bytes: the root file knows the hash of its content, the encoding file
--- the key that content is stored under, and the .idx files where in the data files that key is.
+-- Reads files out of an installed game of Blizzard, out of the storage in its folder Data. In World of Warcraft
+-- a file has a number, its FileDataID. From an id to its bytes: the root file knows the hash of its content, the
+-- encoding file the key that content is stored under, and the .idx files where in the data files that key is.
+-- In Diablo II: Resurrected it has a name, and the lists of names (tvfs.lua) know the keys at once.
 -- The format: https://wowdev.wiki/CASC
 
 local ENTRY, ENTRIES = 18, 40 -- of an .idx file: the size of an entry, and where they start
@@ -76,11 +77,11 @@ local function BuildInfo(info, product, column)
     end
 end
 
----@param product string such as "wowf"
+---@param product string such as "wowf"; "" for a game whose .build.info does not say
 ---@param read fun(path: string, offset: number?, size: number?): string? of a file in the game's folder
 ---@param list fun(path: string): string[] the names of the files in one of its folders
 ---@param inflate fun(data: string): string zlib
----@return (fun(ids: table<number, boolean>, found: fun(id: number, data: string)))? extract
+---@return (fun(ids: table<number|string, boolean>, found: fun(id: number|string, data: string)))? extract
 ---@return string? problem
 return function(product, read, list, inflate)
     local info = read(".build.info")
@@ -174,7 +175,29 @@ return function(product, read, list, inflate)
     end
 
     local root = Content(Bytes(config:match("\nroot = (%x+)")))
-    if not root or root:sub(1, 4) ~= "TSFM" then return nil, "its list of files cannot be read" end
+    if not root or root:sub(1, 4) ~= "TSFM" then
+        local lists = {}
+        for key in config:gmatch("\nvfs%-%d+ = %x+ (%x+)") do
+            lists[#lists + 1] = Bytes(key)
+        end
+        if #lists == 0 then return nil, "its list of files cannot be read" end
+        ---Hands over the files that are on this computer, with all their parts.
+        return function(names, found)
+            local done = {}
+            for _, key in ipairs(lists) do
+                require("src.tvfs")(Stored(key) or "", names, function(name, keys)
+                    if done[name] then return end
+                    local parts = {}
+                    for i, part in ipairs(keys) do
+                        parts[i] = Stored(part)
+                        if not parts[i] then return end
+                    end
+                    done[name] = true
+                    found(name, table.concat(parts))
+                end)
+            end
+        end
+    end
 
     ---Hands over the files that are on this computer. A file can be there once per language: the one
     ---that is installed is taken.

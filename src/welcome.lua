@@ -1,5 +1,5 @@
--- The first thing a new player sees: what the game is, and how to give it the art of World of Warcraft.
--- Later on H.
+-- The first thing a new player sees: what the game is, and how to give it the art of an installed
+-- game. Later on H.
 
 local NEXT = { right = 1, down = 1, d = 1, s = 1, left = -1, up = -1, a = -1, w = -1 }
 local CLOSE = { h = true, escape = true, ["return"] = true, kpenter = true, space = true }
@@ -10,10 +10,10 @@ local IN_A_ROW = 4
 ---@param view table
 ---@param L table<string, string>
 ---@param language table
----@param HasGame fun(): boolean whether World of Warcraft is among the themes
+---@param Missing fun(): string? the games that can still be dragged on, when that is worth saying here
 ---@param Changed fun() the texts are in another language
 ---@return table screen
-return function(love, view, L, language, HasGame, Changed)
+return function(love, view, L, language, Missing, Changed)
     local screen
     screen = require("src.panel")(love, view, function()
         local rows = {
@@ -21,10 +21,18 @@ return function(love, view, L, language, HasGame, Changed)
             { text = L.STORY, size = 13, color = TEXT, gap = 12, picture = "murloc", disc = "murloc" },
             { text = L.COINS, size = 11, color = TEXT, picture = "coin", disc = "potion" },
             { text = L.POTION, size = 11, color = TEXT, picture = "big", disc = "big" },
-            { text = L.HUNTERS, size = 11, color = TEXT, gap = 12, picture = "warrior", disc = "warrior" },
+            {
+                text = L.HUNTERS,
+                size = 11,
+                color = TEXT,
+                gap = 12,
+                picture = view.art.hunter or "warrior",
+                disc = "warrior",
+            },
             { text = L.CONTROLS, size = 11, color = TEXT, gap = 14 },
         }
-        if not HasGame() then rows[#rows + 1] = { text = L.DROP, size = 13, color = STRONG, gap = 14 } end
+        local missing = Missing()
+        if missing then rows[#rows + 1] = { text = L.DROP:format(missing), size = 13, color = STRONG, gap = 14 } end
         local cells
         for i, one in ipairs(language.list) do
             if (i - 1) % IN_A_ROW == 0 then

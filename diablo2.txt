@@ -1,0 +1,64 @@
+# Diablo II: Resurrected's own files that the theme uses, by their names in its storage (src/tvfs.lua).
+# picture <name> <file>
+# board <name> <wall> <floor>
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+board sanctuary data/hd/env/texture/act4/diab/act4_diab_walls_c_alb.texture data/hd/env/texture/act4/diab/act4_diab_cathedral_pentagram01_a_alb.texture
+picture coin data/hd/global/ui/items/misc/gold/gold.sprite
+picture leg data/hd/global/ui/items/weapon/club/wirts_leg.sprite
+sound sorceress-laugh data/local/sfx/common/sorceress/sor_datewithdeath.flac data/local/sfx/common/sorceress/sor_timetodie.flac
+sound sorceress-chicken data/local/sfx/common/sorceress/sor_followme.flac data/local/sfx/common/sorceress/sor_run.flac
+sound sorceress-rude data/local/sfx/common/sorceress/sor_die.flac data/local/sfx/common/sorceress/sor_meetdeath.flac data/local/sfx/common/sorceress/sor_meetyourfate.flac
+sound sorceress-death data/global/sfx/combat/player/sorceress/death1.flac data/global/sfx/combat/player/sorceress/death2.flac data/global/sfx/combat/player/sorceress/death3.flac
+sound paladin-laugh data/local/sfx/common/paladin/pal_datewithdeath.flac data/local/sfx/common/paladin/pal_timetodie.flac
+sound paladin-chicken data/local/sfx/common/paladin/pal_followme.flac data/local/sfx/common/paladin/pal_run.flac
+sound paladin-rude data/local/sfx/common/paladin/pal_die.flac data/local/sfx/common/paladin/pal_meetyourfate.flac data/local/sfx/common/paladin/pal_nowyoudie.flac
+sound paladin-death data/global/sfx/combat/player/paladin/death1.flac data/global/sfx/combat/player/paladin/death2.flac data/global/sfx/combat/player/paladin/death3.flac
+sound druid-laugh data/local/sfx/common/druid/dru_timetodie.flac
+sound druid-chicken data/local/sfx/common/druid/dru_followme.flac data/local/sfx/common/druid/dru_runaway.flac
+sound druid-rude data/local/sfx/common/druid/dru_die.flac
+sound druid-death data/global/sfx/combat/player/druid/death1.flac data/global/sfx/combat/player/druid/death3.flac
+sound barbarian-laugh data/local/sfx/common/barbarian/bar_datewithdeath.flac data/local/sfx/common/barbarian/bar_timetodie.flac
+sound barbarian-chicken data/local/sfx/common/barbarian/bar_followme.flac data/local/sfx/common/barbarian/bar_run.flac data/local/sfx/common/barbarian/bar_runaway.flac
+sound barbarian-rude data/local/sfx/common/barbarian/bar_die.flac data/local/sfx/common/barbarian/bar_meetdeath.flac data/local/sfx/common/barbarian/bar_meetfate.flac data/local/sfx/common/barbarian/bar_nowyoudie.flac
+sound barbarian-death data/global/sfx/combat/player/barbarian/death1.flac data/global/sfx/combat/player/barbarian/death2.flac
+sound necromancer-laugh data/local/sfx/common/necromancer/nec_datewithdeath.flac data/local/sfx/common/necromancer/nec_timetodie.flac
+sound necromancer-chicken data/local/sfx/common/necromancer/nec_followme.flac data/local/sfx/common/necromancer/nec_run.flac data/local/sfx/common/necromancer/nec_runaway.flac
+sound necromancer-rude data/local/sfx/common/necromancer/nec_die.flac data/local/sfx/common/necromancer/nec_meetyourfate.flac data/local/sfx/common/necromancer/nec_nowyoudie.flac
+sound necromancer-death data/global/sfx/combat/player/necromancer/death1.flac data/global/sfx/combat/player/necromancer/death3.flac
+sound amazon-laugh data/local/sfx/common/amazon/ama_datewithdeath.flac data/local/sfx/common/amazon/ama_timetodie.flac
+sound amazon-chicken data/local/sfx/common/amazon/ama_followme.flac data/local/sfx/common/amazon/ama_run.flac data/local/sfx/common/amazon/ama_runaway.flac
+sound amazon-rude data/local/sfx/common/amazon/ama_die.flac data/local/sfx/common/amazon/ama_meetdeath.flac data/local/sfx/common/amazon/ama_meetfate.flac data/local/sfx/common/amazon/ama_nowdie.flac
+sound amazon-death data/global/sfx/combat/player/amazon/death1.flac data/global/sfx/combat/player/amazon/death2.flac
+sound assassin-laugh data/local/sfx/common/assassin/ass_timetodie.flac
+sound assassin-chicken data/local/sfx/common/assassin/ass_followme.flac data/local/sfx/common/assassin/ass_run.flac
+sound assassin-rude data/local/sfx/common/assassin/ass_die.flac
+sound assassin-death data/global/sfx/combat/player/assassin/death01.flac data/global/sfx/combat/player/assassin/death02.flac data/global/sfx/combat/player/assassin/death03.flac
+sound warlock-laugh data/local/sfx/common/warlock/war_timetodie.flac
+sound warlock-chicken data/local/sfx/common/warlock/war_followme.flac data/local/sfx/common/warlock/war_run.flac data/local/sfx/common/warlock/war_runaway.flac
+sound warlock-rude data/local/sfx/common/warlock/war_die.flac
+sound warlock-death data/global/sfx/combat/player/warlock/death1.flac data/global/sfx/combat/player/warlock/death3.flac
+sound doomknight-laugh data/global/sfx/monster/undeadhorror/neutral1.flac data/global/sfx/monster/undeadhorror/neutral2.flac data/global/sfx/monster/undeadhorror/neutral3.flac data/global/sfx/monster/undeadhorror/neutral4.flac
+sound doomknight-rude data/global/sfx/monster/undeadhorror/attack1.flac data/global/sfx/monster/undeadhorror/attack2.flac data/global/sfx/monster/undeadhorror/attack3.flac data/global/sfx/monster/undeadhorror/attack4.flac
+sound doomknight-death data/global/sfx/monster/undeadhorror/death1.flac data/global/sfx/monster/undeadhorror/death2.flac data/global/sfx/monster/undeadhorror/death3.flac data/global/sfx/monster/undeadhorror/death4.flac
+sound oblivionknight-laugh data/global/sfx/monster/undeadhorror/neutral1.flac data/global/sfx/monster/undeadhorror/neutral2.flac data/global/sfx/monster/undeadhorror/neutral3.flac data/global/sfx/monster/undeadhorror/neutral4.flac
+sound oblivionknight-rude data/global/sfx/monster/undeadhorror/attack1.flac data/global/sfx/monster/undeadhorror/attack2.flac data/global/sfx/monster/undeadhorror/attack3.flac data/global/sfx/monster/undeadhorror/attack4.flac
+sound oblivionknight-death data/global/sfx/monster/undeadhorror/death1.flac data/global/sfx/monster/undeadhorror/death2.flac data/global/sfx/monster/undeadhorror/death3.flac data/global/sfx/monster/undeadhorror/death4.flac
+sound venomlord-laugh data/global/sfx/monster/megademon/neutral1.flac data/global/sfx/monster/megademon/neutral2.flac data/global/sfx/monster/megademon/neutral3.flac data/global/sfx/monster/megademon/neutral4.flac data/global/sfx/monster/megademon/neutral5.flac
+sound venomlord-rude data/global/sfx/monster/megademon/attack1.flac data/global/sfx/monster/megademon/attack2.flac data/global/sfx/monster/megademon/attack3.flac data/global/sfx/monster/megademon/attack4.flac
+sound venomlord-death data/global/sfx/monster/megademon/death1.flac data/global/sfx/monster/megademon/death2.flac data/global/sfx/monster/megademon/death3.flac data/global/sfx/monster/megademon/death4.flac
+sound stormcaster-laugh data/global/sfx/monster/fingermage/cast1.flac data/global/sfx/monster/fingermage/cast2.flac data/global/sfx/monster/fingermage/cast3.flac data/global/sfx/monster/fingermage/cast4.flac
+sound stormcaster-rude data/global/sfx/monster/fingermage/attack1.flac data/global/sfx/monster/fingermage/attack2.flac data/global/sfx/monster/fingermage/attack3.flac data/global/sfx/monster/fingermage/attack4.flac
+sound stormcaster-death data/global/sfx/monster/fingermage/death1.flac data/global/sfx/monster/fingermage/death2.flac data/global/sfx/monster/fingermage/death3.flac data/global/sfx/monster/fingermage/death4.flac
+sound moo-level data/global/sfx/monster/moo/neutral1.flac data/global/sfx/monster/moo/neutral2.flac data/global/sfx/monster/moo/neutral3.flac data/global/sfx/monster/moo/neutral4.flac data/global/sfx/monster/moo/neutral5.flac
+sound moo-gurgle data/global/sfx/monster/moo/gethit1.flac data/global/sfx/monster/moo/gethit2.flac data/global/sfx/monster/moo/gethit3.flac data/global/sfx/monster/moo/gethit4.flac
+sound moo-cry data/global/sfx/monster/moo/attack1.flac data/global/sfx/monster/moo/attack2.flac data/global/sfx/monster/moo/attack3.flac data/global/sfx/monster/moo/attack4.flac data/global/sfx/monster/moo/attack5.flac data/global/sfx/monster/moo/attack6.flac
+sound moo-death data/global/sfx/monster/moo/death1.flac data/global/sfx/monster/moo/death2.flac data/global/sfx/monster/moo/death3.flac data/global/sfx/monster/moo/death4.flac data/global/sfx/monster/moo/death5.flac
+sound coin data/global/sfx/item/gold.flac
+sound shield data/global/sfx/object/portalopen.flac
+sound cleared data/global/sfx/cursor/questdone.flac
+sound extraLife data/global/sfx/cursor/levelup.flac
+sound step data/global/sfx/ambient/footstep/heavydirt1.flac data/global/sfx/ambient/footstep/heavydirt2.flac data/global/sfx/ambient/footstep/heavydirt3.flac data/global/sfx/ambient/footstep/heavydirt4.flac
+sound cain data/local/sfx/common/cain/cain_stayandlisten.flac
+sound king data/global/sfx/monster/diablo/laugh1.flac data/global/sfx/monster/diablo/laugh2.flac data/global/sfx/monster/diablo/laugh3.flac
+music sanctuary data/global/music/act4/diablo.flac data/global/music/act4/diabloaction.flac data/global/music/act1/tristram.flac

@@ -78,6 +78,20 @@ return function(love, list, open)
     }
     local images, sources = {}, {}
 
+    ---Whether the game's files are there.
+    ---@return boolean
+    function art.Ready()
+        return art.Icon("murloc") ~= nil
+    end
+
+    art.Taken = art.Ready
+
+    ---What was taken for an older version can lack an icon of this one.
+    ---@return boolean
+    function art.Complete()
+        return art.Icon("big") ~= nil
+    end
+
     ---An icon cut round; made when it is first asked for.
     ---@param name string
     ---@param grey boolean

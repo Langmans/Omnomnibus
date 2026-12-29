@@ -34,6 +34,8 @@ Windows has been tried.
 The game is in English, Dutch, German, Spanish, French, Russian and Korean. At first it takes the language of
 Windows; the welcome has them all to choose from.
 
+![The theme Diablo II](docs/diablo2.jpg)
+
 ![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
@@ -41,9 +43,11 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 
 ## More
 
-- [Themes](docs/themes.md): the three that come along, with their makers, and how to make one of your own.
+- [Themes](docs/themes.md): those that come along, with their makers, and how to make one of your own.
+- [Diablo II](docs/diablo-2.md): a painted theme with a cow, the heroes who hunt it, and some surprises. Whoever has the game
+  drags its folder onto the window for the sounds.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
-  game: drag its folder onto the window.
+  game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.
 
 ## License

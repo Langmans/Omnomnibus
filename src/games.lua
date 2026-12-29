@@ -1,0 +1,49 @@
+-- The installed games of which the player's own copy gives a theme.
+
+---@class DesktopGame
+---@field title string
+---@field products string[] what .build.info calls it; "" when it leaves that open
+---@field list string the file with what to take
+---@field folder string where that is kept, next to the saved scores
+---@field module string makes the theme
+
+---@type DesktopGame[]
+local games = {
+    { title = "WoW: Forever", products = { "wowf" }, list = "files.txt", folder = "art", module = "src.art" },
+    {
+        title = "Diablo II: Resurrected",
+        products = { "osi", "" },
+        list = "diablo2.txt",
+        folder = "diablo2",
+        module = "src.diablo",
+    },
+}
+
+---The lines of such a list: what kind of thing, its name, and its files.
+---@param list string
+---@return fun(): string?, string, string[]
+local function Lines(list)
+    local next = list:gmatch("[^\r\n]+")
+    return function()
+        local line = next()
+        while line and line:sub(1, 1) == "#" do
+            line = next()
+        end
+        if not line then return end
+        local kind, name, rest = line:match("^(%S+) (%S+) (.+)$")
+        local files = {}
+        for file in rest:gmatch("%S+") do
+            files[#files + 1] = file
+        end
+        return kind, name, files
+    end
+end
+
+---What a file is kept as: a name in a game can have folders in it.
+---@param file string
+---@return string
+local function Kept(file)
+    return (file:gsub("/", "-"))
+end
+
+return { list = games, Lines = Lines, Kept = Kept }

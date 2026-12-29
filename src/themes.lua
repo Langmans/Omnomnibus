@@ -42,13 +42,13 @@ return function(love, view, L, arts, Choose)
                 end,
             })
         end
-        local message = screen.message or not screen.hasGame and L.DROP_SHORT
+        local message = screen.message or screen.missing and L.DROP_SHORT:format(screen.missing)
         if message then Row({ text = message, size = 10, color = CHOSEN, gap = 10 }) end
         Row({ text = L.THEME_HELP, size = 9, color = TEXT })
         return rows
     end)
-    -- `message` is said until the screen closes; `hasGame` is whether World of Warcraft is among the themes.
-    screen.hasGame, screen.message, screen.Choose = false, nil, Choose
+    -- `message` is said until the screen closes; `missing` names the games that can still be dragged on.
+    screen.missing, screen.message, screen.Choose = nil, nil, Choose
 
     ---@param key string
     function screen.Key(key)

@@ -1,6 +1,11 @@
 -- The game in its window, on a stand-in for LÖVE.
 
-local FILES = assert(io.open("files.txt")):read("*a")
+local LISTS = {}
+for _, name in ipairs({ "files.txt", "diablo2.txt" }) do
+    local file = assert(io.open(name))
+    LISTS[name] = file:read("*a")
+    file:close()
+end
 
 -- What Windows would say; a spec may say otherwise.
 local windows = {
@@ -38,6 +43,9 @@ local function FakeLove(files)
         getDimensions = function()
             return 900, 700
         end,
+        newQuad = function(...)
+            return { ... }
+        end,
         newFont = function(size, pixels)
             return {
                 getHeight = function()
@@ -70,7 +78,12 @@ local function FakeLove(files)
         end,
         newCanvas = function()
             love.canvases = love.canvases + 1
-            return { data = "canvas" }
+            return {
+                data = "canvas",
+                newImageData = function()
+                    return { data = "item" }
+                end,
+            }
         end,
         draw = function(image)
             love.images[#love.images + 1] = image.data
@@ -97,6 +110,9 @@ local function FakeLove(files)
         setFullscreen = function(fullscreen)
             love.fullscreen = fullscreen
         end,
+        hasFocus = function()
+            return not love.away
+        end,
     }
     love.timer = {
         getTime = function()
@@ -115,6 +131,9 @@ local function FakeLove(files)
                 self.pixels[y * width + x] = { r, g, b, a }
             end
             return data
+        end,
+        newCompressedData = function(data)
+            return { data = data }
         end,
     }
     love.audio = {
@@ -157,7 +176,7 @@ local function FakeLove(files)
     }
     love.filesystem = {
         read = function(name)
-            return name == "files.txt" and FILES or love.files[name]
+            return LISTS[name] or love.files[name]
         end,
         load = loadfile,
         createDirectory = function() end,
@@ -209,7 +228,7 @@ local function start(files, art, ...)
     local love = FakeLove(files)
     local disk = {
         open = function(path)
-            local data = (art or {})[path:match("^%.art/(%d+)$")]
+            local data = (art or {})[path:match("^%.art/(.+)$")]
             return data
                 and {
                     read = function()
@@ -383,7 +402,7 @@ describe("the welcome", function()
     it("is there at the first start, while the game waits, and not again", function()
         local love = first()
         assert.is_true(love.says("Welcome to Murgulp"))
-        assert.is_true(love.says("Drag your World of Warcraft folder"))
+        assert.is_true(love.says("WoW: Forever"))
         assert.is_true(love.says("Score 0"))
         run(love, 5)
         assert.is_true(love.says("Mrglglgl!"))
@@ -714,12 +733,12 @@ describe("a folder dragged onto the window", function()
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         love.keypressed("t")
         run(love, 0.1)
-        assert.is_true(love.says("Drag your World of Warcraft folder"))
+        assert.is_true(love.says("WoW: Forever"))
         drop(love)
         assert.is_falsy(love.title:find("Coral Reef", 1, true))
         assert.is_true(love.says("World of Warcraft"))
         assert.is_true(love.says("Coral Reef"))
-        assert.is_false(love.says("Drag your World of Warcraft folder"))
+        assert.is_false(love.says("WoW: Forever"))
         -- Dragging went by way of another window, which pauses; Enter plays on all the same.
         love.focus(false)
         love.keypressed("return")
@@ -750,12 +769,12 @@ describe("a folder dragged onto the window", function()
         installed(nil)
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         drop(love)
-        assert.is_true(love.says("not found in that folder"))
+        assert.is_true(love.says("Neither WoW: Forever nor Diablo II"))
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
         love.keypressed("escape")
         love.keypressed("t")
         run(love, 0.1)
-        assert.is_true(love.says("Drag your World of Warcraft folder"))
+        assert.is_true(love.says("WoW: Forever"))
     end)
 end)
 
@@ -819,8 +838,7 @@ describe("the desktop game with a pack of someone's own", function()
         assert.are.equal(score, love.texts[1])
         -- A key of the game does nothing here.
         love.keypressed("2")
-        love.keypressed("up")
-        love.keypressed("up")
+        love.keypressed("down")
         assert.is_truthy(love.title:find("torn", 1, true))
         run(love, 0.1)
         assert.are.equal(0, #love.images)
@@ -928,4 +946,225 @@ describe("the themes in the repository", function()
             assert.is_true(credits > 0)
         end)
     end
+end)
+
+describe("the theme Diablo II", function()
+    local LIST = LISTS["diablo2.txt"]
+
+    ---All files of the game, each with its own name in it.
+    local function game()
+        local files = {}
+        for name in LIST:gmatch("data/%S+") do
+            files[name] = name
+        end
+        local function sprite(width, height)
+            return "SpA1" .. int(0) .. int(width) .. int(height) .. ("\0"):rep(24) .. ("\1"):rep(width * height * 4)
+        end
+        files["data/hd/global/ui/items/misc/gold/gold.sprite"] = sprite(98, 98)
+        files["data/hd/global/ui/items/weapon/club/wirts_leg.sprite"] = sprite(10, 30)
+        for _, name in ipairs({ "walls_c", "cathedral_pentagram01_a" }) do
+            -- Two sizes, the larger one first: where they are, then what they are.
+            local texture = "<DE(" .. int(0) .. int(8) .. int(4) .. ("\0"):rep(12) .. int(2) .. ("\0"):rep(4)
+            texture = texture .. int(32) .. ("\0"):rep(12) .. name:sub(1, 1):rep(32) .. ("s"):rep(16)
+            files["data/hd/env/texture/act4/diab/act4_diab_" .. name .. "_alb.texture"] = texture
+        end
+        return files
+    end
+
+    ---As it is kept after it was dragged onto the window.
+    local function taken(settings)
+        local files = { ["settings.txt"] = "theme diablo2\n" .. (settings or "") }
+        for name, data in pairs(game()) do
+            files["diablo2/" .. name:gsub("/", "-")] = data
+        end
+        return files
+    end
+
+    local function heard(love, pattern)
+        for _, name in ipairs(love.played) do
+            if name:find(pattern) then return true end
+        end
+        return false
+    end
+
+    local function drew(love, pattern)
+        for _, image in ipairs(love.images) do
+            if type(image) == "string" and image:find(pattern) then return true end
+        end
+        return false
+    end
+
+    it("is there without the game, painted, after the other themes", function()
+        local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        assert.is_truthy(love.title:find("Coral Reef", 1, true))
+        love.keypressed("t")
+        love.keypressed("up")
+        run(love, 0.1)
+        assert.is_true(love.says("Diablo II"))
+        assert.is_true(love.says("WoW: Forever / Diablo II: Resurrected"))
+        for _, name in ipairs({ "cow", "coin", "leg", "church" }) do
+            assert.is_true(drew(love, "painted/diablo2/" .. name), name)
+        end
+    end)
+
+    it("borrows its sounds and music then", function()
+        local love = start({
+            ["packs/dungeoncrawl/level.wav"] = "borrowed",
+            ["packs/dungeoncrawl/music.ogg"] = "tune",
+            ["settings.txt"] = "theme diablo2",
+        })
+        run(love, 0.1)
+        assert.are.same({ "borrowed" }, love.played)
+        assert.are.equal("tune", love.music.data)
+    end)
+
+    it("has the sounds, music and items of the game once they are taken", function()
+        local love = start(taken())
+        run(love, 0.1)
+        assert.is_true(heard(love, "moo/neutral"))
+        assert.is_truthy(love.music.data:find("data/global/music", 1, true))
+        assert.is_true(love.says("Moo moo, moo moo moo!"))
+        assert.is_false(drew(love, "coin.png"))
+        assert.is_false(drew(love, "leg.png"))
+        -- The heroes hunt.
+        local heroes = 0
+        for name in ("sorceress paladin druid barbarian necromancer amazon assassin warlock"):gmatch("%a+") do
+            if drew(love, name) then heroes = heroes + 1 end
+        end
+        assert.are.equal(4, heroes)
+    end)
+
+    it("has the four who guard the sanctuary after F, with their own voices", function()
+        local love = start(taken())
+        love.keypressed("f")
+        run(love, 0.1)
+        for _, name in ipairs({ "doomknight", "venomlord", "oblivionknight", "stormcaster" }) do
+            assert.is_true(drew(love, name), name)
+        end
+        run(love, 60)
+        assert.is_true(
+            heard(love, "monster/undeadhorror") or heard(love, "monster/megademon") or heard(love, "fingermage")
+        )
+    end)
+
+    it("has the church, the field, and the game's own stone when it is there", function()
+        local boards = {}
+        local function Boards(love, times)
+            boards = {}
+            for i = 1, times do
+                love.keypressed("b")
+                run(love, 0.1)
+                love.quit()
+                boards[i] = love.files["settings.txt"]:match("board (%l+)")
+            end
+        end
+        Boards(start(taken()), 4)
+        assert.are.same({ "sunkentemple", "stranglethorn", "plain", "blackfathom" }, boards)
+        Boards(start({ ["settings.txt"] = "theme diablo2" }), 3)
+        assert.are.same({ "sunkentemple", "plain", "blackfathom" }, boards)
+        local love = start(taken("board stranglethorn"))
+        love.draw()
+        local wall
+        for _, image in ipairs(love.images) do
+            if type(image) == "string" and image:sub(1, 4) == "DDS " and image:sub(-1) == "w" then wall = image end
+        end
+        -- The largest size, after a header of 128 bytes.
+        assert.are.equal("DDS " .. int(124), wall:sub(1, 8))
+        assert.are.equal("DXT5", wall:sub(85, 88))
+        assert.are.equal(("w"):rep(32), wall:sub(129))
+        -- Chosen with the game's files, and now without: the church.
+        love = start({ ["settings.txt"] = "theme diablo2\nboard stranglethorn" })
+        run(love, 0.1)
+        love.keypressed("f11")
+        love.draw()
+        assert.is_true(drew(love, "cow"))
+    end)
+
+    it("tells a story to who waits, but not to who is away", function()
+        local love = start(taken())
+        run(love, 3)
+        love.keypressed("p")
+        run(love, 0.1)
+        assert.is_true(love.says("Stay a while and listen!"))
+        assert.is_true(heard(love, "cain"))
+        love = start(taken())
+        run(love, 3)
+        love.away = true
+        love.focus(false)
+        run(love, 0.1)
+        assert.is_false(heard(love, "cain"))
+    end)
+
+    describe("by itself", function()
+        local love, art, addon, played
+        before_each(function()
+            love = FakeLove()
+            addon = LoadAddon()
+            addon.db = { profile = { sounds = true, board = "blackfathom" } }
+            local files = game()
+            art = require("src.diablo")(love, LIST, function(name)
+                return files[name]
+            end, addon)
+            played = love.played
+        end)
+
+        it("makes you the king as long as the leg works", function()
+            local state = {
+                shield = 5,
+                State = function()
+                    return "playing"
+                end,
+            }
+            art.Watch(state)
+            assert.is_truthy(art.Icon("murloc").data:find("king", 1, true))
+            state.shield = 0
+            art.Watch(state)
+            assert.is_truthy(art.Icon("murloc").data:find("cow.png", 1, true))
+            assert.is_truthy(art.Icon("fleeing").data:find("chicken", 1, true))
+            assert.is_nil(art.Icon("warrior"))
+        end)
+
+        it("tells who catches all four with one leg a secret", function()
+            local state = {
+                shield = 5,
+                State = function()
+                    return "playing"
+                end,
+            }
+            for _, event in ipairs({ "shield", "slay", "slay", "slay", "shield", "slay", "slay", "slay" }) do
+                art.OnEvent(event)
+            end
+            assert.are.equal("", art.Message(state, ""))
+            art.OnEvent("slay")
+            assert.are.equal("There is no cow level.", art.Message(state, ""))
+            assert.is_truthy(played[1]:find("diablo/laugh", 1, true))
+            love.time = 5
+            assert.are.equal("", art.Message(state, ""))
+            -- What the game itself has to say goes first.
+            assert.are.equal("Level 2", art.Message(state, "Level 2"))
+        end)
+    end)
+
+    it("is dragged onto the window as World of Warcraft is", function()
+        local kept = package.loaded["src.casc"]
+        package.loaded["src.casc"], package.loaded["src.take"] =
+            function(product)
+                if product ~= "" then return nil, "nothing there" end
+                return function(wanted, found)
+                    for name, data in pairs(game()) do
+                        if wanted[name] then found(name, data) end
+                    end
+                end
+            end, nil
+        local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        love.directorydropped("D:\\Games\\Diablo II Resurrected")
+        love.draw()
+        run(love, 0.1)
+        package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
+        assert.is_true(love.says("Diablo II"))
+        assert.is_true(love.says("Have WoW: Forever? Drag"))
+        assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
+        love.quit()
+        assert.is_truthy(love.files["settings.txt"]:find("theme diablo2", 1, true))
+    end)
 end)

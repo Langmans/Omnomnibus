@@ -1,15 +1,16 @@
--- Takes the icons, stones, sounds and music that files.txt names out of an installed WoW: Forever.
+-- Takes the files of a theme (games.lua) out of an installed game.
 
-local PRODUCT = "wowf"
+local games = require("src.games")
 
 ---@param love table
----@param wanted string of files.txt
----@param folder string with all of World of Warcraft, not the one of a client
+---@param game DesktopGame
+---@param wanted string of the game's list
+---@param folder string with all of the game: the one that has Data in it
 ---@param List fun(path: string): string[] the names in one of its folders
----@param Save fun(id: number, data: string)
+---@param Save fun(name: string, data: string)
 ---@return number? count nil when there is nothing to take
 ---@return number|string total or what is wrong
-return function(love, wanted, folder, List, Save)
+return function(love, game, wanted, folder, List, Save)
     local function Read(path, offset, size)
         local file = io.open(folder .. "/" .. path, "rb")
         if not file then return end
@@ -22,21 +23,29 @@ return function(love, wanted, folder, List, Save)
         return love.data.decompress("string", "zlib", data)
     end
 
-    local extract, problem = require("src.casc")(PRODUCT, Read, List, Inflate)
+    local extract, problem
+    for _, product in ipairs(game.products) do
+        extract, problem = require("src.casc")(product, Read, List, Inflate)
+        if extract then break end
+    end
     if not extract then return nil, problem end
 
-    local ids, total, count = {}, 0, 0
-    for kind, rest in wanted:gmatch("(%l+) %w+ ([%d ]+)") do
-        for id in rest:gmatch("%d+") do
-            if not ids[tonumber(id)] then total = total + 1 end
-            ids[tonumber(id)] = true
+    local files, total, count = {}, 0, 0
+    for kind, _, names in games.Lines(wanted) do
+        for _, name in ipairs(names) do
+            -- World of Warcraft's files are numbers.
+            local id = tonumber(name) or name
+            if not files[id] then total = total + 1 end
+            files[id] = true
             -- What follows an icon's file is which part of it.
             if kind == "icon" then break end
         end
     end
-    extract(ids, function(id, data)
-        Save(id, data)
+    extract(files, function(id, data)
+        Save(games.Kept(tostring(id)), data)
         count = count + 1
     end)
+    -- Another game that does not say what it is either.
+    if count == 0 then return nil, "none of its files are there" end
     return count, total
 end

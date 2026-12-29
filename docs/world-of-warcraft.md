@@ -10,7 +10,7 @@ That takes a second or two, and is needed once: the 176 files are kept in `%APPD
 downloaded and nothing in the game's folder is changed. Do not hand on the folder `art`. To be rid of the theme,
 delete it.
 
-The list of themes (**T**) then also has World of Warcraft, with the murloc's voice and wet feet, gold that clinks and the
+The list of [themes](themes.md) (**T**) then also has World of Warcraft, with the murloc's voice and wet feet, gold that clinks and the
 music of battle. These keys are for that theme:
 
 | Key | |

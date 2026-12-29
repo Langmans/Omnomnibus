@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- A theme Diablo II, painted for this game: you are a cow in a gothic church, and eight heroes hunt you, or with F those
+  who guard the sanctuary. Drag the folder of Diablo II: Resurrected onto the window for its voices, sounds and music.
+- Without it the theme is there too, with sounds of Dungeon Crawl.
+- The hint for dragging says which games are not there yet.
+
 ## 0.4.0
 
 - The keys at the bottom look like keys, and only those that do something in the theme are there. Sound and music

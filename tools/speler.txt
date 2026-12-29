@@ -18,7 +18,7 @@ informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Murgul
   F11                   volledig scherm
   Esc                   stoppen
 
-Heb je WoW: Forever? Sleep je map World of Warcraft op het venster, en het spel krijgt de iconen, stemmen
-en muziek van WoW.
+Heb je WoW: Forever of Diablo II: Resurrected? Sleep de map van dat spel op het venster, en de stemmen,
+geluiden en muziek ervan doen hier ook mee.
 
 De beste scores staan in %APPDATA%\Murgulp.

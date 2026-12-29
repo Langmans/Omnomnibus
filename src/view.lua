@@ -4,9 +4,9 @@
 local MARGIN, TOP, BOTTOM = 14, 46, 54
 -- The keys at the bottom: their letters, the height of a line, and the room in a key and after its text.
 local KEY_SIZE, KEY_LINE, KEY_PAD, KEY_GAP = 8.5, 17, 4, 11
--- What each key at the bottom switches off, and which do nothing without the art of World of Warcraft.
+-- What each key at the bottom switches off, and which do nothing in a pack.
 local SWITCHES = { M = "sounds", N = "music" }
-local NEEDS_GAME = { B = true, F = true }
+local NOT_IN_PACK = { B = true, F = true }
 -- A murloc with two pictures opens and shuts its mouth this many times a second.
 local BITES = 5
 -- Walls of lines: how far the line is from the edge of a cell, and how thick it is.
@@ -77,7 +77,7 @@ return function(Addon, love)
     end
 
     local function Color(name, alpha)
-        local rgb = COLORS[name]
+        local rgb = view.art.colors and view.art.colors[name] or COLORS[name]
         g.setColor(rgb[1], rgb[2], rgb[3], alpha or 1)
     end
 
@@ -144,7 +144,7 @@ return function(Addon, love)
 
     ---A hunter's face, or else the icon of its class.
     local function Face(hunter, grey)
-        local wantsFace = Addon.db.profile.look == "races" or not Addon.Voices.hasClasses
+        local wantsFace = Addon.db.profile.look == "races" or not Addon.Voices.hasClasses or view.art.voices
         local face = wantsFace and Addon.Voices.faces[hunter.number] or nil
         local image = Icon(face, grey)
         if image then return image, face end
@@ -168,9 +168,26 @@ return function(Addon, love)
         love.window.setTitle(title .. (art.own and " - " .. art.title or ""))
     end
 
+    -- Who the hunters are drawn from, and the art they were drawn for.
+    local ours, castFor = {}, nil
+    for _, name in ipairs({ "CLASSES", "RACES", "CREATURES" }) do
+        ours[name] = Addon.Voices[name]
+    end
+
+    ---Draws who the hunters are; an art can have its own.
+    local function Cast()
+        for name in pairs(ours) do
+            Addon.Voices[name] = (view.art.voices or ours)[name]
+        end
+        Addon.Voices.Cast(math.random)
+        castFor = view.art
+    end
+    view.Cast = Cast
+
     ---@param art table
     function view:SetArt(art)
         self.art = art
+        if castFor and castFor ~= art then Cast() end
         if self.music then self.music:stop() end
         self.music = nil
         stones.key = nil
@@ -178,7 +195,8 @@ return function(Addon, love)
     end
 
     function view:OnEvent(event, which)
-        if event == "level" then Addon.Voices.Cast(math.random) end
+        if event == "level" then Cast() end
+        if self.art.OnEvent then self.art.OnEvent(event) end
         if not self.art.own then
             Addon.Voices.Play(event, which)
         elseif Addon.db.profile.sounds then
@@ -221,6 +239,7 @@ return function(Addon, love)
     function view:Draw(game, best)
         self.game, self.best = game, best
         if not self.art.own then Addon.Voices.Watch(game) end
+        if self.art.Watch then self.art.Watch(game) end
         self:Walk(game)
         self:PlayMusic(Addon.db.profile.music and not game.paused)
     end
@@ -262,8 +281,10 @@ return function(Addon, love)
         end
     end
 
-    local function DrawStones(wall, floor)
-        DrawStone(floor, 0, 0, width, height, FLOOR)
+    ---@param wallLight number how much lighter than the picture
+    ---@param floorLight number
+    local function DrawStones(wall, floor, wallLight, floorLight)
+        DrawStone(floor, 0, 0, width, height, FLOOR * floorLight)
         for cell = 1, Maze.WIDTH * Maze.HEIGHT do
             local x, y = Maze.Position(cell)
             if IsWall(x, y) then
@@ -273,7 +294,7 @@ return function(Addon, love)
                     g.setColor(0, 0, 0, 0.5)
                     g.rectangle("fill", left, top + CELL, CELL, CELL / 4)
                 end
-                DrawStone(wall, left, top, CELL, CELL, 0.85)
+                DrawStone(wall, left, top, CELL, CELL, 0.85 * wallLight)
                 -- Light on the edges above and left, dark on those below and right.
                 g.setColor(1, 1, 1, 0.35)
                 if not IsWall(x, y - 1) then g.rectangle("fill", left, top, CELL, 1.5) end
@@ -291,7 +312,8 @@ return function(Addon, love)
         local key = board .. scale
         if stones.key == key then return stones.canvas end
         stones.key, stones.canvas = key, nil
-        local wall, floor = view.art.Board(board, 1), view.art.Board(board, 2)
+        local wall, wallLight = view.art.Board(board, 1)
+        local floor, floorLight = view.art.Board(board, 2)
         local lines = view.art.lines
         if not lines and not (wall and floor) then return end
         local canvas = g.newCanvas(math.ceil(width * scale), math.ceil(height * scale))
@@ -306,7 +328,7 @@ return function(Addon, love)
             g.setColor(lines[1] * 0.15, lines[2] * 0.15, lines[3] * 0.15)
             DrawWalls(INSET + LINE)
         else
-            DrawStones(wall, floor)
+            DrawStones(wall, floor, wallLight or 1, floorLight or 1)
         end
         g.pop()
         stones.canvas = canvas
@@ -319,6 +341,7 @@ return function(Addon, love)
             g.setColor(1, 1, 1)
             g.draw(canvas, 0, 0, 0, 1 / scale)
         end
+        if view.art.PaintBoard then view.art.PaintBoard(game, CELL) end
         local coin = Icon("coin")
         for cell = 1, Maze.WIDTH * Maze.HEIGHT do
             local kind = Maze.Kind(cell)
@@ -378,14 +401,15 @@ return function(Addon, love)
 
     ---The keys that do something now, in lines of keys with their text, made again when that changes.
     local function KeyLines(scale)
-        local own = view.art.own or false
-        if keys.bar == L.BAR and keys.scale == scale and keys.own == own then return keys.lines end
+        local art = view.art
+        if keys.bar == L.BAR and keys.scale == scale and keys.art == art then return keys.lines end
+        local without = art.own and NOT_IN_PACK or {}
         local font = Font(KEY_SIZE, scale)
         local line = { width = 0 }
         local lines = { line }
         for item in (L.BAR .. "  "):gmatch("(.-)  ") do
             local names, text = item:match("^(.-)|(.+)$")
-            if not (own and NEEDS_GAME[names]) then
+            if not without[names] then
                 local one = { text = text, caps = {}, switch = SWITCHES[names] }
                 local x = 0
                 for name in names:gmatch("%S+") do
@@ -403,7 +427,7 @@ return function(Addon, love)
                 line[#line + 1] = one
             end
         end
-        keys = { bar = L.BAR, scale = scale, own = own, lines = lines }
+        keys = { bar = L.BAR, scale = scale, art = art, lines = lines }
         return lines
     end
 
@@ -431,7 +455,8 @@ return function(Addon, love)
     end
 
     ---The whole picture, as large as the window lets it be.
-    function view:Paint()
+    ---@param covered boolean whether a screen comes over it
+    function view:Paint(covered)
         local game = self.game
         local scale, left, top = self:Frame()
         Color("background")
@@ -451,8 +476,11 @@ return function(Addon, love)
         Text(L.LIVES:format(game.lives), 15, MARGIN + 2 * quarter, 14, quarter, "center", scale)
         Text(L.LEVEL:format(game.level), 15, MARGIN + 3 * quarter, 14, quarter, "right", scale)
         Color("big")
-        Text(self.Message(game), 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
+        local message = self.Message(game)
+        if self.art.Message then message = self.art.Message(game, message) end
+        Text(message, 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
         DrawKeys(scale)
+        if self.art.PaintOver and not covered then self.art.PaintOver(self, game) end
         g.pop()
     end
 

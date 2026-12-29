@@ -5,6 +5,9 @@ the list is who made it, with links that open in your browser.
 
 ![Choosing a theme](choosing.jpg)
 
+Two more games lend their art to whoever has them: [World of Warcraft](world-of-warcraft.md) and
+[Diablo II](diablo-2.md). The second is painted, and is there without the game too.
+
 ## Arcade
 
 Lines of blue light, four jellyfish and a hungry yellow murloc.

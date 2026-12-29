@@ -11,9 +11,12 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/take.lua`, `src/casc.lua` | take the files of `files.txt` out of the installed game |
+| `src/diablo.lua` | the theme Diablo II |
+| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt` |
+| `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of the installed game |
 | `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
+| `tools/painted.py` | paints the pictures of Diablo II, and cuts them |
 | `tools/build.py` | makes the program |
 
 ## From the source
@@ -42,10 +45,13 @@ To follow the addon's rules: `git submodule update --remote murgulp`, and commit
 
 ## Sources
 
-How the files of World of Warcraft are put together:
+How the files of the games are put together:
 
 - the storage of an installed game: [CASC](https://wowdev.wiki/CASC) on wowdev.wiki;
-- its pictures: [BLP](https://wowdev.wiki/BLP) on wowdev.wiki, and Microsoft's
+- the names in the storage of Diablo II: Resurrected: [TVFS](https://wowdev.wiki/TVFS) on wowdev.wiki. How its
+  `.sprite` and `.texture` files are made was found by looking at them; the latter go to LÖVE as
+  [DDS](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header);
+- the pictures of World of Warcraft: [BLP](https://wowdev.wiki/BLP) on wowdev.wiki, and Microsoft's
   [Block Compression](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)
   for the blocks of 4 by 4;
 - which number is which file: the [community listfile](https://github.com/wowdev/wow-listfile);
