@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- A welcome at the first start, and later on H: what the game is, and how to give it the art of World of Warcraft.
+- In English, Dutch, German, Spanish, French, Russian and Korean: that of Windows at first, or choose on the welcome.
+- F11 or Alt+Enter: full screen.
+
 ## 0.2.0
 
 - Drag the folder of World of Warcraft onto the window, and the game has its icons, stones, sounds and music.

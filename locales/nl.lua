@@ -1,0 +1,32 @@
+-- What the window says.
+-- stylua: ignore start
+return {
+    BAR = "Pijltjes, WASD zwemmen  P pauze  1 2 3 moeilijkheid  Tab demo  L uiterlijk  B bord  F jagers  T thema  M geluid  N muziek  H uitleg  F11 volledig scherm  Esc stoppen",
+    WELCOME = "Mrglglgl! Welkom bij Murgulp",
+    STORY = "Je bent een murloc in een doolhof. Slurp alles op, en blijf uit de handen van de vier die op je jagen.",
+    COINS = "10 punten per stuk. Heb je ze allemaal, dan begint het volgende level.",
+    POTION = "Geeft je een bubbel. Een paar tellen vluchten ze, en kun jij hen pakken.",
+    HUNTERS = "Eén komt recht op je af, één snijdt je de pas af, één neemt de andere kant, één houdt afstand.",
+    CONTROLS = "Pijltjes of WASD om te zwemmen, P voor pauze, Tab om te zien hoe het moet, Esc om te stoppen.",
+    DROP = "Heb je WoW: Forever? Sleep je map World of Warcraft op dit venster, en dit spel krijgt de iconen, stemmen en muziek van WoW.",
+    DROP_SHORT = "Heb je WoW: Forever? Sleep je map World of Warcraft op dit venster voor de iconen, stemmen en muziek.",
+    MOMENT = "Een ogenblik...",
+    NOT_FOUND = "WoW: Forever staat niet in die map. Het gaat om de map die World of Warcraft heet.",
+    THEME = "Thema",
+    THEME_HELP = "Omhoog en omlaag om te kiezen, Enter om verder te zwemmen. Links openen in je browser.",
+    AGAIN = "T: ander thema    H: dit nog eens lezen",
+    START = "Enter om te beginnen",
+    -- And what the game says: the addon has no Dutch, as the game client has none.
+    easy = "Makkelijk",
+    normal = "Normaal",
+    hard = "Moeilijk",
+    DEMO = "demo, zwem om zelf te spelen",
+    SCORE = "Score %d",
+    BEST = "Record %d",
+    LIVES = "Levens %d",
+    LEVEL = "Level %d",
+    READY = "Mrglglgl!",
+    CLEARED = "Alles op! Level %d...",
+    PAUSED = "Pauze - P om verder te gaan",
+    OVER = "Je bent verslagen - P voor een nieuw spel",
+}

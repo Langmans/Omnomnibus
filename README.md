@@ -27,7 +27,14 @@ Windows has been tried.
 | M | sounds off and on |
 | N | music off and on |
 | L | figures or plain discs |
+| H | the welcome of the first start again, and the language |
+| F11 or Alt+Enter | full screen |
 | Esc | stop |
+
+The game is in English, Dutch, German, Spanish, French, Russian and Korean. At first it takes the language of
+Windows; the welcome has them all to choose from.
+
+![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
 difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/docs/rules.md).

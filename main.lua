@@ -5,7 +5,17 @@ local Addon = love.filesystem.load("murgulp/tools/load.lua")()(function(file)
     return love.filesystem.load("murgulp/" .. file)
 end)
 Addon.NAME = "Murgulp"
-Addon.db = { profile = { look = "races", board = "blackfathom", foes = "adventurers", sounds = true, music = true } }
+Addon.db = {
+    profile = {
+        look = "races",
+        board = "blackfathom",
+        foes = "adventurers",
+        sounds = true,
+        music = true,
+        fullscreen = false,
+        welcomed = false,
+    },
+}
 
 local SCORES, SETTINGS = "scores.txt", "settings.txt"
 local DIFFICULTY_KEYS = { ["1"] = "easy", ["2"] = "normal", ["3"] = "hard" }
@@ -52,12 +62,22 @@ elseif #arts == 0 then
     arts[1] = art
 end
 view.art = arts[1]
+
+local windows = require("src.windows")
+local language = require("src.language")(Addon, love, windows.Font, windows.Language())
+view.fonts = language.fonts
 -- The theme is kept by its name, once one is chosen.
-local themes = require("src.themes")(love, view, arts, function(chosen)
+local themes = require("src.themes")(love, view, Addon.L, arts, function(chosen)
     Addon.db.profile.theme = chosen.name
     view:SetArt(chosen)
 end)
 themes.hasGame = hasGame
+
+local welcome = require("src.welcome")(love, view, Addon.L, language, function()
+    return themes.hasGame
+end, function()
+    view:Title()
+end)
 
 ---Takes what the game needs out of a folder that was dragged onto the window.
 ---@param folder string
@@ -73,7 +93,7 @@ local function Take(folder)
     love.filesystem.unmount(folder)
     local taken = require("src.art")(love, FILES, Open)
     if not count or not taken.Icon("murloc") then
-        themes.message = "WoW: Forever was not found in that folder. It is the one called World of Warcraft."
+        themes.message = Addon.L.NOT_FOUND
         return
     end
     -- In the place of the discs, or of what was taken before.
@@ -134,8 +154,17 @@ end
 
 -- What each setting can be, and in which order they are saved.
 local ON_OFF = { ["true"] = true, ["false"] = true }
-local CHOICES = { look = NEXT_LOOK, board = NEXT_BOARD, foes = NEXT_FOES, sounds = ON_OFF, music = ON_OFF }
-local SETTING_ORDER = { "look", "board", "foes", "sounds", "music" }
+local CHOICES = {
+    look = NEXT_LOOK,
+    board = NEXT_BOARD,
+    foes = NEXT_FOES,
+    sounds = ON_OFF,
+    music = ON_OFF,
+    fullscreen = ON_OFF,
+    -- Whether the welcome has been read.
+    welcomed = ON_OFF,
+}
+local SETTING_ORDER = { "look", "board", "foes", "sounds", "music", "fullscreen", "welcomed" }
 
 local function SaveSettings()
     local lines = {}
@@ -143,6 +172,7 @@ local function SaveSettings()
         lines[i] = name .. " " .. tostring(Addon.db.profile[name])
     end
     if Addon.db.profile.theme then lines[#lines + 1] = "theme " .. Addon.db.profile.theme end
+    lines[#lines + 1] = "language " .. language.current.code
     love.filesystem.write(SETTINGS, table.concat(lines, "\n"))
 end
 
@@ -152,6 +182,7 @@ local function LoadSettings()
     for _, one in ipairs(arts) do
         if one.name == Addon.db.profile.theme then view.art = one end
     end
+    language.Set(text:match("language (%l+)"))
     for name, value in text:gmatch("(%l+) (%l+)") do
         if CHOICES[name] and CHOICES[name][value] then
             if CHOICES[name] == ON_OFF then
@@ -176,6 +207,8 @@ function love.load(words)
     controller = Addon.Controller.New(view, store, math.random, difficulty)
     controller.OnRecord = Save
     Addon.controller = controller
+    if Addon.db.profile.fullscreen then love.window.setFullscreen(true) end
+    welcome.shown = not demo and not Addon.db.profile.welcomed
     if demo then
         controller:StartDemo()
     else
@@ -186,8 +219,11 @@ end
 ---A folder was dragged onto the window.
 ---@param folder string
 function love.directorydropped(folder)
+    -- Whoever drags it on has read what it is for.
+    Addon.db.profile.welcomed = true
     dropped = { folder = folder }
-    themes.shown, themes.message = true, "One moment..."
+    welcome.shown = false
+    themes.shown, themes.message = true, Addon.L.MOMENT
 end
 
 function love.update(elapsed)
@@ -195,7 +231,7 @@ function love.update(elapsed)
         Take(dropped.folder)
         dropped = nil
     end
-    if themes.shown then
+    if themes.shown or welcome.shown then
         view:PlayMusic(Addon.db.profile.music)
     else
         controller:Tick(elapsed)
@@ -208,16 +244,38 @@ end
 function love.draw()
     view:Paint()
     if themes.shown then themes.Paint() end
+    if welcome.shown then welcome.Paint() end
     if dropped then dropped.said = true end
 end
 
+---After a key or a click on the welcome: once read, it does not come again by itself.
+local function AfterWelcome()
+    if welcome.shown then return end
+    Addon.db.profile.welcomed, controller.game.paused = true, false
+    SaveSettings()
+end
+
 function love.mousepressed(x, y)
-    if themes.shown then themes.Click(x, y) end
+    if themes.shown then
+        themes.Click(x, y)
+    elseif welcome.shown then
+        welcome.Click(x, y)
+        AfterWelcome()
+    end
 end
 
 function love.keypressed(key)
     local profile = Addon.db.profile
-    if themes.shown then
+    if key == "f11" or key == "return" and love.keyboard.isDown("lalt", "ralt") then
+        profile.fullscreen = not profile.fullscreen
+        love.window.setFullscreen(profile.fullscreen)
+    elseif welcome.shown and key == "t" then
+        welcome.shown, themes.shown = false, true
+        profile.welcomed = true
+    elseif welcome.shown then
+        welcome.Key(key)
+        AfterWelcome()
+    elseif themes.shown then
         themes.Key(key)
         if not themes.shown then controller.game.paused = false end
     elseif DIFFICULTY_KEYS[key] then
@@ -230,6 +288,8 @@ function love.keypressed(key)
         profile.board = NEXT_BOARD[profile.board]
     elseif key == "t" then
         themes.shown = true
+    elseif key == "h" then
+        welcome.shown = true
     elseif key == "f" then
         profile.foes = NEXT_FOES[profile.foes]
         Addon.Voices.Cast(math.random)

@@ -17,8 +17,8 @@ VERSION = "11.5"
 LOVE = f"https://github.com/love2d/love/releases/download/{VERSION}/love-{VERSION}-win64.zip"
 LOVE_SHA256 = "ba6e56be2685e53c817749c4a5007f51137136fe5a3ab64920508babc2e74369"
 # What the game reads, of what git has; the addon's files are those tools/load.lua there names.
-OURS = ("main.lua", "conf.lua", "files.txt", "src/", "packs/", "LICENSE")
-ADDON = ("Game/", "Locales/enUS.lua", "UI/", "tools/load.lua", "LICENSE")
+OURS = ("main.lua", "conf.lua", "files.txt", "src/", "locales/", "packs/", "LICENSE")
+ADDON = ("Game/", "Locales/", "UI/", "tools/load.lua", "LICENSE")
 BUILD = pathlib.Path("build")
 
 
@@ -61,6 +61,7 @@ def main(version):
                 out.writestr(folder + "LICENSE-LOVE.txt", parts.read(name))
         out.write("LICENSE", folder + "LICENSE.txt")
         out.write("tools/player.txt", folder + "README.txt")
+        out.write("tools/speler.txt", folder + "LEESMIJ.txt")
         for name in files(".", "packs/"):
             if name.endswith("theme.txt"):
                 out.write(name, f"{folder}credits/{name.split('/')[1]}.txt")

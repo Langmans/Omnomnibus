@@ -2,6 +2,18 @@
 
 local FILES = assert(io.open("files.txt")):read("*a")
 
+-- What Windows would say; a spec may say otherwise.
+local windows = {
+    id = 9,
+    Font = function(file)
+        return file
+    end,
+}
+function windows.Language()
+    return windows.id
+end
+package.loaded["src.windows"] = windows
+
 local function LoadAddon()
     return dofile("murgulp/tools/load.lua")(function(file)
         return loadfile("murgulp/" .. file)
@@ -26,8 +38,16 @@ local function FakeLove(files)
         getDimensions = function()
             return 900, 700
         end,
-        newFont = function(size)
-            return size
+        newFont = function(size, pixels)
+            return {
+                getHeight = function()
+                    return pixels or size
+                end,
+                getWrap = function(_, text)
+                    return 0, { text }
+                end,
+                setFallbacks = function() end,
+            }
         end,
         circle = function()
             love.circles = love.circles + 1
@@ -71,6 +91,9 @@ local function FakeLove(files)
         setTitle = function(title)
             love.title = title
         end,
+        setFullscreen = function(fullscreen)
+            love.fullscreen = fullscreen
+        end,
     }
     love.timer = {
         getTime = function()
@@ -112,6 +135,11 @@ local function FakeLove(files)
                 love.tracks = (love.tracks or 0) + 1
             end
             return source
+        end,
+    }
+    love.keyboard = {
+        isDown = function()
+            return love.alt == true
         end,
     }
     love.system = {
@@ -168,8 +196,13 @@ end
 
 ---@param files table<string, string>? what is saved
 ---@param art table<string, string>? the fetched files
----@return table love with the game started in it
+---@return table love with the game started in it, by someone who has read the welcome
 local function start(files, art, ...)
+    files = files or {}
+    files["settings.txt"] = files["settings.txt"] or "welcomed true"
+    if not files["settings.txt"]:find("welcomed") then
+        files["settings.txt"] = files["settings.txt"] .. "\nwelcomed true"
+    end
     local love = FakeLove(files)
     local disk = {
         open = function(path)
@@ -332,6 +365,122 @@ describe("the desktop game", function()
     end)
 end)
 
+describe("the welcome", function()
+    after_each(function()
+        windows.id = 9
+    end)
+
+    local function first(id)
+        windows.id = id or 9
+        local love = start({ ["settings.txt"] = "welcomed false" })
+        run(love, 0.5)
+        return love
+    end
+
+    it("is there at the first start, while the game waits, and not again", function()
+        local love = first()
+        assert.is_true(love.says("Welcome to Murgulp"))
+        assert.is_true(love.says("Drag your World of Warcraft folder"))
+        assert.is_true(love.says("Score 0"))
+        run(love, 5)
+        assert.is_true(love.says("Mrglglgl!"))
+        love.keypressed("return")
+        run(love, 0.1)
+        assert.is_false(love.says("Welcome to Murgulp"))
+        assert.is_false(love.says("Paused"))
+        -- Saved at once, not only when the game is left well.
+        local again = start(love.files)
+        run(again, 0.1)
+        assert.is_false(again.says("Welcome to Murgulp"))
+        again.keypressed("h")
+        run(again, 0.1)
+        assert.is_true(again.says("Welcome to Murgulp"))
+        again.keypressed("h")
+        run(again, 0.1)
+        assert.is_false(again.says("Welcome to Murgulp"))
+    end)
+
+    it("starts the game on a click too, and goes on to the themes on T", function()
+        local love = first()
+        local at = love.places["Enter to start"]
+        local scale, left, top = love.scale, love.moves[#love.moves][1], love.moves[#love.moves][2]
+        love.mousepressed(left + (at[1] + 5) * scale, top + (at[2] + 5) * scale)
+        run(love, 0.1)
+        assert.is_false(love.says("Welcome to Murgulp"))
+        love = first()
+        love.keypressed("t")
+        run(love, 0.1)
+        assert.is_false(love.says("Welcome to Murgulp"))
+        assert.is_true(love.says("Theme"))
+    end)
+
+    it("does not come before a demo", function()
+        local love = start({ ["settings.txt"] = "welcomed false" }, nil, "demo")
+        run(love, 1)
+        assert.is_false(love.says("Welcome to Murgulp"))
+    end)
+
+    it("is in the language of Windows, or in the one the player chooses, as is the game", function()
+        local love = first(19)
+        assert.is_true(love.says("Welkom bij Murgulp"))
+        assert.is_true(love.says("Levens 3"))
+        assert.is_truthy(love.title:find("Normaal", 1, true))
+        love.keypressed("right")
+        run(love, 0.1)
+        assert.is_true(love.says("Willkommen bei Murgulp"))
+        assert.is_true(love.says("Leben 3"))
+        assert.is_truthy(love.title:find("Normal", 1, true))
+        love.keypressed("return")
+        local again = start(love.files)
+        run(again, 0.1)
+        assert.is_true(again.says("Leben 3"))
+        -- One it does not have.
+        assert.is_true(first(1).says("Welcome to Murgulp"))
+    end)
+
+    it("has every text in every language", function()
+        local english = dofile("locales/en.lua")
+        for _, code in ipairs({ "nl", "de", "es", "fr", "ru", "ko" }) do
+            local texts = dofile("locales/" .. code .. ".lua")
+            for key in pairs(english) do
+                assert.is_string(texts[key], code .. " lacks " .. key)
+            end
+        end
+        -- The addon has no Dutch, so all the window says of it is here.
+        local L, dutch = LoadAddon().L, dofile("locales/nl.lua")
+        for _, key in ipairs({ "easy", "hard", "BEST", "LIVES", "CLEARED", "PAUSED", "OVER", "DEMO" }) do
+            assert.are_not.equal(L[key], dutch[key])
+        end
+        for _, key in ipairs({ "normal", "SCORE", "BEST", "LIVES", "LEVEL", "READY", "CLEARED" }) do
+            assert.are.equal(L[key]:match("%%%a"), dutch[key]:match("%%%a"), key)
+        end
+    end)
+
+    it("offers no language whose letters this computer lacks", function()
+        local Font = windows.Font
+        windows.Font = function() end
+        local love = first(18)
+        windows.Font = Font
+        assert.is_true(love.says("Welcome to Murgulp"))
+        assert.is_true(love.says("Nederlands"))
+        assert.is_false(love.says("한국어"))
+    end)
+end)
+
+describe("the window", function()
+    it("fills the screen on F11 or Alt+Enter, and the next time too", function()
+        local love = start()
+        love.keypressed("f11")
+        assert.is_true(love.fullscreen)
+        love.quit()
+        local again = start(love.files)
+        assert.is_true(again.fullscreen)
+        again.alt = true
+        again.keypressed("return")
+        assert.is_false(again.fullscreen)
+    end)
+end)
+
 describe("the desktop game with the game's own files", function()
     ---Every file of files.txt: the icons a picture, the sounds their number.
     local function art()
@@ -468,7 +617,7 @@ describe("the desktop game with the game's own files", function()
         end
         love.quit()
         assert.are.equal(
-            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false",
+            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false\nfullscreen false\nwelcomed true\nlanguage en",
             love.files["settings.txt"]
         )
         local again = start(love.files, art())
@@ -481,7 +630,7 @@ describe("the desktop game with the game's own files", function()
         local odd = start({ ["settings.txt"] = "look upside\nboard moon\nsounds perhaps\nrubbish" }, art())
         odd.quit()
         assert.are.equal(
-            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true",
+            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true\nfullscreen false\nwelcomed true\nlanguage en",
             odd.files["settings.txt"]
         )
     end)
@@ -542,12 +691,12 @@ describe("a folder dragged onto the window", function()
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         love.keypressed("t")
         run(love, 0.1)
-        assert.is_true(love.says("drag its folder"))
+        assert.is_true(love.says("Drag your World of Warcraft folder"))
         drop(love)
         assert.is_falsy(love.title:find("Coral Reef", 1, true))
         assert.is_true(love.says("World of Warcraft"))
         assert.is_true(love.says("Coral Reef"))
-        assert.is_false(love.says("drag its folder"))
+        assert.is_false(love.says("Drag your World of Warcraft folder"))
         -- Dragging went by way of another window, which pauses; Enter swims on all the same.
         love.focus(false)
         love.keypressed("return")
@@ -583,7 +732,7 @@ describe("a folder dragged onto the window", function()
         love.keypressed("escape")
         love.keypressed("t")
         run(love, 0.1)
-        assert.is_true(love.says("drag its folder"))
+        assert.is_true(love.says("Drag your World of Warcraft folder"))
     end)
 end)
 

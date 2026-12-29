@@ -14,6 +14,8 @@ Windows does not know this program and may say "Windows protected your PC". Then
   T                   the theme, and who made it
   Tab                 the game plays by itself, and back
   M  N                sounds, music
+  H                   the welcome again, and the language
+  F11                 full screen
   Esc                 stop
 
 Do you have WoW: Forever? Drag its folder World of Warcraft onto the window, and the game has its icons,

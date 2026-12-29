@@ -1,0 +1,24 @@
+MURGULP
+
+Je bent een murloc in een doolhof. Slurp alles op en blijf uit de handen van de vier die op je jagen.
+Na een grote potion vluchten ze, en jaag jij op hen.
+
+Starten: dubbelklik op Murgulp.exe. Laat hem in deze map staan, met de bestanden ernaast.
+
+Windows kent dit programma niet en zegt misschien "Windows heeft uw pc beschermd". Kies dan "Meer
+informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Murgulp-Desktop
+
+  Pijltjes of W A S D   zwemmen
+  P                     pauze
+  1 2 3                 een nieuw spel op makkelijk, normaal of moeilijk
+  T                     het thema, en wie het heeft gemaakt
+  Tab                   het spel speelt zichzelf, en terug
+  M  N                  geluid, muziek
+  H                     de uitleg van het begin, en de taal
+  F11                   volledig scherm
+  Esc                   stoppen
+
+Heb je WoW: Forever? Sleep je map World of Warcraft op het venster, en het spel krijgt de iconen, stemmen
+en muziek van WoW.
+
+De beste scores staan in %APPDATA%\Murgulp.

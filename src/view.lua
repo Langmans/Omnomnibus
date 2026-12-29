@@ -12,8 +12,6 @@ local WARNING = 2
 local REPEAT, FLOOR = 5, 0.32
 -- A step is heard every so many cells. Both are under the voices.
 local STEP_CELLS, STEP_VOLUME, MUSIC_VOLUME = 3, 0.35, 0.3
-local KEYS =
-    "Arrows, WASD swim  P pause  1 2 3 difficulty  Tab demo  L look  B board  F foes  T theme  M sound  N music  Esc quit"
 
 ---@param Addon table the addon's namespace
 ---@param love table
@@ -24,21 +22,40 @@ return function(Addon, love)
     local COLORS, CELL = Window.COLORS, Window.CELL
     local g = love.graphics
     local width, height = Maze.WIDTH * CELL, Maze.HEIGHT * CELL
-    -- `art` is where the pictures and sounds come from: art.lua, or one of packs.lua.
-    local view = Addon.View.New({ art = nil })
+    -- `art` is where the pictures and sounds come from: art.lua, or one of packs.lua. `fonts` have the
+    -- letters LÖVE's own font lacks.
+    local view = Addon.View.New({ art = nil, fonts = {} })
     local fonts = {}
     local stones = {}
     local murlocLooksLeft = true
 
     ---The letters are made for the size they are shown at, else they blur.
-    local function Text(text, size, x, y, limit, align, scale)
+    local function Font(size, scale)
         local pixels = math.max(math.floor(size * scale + 0.5), 1)
-        fonts[pixels] = fonts[pixels] or g.newFont(pixels)
-        g.setFont(fonts[pixels])
-        g.printf(text, x, y, limit * scale, align, 0, 1 / scale)
+        if not fonts[pixels] then
+            local font, others = g.newFont(pixels), {}
+            for i, data in ipairs(view.fonts) do
+                others[i] = g.newFont(data, pixels)
+            end
+            font:setFallbacks(unpack(others))
+            fonts[pixels] = font
+        end
+        return fonts[pixels]
     end
 
+    local function Text(text, size, x, y, limit, align, scale)
+        g.setFont(Font(size, scale))
+        g.printf(text, x, y, limit * scale, align, 0, 1 / scale)
+    end
     view.Text = Text
+
+    ---How high a text is, with the lines it takes in this width.
+    ---@return number
+    function view.TextHeight(text, size, limit, scale)
+        local font = Font(size, scale)
+        local _, lines = font:getWrap(text, limit * scale)
+        return math.max(#lines, 1) * font:getHeight() / scale
+    end
 
     ---How the picture lies in the window.
     ---@return number scale
@@ -76,6 +93,19 @@ return function(Addon, love)
         g.draw(image, (x - 0.5) * CELL, (y - 0.5) * CELL, 0, mirrored and -scale or scale, scale, w / 2, h / 2)
     end
 
+    ---An icon by itself, or a disc when there is none.
+    ---@param x number of its middle
+    ---@param y number
+    function view.Picture(name, color, x, y)
+        local image = Icon(name)
+        x, y = x / CELL + 0.5, y / CELL + 0.5
+        if image then
+            DrawIcon(image, x, y, 1.2)
+        else
+            Disc(x, y, 0.8, color)
+        end
+    end
+
     ---Someone: an icon in a ring, or a disc with an eye.
     local function Figure(game, actor, color, image, size, alpha, mirrored)
         local x, y = game:Where(actor)
@@ -102,8 +132,15 @@ return function(Addon, love)
     end
 
     function view:ShowLevel(game, kind)
-        self.title = Addon.NAME .. " - " .. (kind == "demo" and L.DEMO or L[game.difficulty])
+        self.shows = kind == "demo" and "DEMO" or game.difficulty
         self:SetArt(self.art)
+    end
+
+    ---The window's title, in the language of now.
+    function view:Title()
+        local art = self.art
+        local title = Addon.NAME .. " - " .. L[self.shows]
+        love.window.setTitle(title .. (art.own and " - " .. art.title or ""))
     end
 
     ---@param art table
@@ -112,7 +149,7 @@ return function(Addon, love)
         if self.music then self.music:stop() end
         self.music = nil
         stones.key = nil
-        love.window.setTitle(self.title .. (art.own and " - " .. art.title or ""))
+        self:Title()
     end
 
     function view:OnEvent(event, which)
@@ -335,7 +372,7 @@ return function(Addon, love)
         Color("big")
         Text(self.Message(game), 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
         Color("spirit")
-        Text(KEYS, 7, MARGIN, TOP + height + 7, width, "center", scale)
+        Text(L.BAR, 7, MARGIN, TOP + height + 7, width, "center", scale)
         g.pop()
     end
 
