@@ -1,0 +1,343 @@
+-- A view of the game in a window of LÖVE (https://love2d.org), for outside the game client: the same
+-- interface as the addon's window (murgulp/UI/View.lua), its colours, and its icons when they are there.
+
+local MARGIN, TOP, BOTTOM = 14, 46, 26
+-- A murloc with two pictures opens and shuts its mouth this many times a second.
+local BITES = 5
+-- Walls of lines: how far the line is from the edge of a cell, and how thick it is.
+local INSET, LINE = 4, 2
+-- The shield and the fleeing hunters blink when this many seconds are left.
+local WARNING = 2
+-- The stone repeats after this many cells; the floor is kept dark, so everything on it stands out.
+local REPEAT, FLOOR = 5, 0.32
+-- A step is heard every so many cells. Both are under the voices.
+local STEP_CELLS, STEP_VOLUME, MUSIC_VOLUME = 3, 0.35, 0.3
+local KEYS =
+    "Arrows, WASD swim  P pause  1 2 3 difficulty  Tab demo  L look  B board  F foes  T theme  M sound  N music  Esc quit"
+
+---@param Addon table the addon's namespace
+---@param love table
+---@return table view
+return function(Addon, love)
+    local Maze, L = Addon.Maze, Addon.L
+    local Window = Addon.WindowView
+    local COLORS, CELL = Window.COLORS, Window.CELL
+    local g = love.graphics
+    local width, height = Maze.WIDTH * CELL, Maze.HEIGHT * CELL
+    -- `art` is where the pictures and sounds come from: art.lua, or one of packs.lua.
+    local view = Addon.View.New({ art = nil })
+    local fonts = {}
+    local stones = {}
+    local murlocLooksLeft = true
+
+    ---The letters are made for the size they are shown at, else they blur.
+    local function Text(text, size, x, y, limit, align, scale)
+        local pixels = math.max(math.floor(size * scale + 0.5), 1)
+        fonts[pixels] = fonts[pixels] or g.newFont(pixels)
+        g.setFont(fonts[pixels])
+        g.printf(text, x, y, limit * scale, align, 0, 1 / scale)
+    end
+
+    view.Text = Text
+
+    ---How the picture lies in the window.
+    ---@return number scale
+    ---@return number left
+    ---@return number top
+    ---@return number fullWidth before the scale
+    ---@return number fullHeight
+    function view:Frame()
+        local windowWidth, windowHeight = g.getDimensions()
+        local fullWidth, fullHeight = width + 2 * MARGIN, height + TOP + BOTTOM
+        local scale = math.min(windowWidth / fullWidth, windowHeight / fullHeight)
+        local left, top = (windowWidth - fullWidth * scale) / 2, (windowHeight - fullHeight * scale) / 2
+        return scale, left, top, fullWidth, fullHeight
+    end
+
+    local function Color(name, alpha)
+        local rgb = COLORS[name]
+        g.setColor(rgb[1], rgb[2], rgb[3], alpha or 1)
+    end
+
+    local function Disc(x, y, size, color, alpha)
+        Color(color, alpha)
+        g.circle("fill", (x - 0.5) * CELL, (y - 0.5) * CELL, size * CELL / 2)
+    end
+
+    ---@return table? image nil for the look of plain discs, and for an icon that is not there
+    local function Icon(name, grey)
+        return name and Addon.db.profile.look ~= "discs" and view.art.Icon(name, grey) or nil
+    end
+
+    local function DrawIcon(image, x, y, size, alpha, mirrored)
+        g.setColor(1, 1, 1, alpha or 1)
+        local w, h = image:getDimensions()
+        local scale = size * CELL / math.max(w, h)
+        g.draw(image, (x - 0.5) * CELL, (y - 0.5) * CELL, 0, mirrored and -scale or scale, scale, w / 2, h / 2)
+    end
+
+    ---Someone: an icon in a ring, or a disc with an eye.
+    local function Figure(game, actor, color, image, size, alpha, mirrored)
+        local x, y = game:Where(actor)
+        if image then
+            -- A pack's figures have a shape of their own; the game's icons are cut round, in a ring.
+            if not view.art.own then Disc(x, y, Window.RING_SIZE * size, color, alpha) end
+            DrawIcon(image, x, y, (view.art.own and Window.RING_SIZE or Window.ICON_SIZE) * size, alpha, mirrored)
+            return
+        end
+        Disc(x, y, 0.9 * size, color, alpha)
+        if size == 1 then Disc(x + Maze.DX[actor.dir] * 0.22, y + Maze.DY[actor.dir] * 0.22, 0.25, "background") end
+    end
+
+    ---A hunter's face, or else the icon of its class.
+    local function Face(hunter, grey)
+        local wantsFace = Addon.db.profile.look == "races" or not Addon.Voices.hasClasses
+        local face = wantsFace and Addon.Voices.faces[hunter.number] or nil
+        return Icon(face, grey) or Icon(hunter.kind.key, grey)
+    end
+
+    ---@param shown boolean
+    function view:SetShown(shown)
+        if not shown then love.event.quit() end
+    end
+
+    function view:ShowLevel(game, kind)
+        self.title = Addon.NAME .. " - " .. (kind == "demo" and L.DEMO or L[game.difficulty])
+        self:SetArt(self.art)
+    end
+
+    ---@param art table
+    function view:SetArt(art)
+        self.art = art
+        if self.music then self.music:stop() end
+        self.music = nil
+        stones.key = nil
+        love.window.setTitle(self.title .. (art.own and " - " .. art.title or ""))
+    end
+
+    function view:OnEvent(event, which)
+        if event == "level" then Addon.Voices.Cast(math.random) end
+        if not self.art.own then
+            Addon.Voices.Play(event, which)
+        elseif Addon.db.profile.sounds then
+            self.art.Event(event)
+        end
+    end
+
+    ---The murloc's feet, while it swims.
+    function view:Walk(game)
+        if game.player.cell == self.cell then return end
+        self.cell, self.cells = game.player.cell, (self.cells or 0) + 1
+        if self.cells % STEP_CELLS == 0 and game:State() == "playing" and Addon.db.profile.sounds then
+            self.art.Step(STEP_VOLUME)
+        end
+    end
+
+    ---One track after another; it waits while it is not wanted, and then goes on where it was.
+    ---@param wanted boolean
+    function view:PlayMusic(wanted)
+        local music = self.music
+        if not wanted then
+            if music and not self.musicWaits then music:pause() end
+            self.musicWaits = true
+            return
+        end
+        if music and self.musicWaits then
+            music:play()
+        elseif music == nil or music and not music:isPlaying() then
+            -- False when there is none, so it is not looked for every frame.
+            self.music = self.art.Music() or false
+            if self.music then
+                self.music:setVolume(MUSIC_VOLUME)
+                self.music:play()
+            end
+        end
+        self.musicWaits = false
+    end
+
+    ---Only remembers what to draw: LÖVE draws when it is its time.
+    function view:Draw(game, best)
+        self.game, self.best = game, best
+        if not self.art.own then Addon.Voices.Watch(game) end
+        self:Walk(game)
+        self:PlayMusic(Addon.db.profile.music and not game.paused)
+    end
+
+    ---Stone over a part of the board, in line with the stone next to it.
+    local function DrawStone(image, x, y, w, h, light)
+        local perPixel = image:getWidth() / (REPEAT * CELL)
+        local quad = g.newQuad(x * perPixel, y * perPixel, w * perPixel, h * perPixel, image:getDimensions())
+        g.setColor(light, light, light)
+        g.draw(image, quad, x, y, 0, 1 / perPixel)
+    end
+
+    local function IsWall(x, y)
+        return x >= 1 and x <= Maze.WIDTH and y >= 1 and y <= Maze.HEIGHT and Maze.Kind(Maze.Index(x, y)) == "#"
+    end
+
+    ---All walls as one shape, this much smaller than their cells.
+    local function DrawWalls(inset)
+        for cell = 1, Maze.WIDTH * Maze.HEIGHT do
+            local x, y = Maze.Position(cell)
+            if IsWall(x, y) then
+                local left, top = (x - 1) * CELL, (y - 1) * CELL
+                g.rectangle("fill", left + inset, top + inset, CELL - 2 * inset, CELL - 2 * inset)
+                -- On to the walls next to it, and between four of them.
+                for side = -1, 1, 2 do
+                    local across = side < 0 and left or left + CELL - inset
+                    local down = side < 0 and top or top + CELL - inset
+                    if IsWall(x + side, y) then
+                        g.rectangle("fill", across, top + inset, inset, CELL - 2 * inset)
+                        for other = -1, 1, 2 do
+                            if IsWall(x, y + other) and IsWall(x + side, y + other) then
+                                g.rectangle("fill", across, other < 0 and top or top + CELL - inset, inset, inset)
+                            end
+                        end
+                    end
+                    if IsWall(x, y + side) then g.rectangle("fill", left + inset, down, CELL - 2 * inset, inset) end
+                end
+            end
+        end
+    end
+
+    local function DrawStones(wall, floor)
+        DrawStone(floor, 0, 0, width, height, FLOOR)
+        for cell = 1, Maze.WIDTH * Maze.HEIGHT do
+            local x, y = Maze.Position(cell)
+            if IsWall(x, y) then
+                local left, top = (x - 1) * CELL, (y - 1) * CELL
+                -- Its shadow falls on the floor below it.
+                if y < Maze.HEIGHT and not IsWall(x, y + 1) then
+                    g.setColor(0, 0, 0, 0.5)
+                    g.rectangle("fill", left, top + CELL, CELL, CELL / 4)
+                end
+                DrawStone(wall, left, top, CELL, CELL, 0.85)
+                -- Light on the edges above and left, dark on those below and right.
+                g.setColor(1, 1, 1, 0.35)
+                if not IsWall(x, y - 1) then g.rectangle("fill", left, top, CELL, 1.5) end
+                if not IsWall(x - 1, y) then g.rectangle("fill", left, top, 1.5, CELL) end
+                g.setColor(0, 0, 0, 0.6)
+                if not IsWall(x, y + 1) then g.rectangle("fill", left, top + CELL - 2, CELL, 2) end
+                if not IsWall(x + 1, y) then g.rectangle("fill", left + CELL - 2, top, 2, CELL) end
+            end
+        end
+    end
+
+    ---The walls and the floor of a board, once into a picture of its own: they never change.
+    ---@return table? canvas nil without the stone for it
+    local function Stones(board, scale)
+        local key = board .. scale
+        if stones.key == key then return stones.canvas end
+        stones.key, stones.canvas = key, nil
+        local wall, floor = view.art.Board(board, 1), view.art.Board(board, 2)
+        local lines = view.art.lines
+        if not lines and not (wall and floor) then return end
+        local canvas = g.newCanvas(math.ceil(width * scale), math.ceil(height * scale))
+        g.push("all")
+        g.reset()
+        g.setCanvas(canvas)
+        g.scale(scale)
+        if lines then
+            g.clear(0, 0, 0, 1)
+            g.setColor(lines)
+            DrawWalls(INSET)
+            g.setColor(lines[1] * 0.15, lines[2] * 0.15, lines[3] * 0.15)
+            DrawWalls(INSET + LINE)
+        else
+            DrawStones(wall, floor)
+        end
+        g.pop()
+        stones.canvas = canvas
+        return canvas
+    end
+
+    local function DrawMaze(game, scale)
+        local canvas = Stones(Addon.db.profile.board, scale)
+        if canvas then
+            g.setColor(1, 1, 1)
+            g.draw(canvas, 0, 0, 0, 1 / scale)
+        end
+        local coin = Icon("coin")
+        for cell = 1, Maze.WIDTH * Maze.HEIGHT do
+            local kind = Maze.Kind(cell)
+            local x, y = Maze.Position(cell)
+            if kind == "#" and not canvas then
+                Color("wall")
+                g.rectangle("fill", (x - 1) * CELL, (y - 1) * CELL, CELL, CELL)
+            elseif kind == "-" then
+                Color("door")
+                g.rectangle("fill", (x - 1) * CELL, (y - 0.5) * CELL - 2, CELL, 4)
+            end
+            if game.potions[cell] == "." then
+                if coin then
+                    DrawIcon(coin, x, y, Window.COIN_SIZE)
+                else
+                    Disc(x, y, 0.2, "potion")
+                end
+            end
+            if game.potions[cell] == "o" then
+                local image = Icon("big")
+                if image then
+                    DrawIcon(image, x, y, 0.95)
+                else
+                    Disc(x, y, 0.6, "big")
+                end
+            end
+        end
+    end
+
+    local function DrawEveryone(game)
+        local player = game.player
+        local blink = game.shield < WARNING and math.floor(game.shield * 6) % 2 == 0
+        local bite = view.art.own and math.floor(love.timer.getTime() * 2 * BITES) % 2 == 1
+        local murloc = bite and Icon("murloc2") or Icon("murloc")
+        if game.shield > 0 and not blink then
+            local x, y = game:Where(player)
+            Disc(x, y, murloc and 1.7 or 1.5, "shield", 0.45)
+        end
+        -- Its icon looks right; up and down it stays as it was.
+        if Maze.DX[player.dir] ~= 0 then murlocLooksLeft = player.dir == Maze.LEFT end
+        -- Slain, it shrinks away.
+        local size = game:State() == "dying" and math.max(1 - game.machine.time, 0.05) or 1
+        Figure(game, player, "murloc", murloc, size, 1, murlocLooksLeft)
+        for _, hunter in ipairs(game.hunters) do
+            local state = hunter.machine.name
+            if state == "fleeing" then
+                Figure(game, hunter, blink and "warning" or state, Icon(state), 1)
+            elseif state == "spirit" then
+                Figure(game, hunter, state, Face(hunter, true), 1, 0.35)
+            else
+                Figure(game, hunter, hunter.kind.key, Face(hunter), 1)
+            end
+        end
+    end
+
+    ---The whole picture, as large as the window lets it be.
+    function view:Paint()
+        local game = self.game
+        local scale, left, top = self:Frame()
+        Color("background")
+        g.rectangle("fill", 0, 0, g.getDimensions())
+        g.push()
+        g.translate(left, top)
+        g.scale(scale)
+        g.push()
+        g.translate(MARGIN, TOP)
+        DrawMaze(game, scale)
+        DrawEveryone(game)
+        g.pop()
+        Color("warning")
+        local quarter = width / 4
+        Text(L.SCORE:format(game.score), 15, MARGIN, 14, quarter, "left", scale)
+        Text(L.BEST:format(self.best), 15, MARGIN + quarter, 14, quarter, "center", scale)
+        Text(L.LIVES:format(game.lives), 15, MARGIN + 2 * quarter, 14, quarter, "center", scale)
+        Text(L.LEVEL:format(game.level), 15, MARGIN + 3 * quarter, 14, quarter, "right", scale)
+        Color("big")
+        Text(self.Message(game), 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
+        Color("spirit")
+        Text(KEYS, 7, MARGIN, TOP + height + 7, width, "center", scale)
+        g.pop()
+    end
+
+    return view
+end

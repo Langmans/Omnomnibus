@@ -1,0 +1,4 @@
+name Arcade
+lines 40 90 255
+credit Pictures, music and the other sounds | Langmans, for Murgulp | CC0 | https://github.com/Langmans/Murgulp
+credit The sound of swallowing, made louder and mono | remaxim | CC-BY-SA 3.0 | https://lpc.opengameart.org/content/pacman-clone-wakka-sound

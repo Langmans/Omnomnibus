@@ -1,0 +1,19 @@
+MURGULP
+
+You are a murloc in a maze. Swallow every coin and stay out of the hands of the four who hunt you.
+After a big potion they flee, and you hunt them.
+
+Start: double-click Murgulp.exe. Keep it in this folder, with the files next to it.
+
+Windows does not know this program and may say "Windows protected your PC". Then choose "More info" and
+"Run anyway". The source: https://github.com/Langmans/Murgulp-Desktop
+
+  Arrows or W A S D   swim
+  P                   pause
+  1 2 3               a new game on Easy, Normal or Hard
+  T                   the theme, and who made it
+  Tab                 the game plays by itself, and back
+  M  N                sounds, music
+  Esc                 stop
+
+The best scores are kept in %APPDATA%\Murgulp.

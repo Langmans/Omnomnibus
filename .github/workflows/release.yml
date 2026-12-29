@@ -1,0 +1,26 @@
+# Pushing a tag (v1.0.0) runs the checks, makes the program and puts it in a GitHub release: a zip for
+# Windows, and a .love for LÖVE on any system.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: python3 tools/build.py "${TAG#v}"
+      - run: gh release create "$TAG" build/Murgulp-*.zip build/Murgulp-*.love --title "Murgulp ${TAG#v}" --notes-file tools/release-notes.md

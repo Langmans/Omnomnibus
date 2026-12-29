@@ -1,0 +1,8 @@
+name Dungeon Crawl
+credit Figures, potion and floor | the artists of Dungeon Crawl Stone Soup | CC0 | https://opengameart.org/content/dungeon-crawl-32x32-tiles
+credit Stone | MELLE | CC0 | https://opengameart.org/content/handpainted-stone-texture
+credit Coin | BdRGames | CC0 | https://opengameart.org/content/prerendered-underwater-sprites
+credit Voices | rubberduck | CC0 | https://opengameart.org/content/80-cc0-creature-sfx
+credit Water and bubbles | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+credit Sounds of the coin, fanfare and extra life | SubspaceAudio | CC0 | https://opengameart.org/content/512-sound-effects-8-bit-style
+credit Music, Basilisk Boss Battle | beardalaxy | CC0 | https://opengameart.org/content/basilisk-boss-battle-loop

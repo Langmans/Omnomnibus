@@ -1,0 +1,6 @@
+# Icons and sounds of World of Warcraft, out of the game on this computer: not ours to share.
+.art/
+
+# LÖVE, unpacked here, and what tools/build.py makes.
+.love/
+build/

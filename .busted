@@ -1,0 +1,2 @@
+-- busted settings; run it from the repository's root.
+return { default = { ROOT = { "tests" }, pattern = "_spec" } }

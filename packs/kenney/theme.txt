@@ -1,0 +1,8 @@
+name Kenney's Animals
+credit Animals | Kenney | CC0 | https://kenney.nl/assets/animal-pack-redux
+credit Fish and sand | Kenney | CC0 | https://kenney.nl/assets/fish-pack
+credit Coin | BdRGames | CC0 | https://opengameart.org/content/prerendered-underwater-sprites
+credit Voices | rubberduck | CC0 | https://opengameart.org/content/80-cc0-creature-sfx
+credit Water and bubbles | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+credit Fanfare | SubspaceAudio | CC0 | https://opengameart.org/content/512-sound-effects-8-bit-style
+credit Music | Langmans, for Murgulp | CC0 | https://github.com/Langmans/Murgulp

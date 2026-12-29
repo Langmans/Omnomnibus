@@ -1,0 +1,45 @@
+# Murgulp Desktop
+
+You are a murloc in a maze. Swallow every coin, and stay out of the hands of the four who hunt you: after a
+big potion they flee, and you hunt them. The game of the World of Warcraft addon
+[Murgulp](https://github.com/Langmans/Murgulp), in a window of its own. You need no World of Warcraft for it.
+
+![Three themes: Arcade, Dungeon Crawl and Kenney's Animals](docs/themes.jpg)
+
+## Install
+
+**Windows:** take the `-windows.zip` of the [newest release](https://github.com/Langmans/Murgulp-Desktop/releases/latest),
+unpack it and start `Murgulp.exe`. Windows does not know the program and may stop it: choose *More info*, then
+*Run anyway*.
+
+**Mac and Linux:** install [LÖVE 11.5](https://love2d.org) and open the `.love` of the release with it. Only
+Windows has been tried.
+
+## Play
+
+| Key | |
+|---|---|
+| Arrows, W A S D | swim |
+| P | pause; it also pauses when you go to another window |
+| 1 2 3 | a new game on Easy, Normal or Hard |
+| T | the [theme](docs/themes.md), and who made it |
+| Tab | the game plays by itself, and back |
+| M | sounds off and on |
+| N | music off and on |
+| L | figures or plain discs |
+| Esc | stop |
+
+The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
+difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/docs/rules.md).
+
+## More
+
+- [Themes](docs/themes.md): the three that come along, with their makers, and how to make one of your own.
+- [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), out of your own installation.
+- [How it is made](docs/technical.md), from the source to a release.
+
+## License
+
+The program is under the [MIT license](LICENSE). Pictures, sounds and music are under those of their makers,
+who are named in [Themes](docs/themes.md) and in the game itself. Murgulp is a fan's game, and no work of
+Blizzard Entertainment.

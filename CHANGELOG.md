@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0
+
+- The game of the addon Murgulp in a window of its own, with a program for Windows.
+- Three themes, Arcade, Dungeon Crawl and Kenney's Animals, with their makers on the screen where you choose.
+- Themes of your own, and the icons and sounds of World of Warcraft out of your own installation.
