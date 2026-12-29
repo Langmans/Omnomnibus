@@ -5,8 +5,12 @@ the list is who made it, with links that open in your browser.
 
 ![Choosing a theme](choosing.jpg)
 
-Two more games lend their art to whoever has them: [World of Warcraft](world-of-warcraft.md) and
-[Diablo II](diablo-2.md). The second is painted, and is there without the game too.
+| Theme | What you need |
+|---|---|
+| [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | nothing |
+| [World of Warcraft](#world-of-warcraft) | your own WoW: Forever |
+| [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
+| [Your own](#your-own) | a folder with pictures and sounds |
 
 ## Arcade
 
@@ -51,10 +55,30 @@ A frog among a parrot, a penguin, a narwhal and a walrus, on the beach.
 | [Fanfare](https://opengameart.org/content/512-sound-effects-8-bit-style) | SubspaceAudio | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Music](https://github.com/Langmans/Murgulp) | Langmans, for Murgulp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-The sounds were made mono and equally loud, the pictures cut to size. The changed sound of swallowing in Arcade
+The sounds of these three were made mono and equally loud, the pictures cut to size. The changed sound of swallowing in Arcade
 stays under CC-BY-SA 3.0, as its maker asks.
 
+## World of Warcraft
+
+A murloc among adventurers, or among a pirate, an ogre and other creatures, with the icons, the stone and the voices of
+the game itself. It takes them out of your own installation: [how that goes](world-of-warcraft.md).
+
+![World of Warcraft](worldofwarcraft.jpg)
+
+Icons, stone and sounds are Blizzard Entertainment's, and do not come along with Murgulp.
+
+## Diablo II
+
+A cow in a gothic church, or in a field, hunted by eight heroes, and some surprises. Painted for Murgulp by Langmans;
+your own Diablo II: Resurrected adds its voices, sounds and music: [how that goes](diablo-2.md).
+
+![Diablo II](diablo2.jpg)
+
 ## Your own
+
+1. Make a folder for it, such as `coralreef`, in the folder named below. The name of the folder has no dot in it.
+2. Put a picture in it, such as `murloc.png`, and [your sounds](#sounds-step-by-step).
+3. Start the game again, press **T** and choose it.
 
 A theme is a folder with pictures and sounds, in `%APPDATA%\Murgulp\packs`, or in `packs` when you play from
 the source. (Played from the source, or as a `.love`, the first is `%APPDATA%\LOVE\Murgulp\packs`.) Every
@@ -69,16 +93,43 @@ file may be left out: a disc, or silence, takes its place.
 | `coin.png` | a coin, small |
 | `big.png` | the big potion |
 | `wall.png` `floor.png` | the maze, repeated every five cells; the floor is shown darker |
-| `music` | music, over and over |
-| `potion` | a coin or potion swallowed; keep it short |
-| `step` | a step of yours, every few cells |
-| `shield` `shieldEnd` | the big potion, and when it wears off |
-| `slay` `death` | one of the four is caught, and you are |
-| `level` `cleared` `extraLife` `over` | a level begins, it is empty, a life more, the game is over |
+| [`music` and ten sounds](#sounds-step-by-step) | what you hear |
 | `theme.txt` | its name and makers, see below |
 
-Pictures are square `.png` files, best 128 by 128 or larger, with a see-through background. Sounds are `.ogg`,
-`.wav` or `.mp3`.
+Pictures are square `.png` files, best 128 by 128 or larger, with a see-through background.
+
+### Sounds, step by step
+
+The themes that come along have most of these, to listen to and to begin from:
+[packs/dungeoncrawl](https://github.com/Langmans/Murgulp-Desktop/tree/main/packs/dungeoncrawl).
+
+1. **Find or make a sound.** Free ones, under CC0: [OpenGameArt](https://opengameart.org) and
+   [Freesound](https://freesound.org). Or say it yourself into a microphone.
+2. **Cut it,** for instance in [Audacity](https://www.audacityteam.org), which is free: select the silence at the start
+   and press Delete, so that the sound comes at once. Keep `potion` and `step` very short, the others under a few seconds.
+   `music` can be as long as you like, and begins again when it ends.
+3. **Make them equally loud,** in Audacity with the effect *Loudness Normalization* and the same number for each.
+4. **Save it** as `.ogg`, `.wav` or `.mp3`. Ogg is the smallest.
+5. **Name it after when it sounds,** and put it in the folder of the theme:
+
+| File | When it sounds |
+|---|---|
+| `music` | all the time |
+| `level` | a level begins |
+| `potion` | you swallow a coin or a potion |
+| `step` | you move, every few cells |
+| `shield` | you swallow a big potion, and hunt them for a while |
+| `shieldEnd` | that is over |
+| `slay` | you catch one of the four |
+| `death` | one of them catches you |
+| `cleared` | the last coin is gone |
+| `extraLife` | you get a life more |
+| `over` | the game is over |
+
+So `coralreef/slay.ogg` is what you hear when you catch one. Write the names as they are here, capitals too. What you
+leave out is silent. In the game **M** turns the sounds off and on, and **N** the music.
+
+### Its name and makers
 
 `theme.txt` has a line for each of these; the numbers are red, green and blue, up to 255:
 

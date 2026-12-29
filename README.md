@@ -36,6 +36,8 @@ Windows; the welcome has them all to choose from.
 
 ![The theme Diablo II](docs/diablo2.jpg)
 
+![The theme World of Warcraft](docs/worldofwarcraft.jpg)
+
 ![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the

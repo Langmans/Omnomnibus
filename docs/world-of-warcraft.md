@@ -6,6 +6,8 @@ WoW: Forever on your computer, the game takes them out of your own installation:
 **Drag the folder `World of Warcraft` onto the window.** It is the one with `Data` in it, not the folder of one
 client such as `_forever_`.
 
+![The theme World of Warcraft](worldofwarcraft.jpg)
+
 That takes a second or two, and is needed once: the 176 files are kept in `%APPDATA%\Murgulp\art`. Nothing is
 downloaded and nothing in the game's folder is changed. Do not hand on the folder `art`. To be rid of the theme,
 delete it.
