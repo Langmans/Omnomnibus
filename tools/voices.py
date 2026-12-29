@@ -1,4 +1,4 @@
-"""Makes the spoken lines in painted/duke, painted/robot and painted/yuri, for who does not have the game.
+"""Makes the spoken lines in painted/duke, painted/keeper, painted/robot and painted/yuri, for who does not have the game.
 
     <python of the model> tools/voices.py <folder of the model> [themes]
 
@@ -18,6 +18,8 @@ RATE = 24000
 DUKE = ("am_onyx", 0.86)
 MIND = ("bm_george", 0.84)
 MACHINE = ("am_onyx", 0.74)
+CELLAR = ("bm_lewis", 0.76)
+DEVIL = ("am_fenrir", 0.6)
 LINES = {
     "duke": {
         "level": (DUKE, "Time to chew some gum. All of it.", "Four ugly aliens, and only one of me. Bad luck for them.",
@@ -31,6 +33,66 @@ LINES = {
                  "This gum is losing its taste."),
         "damn": (DUKE, "Aw, shit.", "That was my good shirt!", "Son of a bitch!"),
         "over": (DUKE, "Well, that sucked."),
+    },
+    "keeper": {
+        "level": (CELLAR, "Ah, you are back. The rats have missed you.", "Visitors, master. They forgot to wipe their feet.",
+                  "Your cellar is open for business."),
+        "reaper": (DEVIL, "Who woke me?", "Finally. Work.", "Run. I like it when they run."),
+        "gloat": (DEVIL, "Ha!", "Next.", "Delicious."),
+        "death": (("am_puck", 1.35), "Eeeek!", "Not the face!"),
+        "damn": (CELLAR, "That one was new. I will send for another.", "I have seen carrots with more courage.",
+                 "Shall I bring a broom?"),
+        "cleared": (CELLAR, "Every last coin. I am almost proud.", "The cellar is ours again."),
+        "extraLife": (CELLAR, "Another imp has reported for duty."),
+        "king": (CELLAR, "All four. Somebody start the music!"),
+        "idle": (CELLAR, "Take your time. The spiders are also still thinking.", "Hello? The torches do cost money.",
+                 "One of your imps can do you perfectly. Even the ears.", "It is damp down here. Do something about it.",
+                 "I could be haunting a castle right now."),
+        "over": (CELLAR, "We are closing. Mind the step."),
+        "knight-laugh": (("bm_george", 1), "Victory! And before lunch!"),
+        "knight-chicken": (("bm_george", 1), "Have at you, vermin!"),
+        "knight-rude": (("bm_george", 1), "You smell of basement, sir."),
+        "knight-death": (("bm_george", 1), "Tell my horse... I lied!"),
+        "guard-laugh": (("am_michael", 0.93), "Move along. Nothing left to see."),
+        "guard-chicken": (("am_michael", 0.93), "Halt! No digging here!"),
+        "guard-rude": (("am_michael", 0.93), "Do you have a permit for those ears?"),
+        "guard-death": (("am_michael", 0.93), "And I was off duty in an hour!"),
+        "thief-laugh": (("am_puck", 1), "Too easy. I kept your purse."),
+        "thief-chicken": (("am_puck", 1), "Psst. Behind you."),
+        "thief-rude": (("am_puck", 1), "I have robbed better cellars."),
+        "thief-death": (("am_puck", 1), "I'll give it all back!"),
+        "dwarf-laugh": (("am_fenrir", 0.82), "Ha! And that's how you use a pickaxe!"),
+        "dwarf-chicken": (("am_fenrir", 0.82), "I smell gold! And imp!"),
+        "dwarf-rude": (("am_fenrir", 0.82), "You call that a tunnel?"),
+        "dwarf-death": (("am_fenrir", 0.82), "Not the beard!"),
+        "archer-laugh": (("bf_emma", 1.02), "Right between the horns."),
+        "archer-chicken": (("bf_emma", 1.02), "Hold still, little one."),
+        "archer-rude": (("bf_emma", 1.02), "Has it ever seen the sun?"),
+        "archer-death": (("bf_emma", 1.02), "I hate cellars!"),
+        "wizard-laugh": (("bm_fable", 0.92), "Precisely as I calculated!"),
+        "wizard-chicken": (("bm_fable", 0.92), "Now, which one was the fireball?"),
+        "wizard-rude": (("bm_fable", 0.92), "I have read books scarier than you."),
+        "wizard-death": (("bm_fable", 0.92), "Mind the hat!"),
+        "monk-laugh": (("bm_daniel", 0.95), "Peace be with what is left of you."),
+        "monk-chicken": (("bm_daniel", 0.95), "Repent! Or at least stop."),
+        "monk-rude": (("bm_daniel", 0.95), "This place needs a good sweep."),
+        "monk-death": (("bm_daniel", 0.95), "Forgive them. Or don't."),
+        "bile-laugh": (("am_onyx", 0.6), "Hur hur hur. Squashed."),
+        "bile-chicken": (("am_onyx", 0.6), "Snack!"),
+        "bile-rude": (("am_onyx", 0.6), "Is that all? I am still hungry."),
+        "bile-death": (("am_onyx", 0.6), "Ooh. My belly."),
+        "goblin-laugh": (("am_puck", 1.25), "Hee hee! Got the boss!"),
+        "goblin-chicken": (("am_puck", 1.25), "Get it! Get it! Get it!"),
+        "goblin-rude": (("am_puck", 1.25), "We quit! And we keep the gold!"),
+        "goblin-death": (("am_puck", 1.25), "Aaah! I want my mum!"),
+        "skeleton-laugh": (("bm_daniel", 1.12), "Humerus, isn't it?"),
+        "skeleton-chicken": (("bm_daniel", 1.12), "I have a bone to pick with you."),
+        "skeleton-rude": (("bm_daniel", 1.12), "You have no guts. Me neither."),
+        "skeleton-death": (("bm_daniel", 1.12), "Not again!"),
+        "warlock-laugh": (("bm_fable", 0.78), "I shall write this down."),
+        "warlock-chicken": (("bm_fable", 0.78), "Quiet! I am trying to read."),
+        "warlock-rude": (("bm_fable", 0.78), "You are overdue, little imp."),
+        "warlock-death": (("bm_fable", 0.78), "My books! Save my books!"),
     },
     "yuri": {
         "level": (MIND, "Your thoughts are very loud.", "Come closer. Do not be afraid.", "I already know what you will do."),
@@ -108,6 +170,8 @@ def main():
                 sound = np.interp(np.arange(0, len(sound) - 1, lower), np.arange(len(sound)), sound)
                 if voice == MACHINE[0] and lower == MACHINE[1]:
                     sound = machine(sound)
+                if theme == "keeper" and (voice, lower) in (CELLAR, DEVIL):
+                    sound = echo(sound, 0.11, 0.3, 4)
                 if theme == "yuri":
                     sound = echo(sound, 0.17, 0.33, 3)
                 file = out / f"{name}-{number}.ogg"

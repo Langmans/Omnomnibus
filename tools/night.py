@@ -89,4 +89,5 @@ def main():
     print(length / RATE, "seconds")
 
 
-main()
+if __name__ == "__main__":
+    main()

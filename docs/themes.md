@@ -14,6 +14,8 @@ the list is who made it, with links that open in your browser.
 | [Duke Nukem 3D](#duke-nukem-3d) | nothing; your own copy adds Duke, his lines, the aliens and the music |
 | [Robot from the future](#robot-from-the-future) | nothing |
 | [Red Alert 2](#red-alert-2) | nothing; your own Yuri's Revenge adds voices, sounds and music |
+| [Dungeon Keeper 2](#dungeon-keeper-2) | nothing; your own copy adds the adviser, the creatures and the music |
+| [Gorilla in the jungle](#gorilla-in-the-jungle) | nothing |
 | [Your own](#your-own) | a folder with pictures and sounds |
 
 ## Arcade
@@ -107,6 +109,21 @@ Yuri among the soldiers of both sides, and a brain in a jar that makes them his.
 Yuri's Revenge adds its voices, sounds and music: [how that goes](red-alert-2.md).
 
 ![Red Alert 2](yuri.jpg)
+
+## Dungeon Keeper 2
+
+An imp among the heroes who came for its gold, or its own creatures who want their wages, and a heart that makes it the reaper.
+Painted for Murgulp by Langmans; your own Dungeon Keeper 2 adds its adviser, creatures, sounds and music:
+[how that goes](dungeon-keeper-2.md).
+
+![Dungeon Keeper 2](keeper.jpg)
+
+## Gorilla in the jungle
+
+A gorilla who wants his bananas back from a crocodile, a cobra, a wasp and a vulture, in the forest and in a mine. All of it, the
+sounds and the music too, was made for Murgulp by Langmans: [more about it](jungle.md).
+
+![Gorilla in the jungle](jungle.jpg)
 
 ## Your own
 

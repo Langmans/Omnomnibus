@@ -5,6 +5,7 @@
 
 local Read = require("src.bytes").Read
 local Try = require("src.games").Try
+local party = require("src.party")
 
 local FOES = { warrior = "ogre", rogue = "drone", hunter = "slime", mage = "queen" }
 -- What the addon's Voices calls a sound, by its kit there, and what it is here.
@@ -47,7 +48,7 @@ local FACES = {
     atom = { x = 13, y = 12, size = 32, behind = { 0.5, 0.65, 0.7 } },
 }
 local STONE_LIGHT, STONE_CELLS = { 1.3, 1.7 }, 2.5
-local NOTES, NOTE_WIDTH, NOTE_HEIGHT = 46, 26, 12
+local NOTE_WIDTH, NOTE_HEIGHT = 26, 12
 
 local THEME = {
     name = "duke",
@@ -106,8 +107,6 @@ return function(love, list, open, Addon, pack)
     local g = love.graphics
     local art, own = require("src.gameart")(love, list, open, pack, THEME)
     local Now = love.timer.getTime
-    -- His last line, when he began it, and when he swears.
-    local line, lineAt, swearAt = nil, 0, nil
 
     require("src.painted")(love, art, own, {
         big = "atom",
@@ -190,39 +189,15 @@ return function(love, list, open, Addon, pack)
         return sound == "level" and own.Board(Addon.db.profile.board) == "club" and "club" or sound
     end
 
-    local PlayAny = art.Play
-    ---@param sound number|string
-    ---@param volume number?
-    ---@return table? source
-    function art.Play(sound, volume)
-        local name = SOUNDS[sound] or sound
-        if not SAID[name] then return PlayAny(sound, volume) end
-        -- A joke about whom he caught waits for no one, but not over the best one.
-        if name == "gloat" and own.Part() then return end
-        if line then line:stop() end
-        line, lineAt = PlayAny(sound, volume), Now()
-        return line
-    end
-
-    ---@param event string
-    function own.OnEvent(event)
-        if event == "over" and Addon.db.profile.sounds then art.Play("over") end
-        if event == "death" then swearAt = Now() + SWEAR_AFTER end
-        if event == "level" then swearAt = nil end
-    end
-
-    ---Every frame.
-    ---@param game table
-    function art.Watch(game)
-        if not Addon.db.profile.sounds then return end
-        if swearAt and Now() >= swearAt then
-            swearAt = nil
-            art.Play("damn")
-        end
-        -- Also while the game waits for the player, but not when he is in another window.
-        if game:State() == "over" or Now() - lineAt < QUIET or not love.window.hasFocus() then return end
-        art.Play("idle")
-    end
+    -- A joke about whom he caught waits for no one, but not over the best one.
+    require("src.speaker")(love, art, own, Addon, {
+        said = SAID,
+        joke = "gloat",
+        idle = "idle",
+        quiet = QUIET,
+        caught = "damn",
+        after = SWEAR_AFTER,
+    })
 
     ---What is said across the board, in place of the addon's own text.
     ---@param game table
@@ -265,22 +240,7 @@ return function(love, list, open, Addon, pack)
         if own.Board(Addon.db.profile.board) ~= "club" then return end
         local time = Now()
         local width, height = Addon.Maze.WIDTH * cell, Addon.Maze.HEIGHT * cell
-        g.push("all")
-        -- They stay on the board; that is measured in the window's own dots.
-        local left, top = g.transformPoint(0, 0)
-        local right, bottom = g.transformPoint(width, height)
-        g.setScissor(left, top, right - left, bottom - top)
-        g.setBlendMode("add")
-        for i, color in ipairs(LIGHTS) do
-            local x = width * (0.5 + 0.42 * math.sin(time * (0.5 + 0.13 * i) + i * 2))
-            local y = height * (0.5 + 0.42 * math.cos(time * (0.4 + 0.11 * i) + i))
-            -- Rings of less and less, as a lamp gives.
-            for ring = 1, 5 do
-                g.setColor(color[1], color[2], color[3], 0.05)
-                g.circle("fill", x, y, cell * 0.65 * ring)
-            end
-        end
-        g.pop()
+        party.Lights(g, time, cell, width, height, LIGHTS)
         for i, place in ipairs(DANCERS) do
             local image = own.Painted(place[3] .. ".png", "clamp")
             local step = math.sin((time * BEAT + i / 2) * math.pi)
@@ -302,24 +262,13 @@ return function(love, list, open, Addon, pack)
     function art.PaintOver(view)
         local part = own.Part()
         if not part then return end
-        local _, _, _, fullWidth, fullHeight = view:Frame()
-        for i = 1, NOTES do
-            -- Each falls at its own pace, from its own place, and turns.
-            local start = (i * 0.618) % 1
-            local y = (part * (1.3 + (i % 5) / 6) - start * 0.6) * (fullHeight + 60) - 30
-            local x = ((i * 0.7549) % 1) * fullWidth + 14 * math.sin(part * 14 + i)
-            local flat = math.cos(part * 18 + i)
-            g.push()
-            g.translate(x, y)
-            g.rotate(math.sin(part * 9 + i) * 0.7)
-            g.scale(1, 0.25 + 0.75 * math.abs(flat))
+        party.Rain(g, view, part, function()
             g.setColor(0.2, 0.52, 0.27)
             g.rectangle("fill", -NOTE_WIDTH / 2, -NOTE_HEIGHT / 2, NOTE_WIDTH, NOTE_HEIGHT, 1.5)
             g.setColor(0.72, 0.88, 0.66)
             g.rectangle("line", -NOTE_WIDTH / 2 + 1.5, -NOTE_HEIGHT / 2 + 1.5, NOTE_WIDTH - 3, NOTE_HEIGHT - 3, 1)
             g.circle("fill", 0, 0, 3.4)
-            g.pop()
-        end
+        end)
     end
 
     return art

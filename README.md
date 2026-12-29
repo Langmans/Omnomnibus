@@ -46,6 +46,10 @@ Windows; the welcome has them all to choose from.
 
 ![The theme Red Alert 2](docs/yuri.jpg)
 
+![The theme Dungeon Keeper 2](docs/keeper.jpg)
+
+![The theme Gorilla in the jungle](docs/jungle.jpg)
+
 ![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
@@ -63,6 +67,9 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [Robot from the future](docs/robot.md): steel, red eyes and the last people. All our own, there is no game of it.
 - [Red Alert 2: Yuri's Revenge](docs/red-alert-2.md): a brain in a jar gives you the minds of who hunts you. Painted, and with
   the game's own voices and music for whoever has it.
+- [Dungeon Keeper 2](docs/dungeon-keeper-2.md): an imp in its own cellar, a heart that wakes the reaper, and a disco. Painted, and
+  with the game's own adviser, creatures and music for whoever has it.
+- [Gorilla in the jungle](docs/jungle.md): bananas, a barrel and a crocodile with a hat. All our own.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.

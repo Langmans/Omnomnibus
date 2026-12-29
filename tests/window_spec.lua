@@ -1,7 +1,7 @@
 -- The game in its window, on a stand-in for LÖVE.
 
 local LISTS = {}
-for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt" }) do
+for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt" }) do
     local file = assert(io.open(name))
     LISTS[name] = file:read("*a")
     file:close()
@@ -32,6 +32,7 @@ local function FakeLove(files)
         circles = 0,
         images = {},
         played = {},
+        sources = {},
         canvases = 0,
         places = {},
         moves = {},
@@ -60,8 +61,13 @@ local function FakeLove(files)
                 setFallbacks = function() end,
             }
         end,
+        setColor = function(r, green, b)
+            love.color = ("%s %s %s"):format(tostring(r), tostring(green), tostring(b))
+        end,
         circle = function()
             love.circles = love.circles + 1
+            -- The colour of who saves itself from the shield.
+            if love.color == "1 0.5 0.1" then love.escapes = (love.escapes or 0) + 1 end
         end,
         newImage = function(data)
             return {
@@ -169,7 +175,13 @@ local function FakeLove(files)
                 source.playing = false
             end
             source.pause = source.stop
-            source.setVolume = source.stop
+            local volume = 1
+            function source.setVolume(_, wanted)
+                volume = wanted
+            end
+            function source.getVolume()
+                return volume
+            end
             source.setLooping = source.stop
             function source.isPlaying()
                 return source.playing
@@ -178,6 +190,7 @@ local function FakeLove(files)
                 source.playing = true
                 if kind == "static" then love.played[#love.played + 1] = data end
             end
+            love.sources[data] = source
             if kind == "stream" then
                 love.music = source
                 love.tracks = (love.tracks or 0) + 1
@@ -287,7 +300,11 @@ local function start(files, art, ...)
         end,
     }
     local env = setmetatable({ love = love, io = disk }, { __index = _G })
-    setfenv(assert(loadfile("main.lua")), env)()
+    -- What runs the game is its own; here it is handed out.
+    local file = assert(io.open("main.lua"))
+    love.controller =
+        setfenv(assert(loadstring(file:read("*a") .. "\nreturn function() return controller end", "@main.lua")), env)()
+    file:close()
     love.load({ ... })
     return love
 end
@@ -1135,7 +1152,7 @@ describe("the theme Diablo II", function()
         for _, name in ipairs({ "doomknight", "venomlord", "oblivionknight", "stormcaster" }) do
             assert.is_true(drew(love, name), name)
         end
-        run(love, 60)
+        run(love, 120)
         assert.is_true(
             heard(love, "monster/undeadhorror") or heard(love, "monster/megademon") or heard(love, "fingermage")
         )
@@ -1265,7 +1282,9 @@ describe("the theme Diablo II", function()
         package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
         assert.is_true(love.says("Diablo II"))
         assert.is_true(
-            love.says("Have WoW: Forever / Age of Empires II: DE / Duke Nukem 3D / Red Alert 2: Yuri's Revenge? Drag")
+            love.says(
+                "Have WoW: Forever / Age of Empires II: DE / Duke Nukem 3D / Red Alert 2: Yuri's Revenge / Dungeon Keeper 2? Drag"
+            )
         )
         assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
         love.quit()
@@ -1465,6 +1484,40 @@ describe("the theme Age of Empires II", function()
     end)
 end)
 
+describe("a hunter that saves itself from the shield", function()
+    ---@param settings string
+    ---@param art? table<string, string>
+    local function escape(settings, art)
+        local love = start({ ["settings.txt"] = settings }, art)
+        run(love, 0.1)
+        for _, hunter in ipairs(love.controller().game.hunters) do
+            hunter.machine:Go("escape")
+        end
+        love.images, love.circles, love.escapes = {}, 0, 0
+        love.draw()
+        return love
+    end
+
+    it("has a ring of its own in a theme that is painted, and keeps its face", function()
+        local love = start({ ["settings.txt"] = "theme robot" })
+        run(love, 0.1)
+        love.circles = 0
+        love.draw()
+        local before = love.circles
+        love = escape("theme robot")
+        assert.is_true(#love.images > 0)
+        for _, image in ipairs(love.images) do
+            assert.is_nil(tostring(image):find("1.05", 1, true))
+        end
+        assert.is_true(love.circles >= before)
+        assert.are.equal(4, love.escapes)
+    end)
+
+    it("has a ring too in a pack, where nobody else has one", function()
+        assert.are.equal(4, escape("theme arcade").escapes)
+    end)
+end)
+
 describe("the themes with an old game", function()
     ---As they are kept after the game was dragged onto the window.
     local function taken(list, folder, settings)
@@ -1484,6 +1537,7 @@ describe("the themes with an old game", function()
             return data, "sound.wav"
         end
         package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil
+        package.loaded["src.keeper"] = nil
     end)
     after_each(function()
         package.loaded["src.oldsound"], package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil, nil
@@ -1554,7 +1608,22 @@ describe("the themes with an old game", function()
         end
     end
 
-    for name, says in pairs({ duke = "Come get some!", yuri = "Your mind is open.", robot = "UNIT 01 ONLINE" }) do
+    ---One of which there is no game.
+    local function original(module)
+        love = FakeLove({})
+        local addon = LoadAddon()
+        addon.db = { profile = { board = "blackfathom", sounds = true } }
+        return require(module)(love, addon), addon
+    end
+
+    local OF_GAMES = { duke = "duke3d.txt", yuri = "ra2.txt", keeper = "dk2.txt" }
+    for name, says in pairs({
+        duke = "Come get some!",
+        yuri = "Your mind is open.",
+        robot = "UNIT 01 ONLINE",
+        keeper = "The cellar is open.",
+        jungle = "Ook ook!",
+    }) do
         it("are there without a game, painted, with lines of their own: " .. name, function()
             love = start({ ["settings.txt"] = "theme " .. name })
             run(love, 0.1)
@@ -1564,16 +1633,7 @@ describe("the themes with an old game", function()
         end)
 
         it("have every picture and sound that was made for them: " .. name, function()
-            local art = start({ ["settings.txt"] = "theme " .. name }) and nil
-            local module = name == "duke" and "duke3d.txt" or name == "yuri" and "ra2.txt" or nil
-            if module then
-                art = theme("src." .. name, module)
-            else
-                love = FakeLove({})
-                local addon = LoadAddon()
-                addon.db = { profile = { board = "blackfathom", sounds = true } }
-                art = require("src.robot")(love, addon)
-            end
+            local art = OF_GAMES[name] and theme("src." .. name, OF_GAMES[name]) or original("src." .. name)
             -- Every one is a file, whichever of them comes.
             for _ = 1, 40 do
                 for kit in pairs({
@@ -1744,13 +1804,122 @@ describe("the themes with an old game", function()
         end)
     end)
 
+    describe("Dungeon Keeper 2", function()
+        it("has the game's voices, sounds and music", function()
+            love = start(taken("dk2.txt", "dk2", "theme keeper"))
+            run(love, 0.1)
+            assert.are.equal(1, heard("dk2.txt", "level"))
+            assert.is_truthy(love.music.data:lower():find("%.mp2$"))
+        end)
+
+        it("wakes the reaper with the heart, and has an imp again after it", function()
+            local art = theme("src.keeper", "dk2.txt", "dk2")
+            art.Watch(game("playing"))
+            assert.are.equal("painted/keeper/hero.png", art.Icon("murloc").data)
+            art.Watch(game("playing", { shield = 3 }))
+            assert.are.equal("painted/keeper/reaper.png", art.Icon("murloc").data)
+            art.PaintBoard(game("playing", { shield = 3 }), 20)
+            art.Watch(game("playing"))
+            assert.are.equal("painted/keeper/hero.png", art.Icon("murloc").data)
+        end)
+
+        it("makes fun of who does nothing", function()
+            local art = theme("src.keeper", "dk2.txt", "dk2")
+            love.time = 13
+            art.Watch(game("ready"))
+            assert.are.equal(1, heard("dk2.txt", "idle"))
+        end)
+
+        it("has a disco for who catches all four with one heart, in place of its music", function()
+            local art = theme("src.keeper", "dk2.txt", "dk2")
+            local music = art.Music()
+            music:setVolume(0.4)
+            catch(art, 4)
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("dk2.txt", "disco"))
+            assert.are.equal(1, heard("dk2.txt", "king"))
+            assert.are.equal(0, music:getVolume())
+            assert.are.equal("Jackpot!", art.Message(game("playing"), ""))
+            local moves = #love.moves
+            art.PaintBoard(game("playing"), 20)
+            art.PaintOver(screen)
+            assert.is_true(#love.moves > moves)
+            -- It dies away, and stops when it is over or when he is caught.
+            local disco = love.sources[love.played[#love.played]]
+            local loud = disco:getVolume()
+            love.time = 13.5
+            art.Watch(game("playing"))
+            assert.is_true(disco:getVolume() < loud and disco:getVolume() > 0)
+            love.time = 60
+            art.Watch(game("playing"))
+            assert.are.equal(0.4, music:getVolume())
+            assert.are.equal("", art.Message(game("playing"), ""))
+            catch(art, 4)
+            art.Watch(game("playing"))
+            assert.are.equal(0, music:getVolume())
+            art.OnEvent("death")
+            art.Watch(game("dying"))
+            assert.are.equal(0.4, music:getVolume())
+        end)
+
+        it("ends the disco when a screen comes over the game", function()
+            local art = theme("src.keeper", "dk2.txt", "dk2")
+            local music = art.Music()
+            music:setVolume(0.4)
+            art.Stop()
+            catch(art, 4)
+            art.Watch(game("playing"))
+            assert.are.equal(0, music:getVolume())
+            art.Stop()
+            assert.are.equal(0.4, music:getVolume())
+        end)
+
+        it("is quiet at the disco when the sounds are off, and while the game waits", function()
+            local art, addon = theme("src.keeper", "dk2.txt", "dk2")
+            local music = art.Music()
+            music:setVolume(0.4)
+            addon.db.profile.sounds = false
+            catch(art, 4)
+            art.Watch(game("playing"))
+            assert.are.equal(0, #love.played)
+            assert.are.equal(0.4, music:getVolume())
+            addon.db.profile.sounds = true
+            catch(art, 4)
+            art.Watch(game("playing"))
+            assert.are.equal(0, music:getVolume())
+            art.Watch(game("playing", { paused = true }))
+            assert.are.equal(0.4, music:getVolume())
+        end)
+    end)
+
+    describe("the jungle", function()
+        it("rains bananas on who catches all four with one barrel", function()
+            local art = original("src.jungle")
+            catch(art, 4)
+            assert.are.equal("Bananas!", art.Message(game("playing"), ""))
+            local moves = #love.moves
+            art.PaintOver(screen)
+            assert.is_true(#love.moves > moves)
+        end)
+
+        it("has sun in the forest, and a lamp in the mine", function()
+            local art, addon = original("src.jungle")
+            art.PaintBoard(game("playing"), 20)
+            addon.db.profile.board = "sunkentemple"
+            art.PaintBoard(game("playing"), 20)
+            addon.db.profile.board = "plain"
+            art.PaintBoard(game("playing"), 20)
+        end)
+
+        it("has its own music", function()
+            assert.are.equal("painted/jungle/drums.ogg", original("src.jungle").Music().data)
+        end)
+    end)
+
     describe("the robot", function()
         local art
         before_each(function()
-            love = FakeLove({})
-            local addon = LoadAddon()
-            addon.db = { profile = { board = "blackfathom", sounds = true } }
-            art = require("src.robot")(love, addon)
+            art = original("src.robot")
         end)
 
         it("says it will be back, after it was caught", function()

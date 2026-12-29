@@ -5,7 +5,7 @@ local Try = require("src.games").Try
 
 local RUNNING = 64
 -- What reads each kind of package.
-local PACKAGES = { pck = "src.pck", grp = "src.grp", mix = "src.mix" }
+local PACKAGES = { pck = "src.pck", grp = "src.grp", mix = "src.mix", sdt = "src.sdt" }
 
 ---@param name string
 ---@return string? package

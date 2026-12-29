@@ -305,3 +305,34 @@ describe("a sound of an old game", function()
         end)
     end)
 end)
+
+describe("the package of Dungeon Keeper 2", function()
+    local function sound(name, data)
+        return int(40, #data) .. name .. ("\0"):rep(16 - #name) .. ("\0"):rep(16) .. data
+    end
+    local first, blank, second = sound("ip_die_1.mp2", "dies"), sound("Blank", ""), sound("ip_picked_up_2.", "up")
+    local START = 4 + 4 * 4
+    local sdt = int(4, START, START + #first, START + #first + #blank, START + #first + #blank)
+        .. first
+        .. blank
+        .. second
+
+    it("has its sounds by a name of fifteen letters", function()
+        assert.are.same(
+            { one = "dies", two = "up" },
+            found("src.sdt", sdt, { ["ip_die_1.mp2"] = "one", ["ip_picked_up_2."] = "two", ["Blank"] = "three" })
+        )
+    end)
+
+    it("gives the first of two with the same name", function()
+        local twice = int(2, 12, 12 + #first) .. first .. sound("ip_die_1.mp2", "again")
+        assert.are.same({ one = "dies" }, found("src.sdt", twice, { ["ip_die_1.mp2"] = "one" }))
+    end)
+
+    it("has nothing that is cut short, nor when it is something else", function()
+        assert.are.same({}, found("src.sdt", sdt:sub(1, -2), { ["ip_picked_up_2."] = "two" }))
+        assert.are.same({}, found("src.sdt", sdt:sub(1, START + 10), { ["ip_die_1.mp2"] = "one" }))
+        assert.are.same({}, found("src.sdt", "PK\3\4" .. sdt, { ["ip_die_1.mp2"] = "one" }))
+        assert.are.same({}, found("src.sdt", "", { ["ip_die_1.mp2"] = "one" }))
+    end)
+end)

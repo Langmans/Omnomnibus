@@ -3,6 +3,7 @@ function love.conf(t)
     t.identity = "Murgulp"
     t.version = "11.5"
     t.window.title = "Murgulp"
+    t.window.icon = "painted/icon.png"
     t.window.width, t.window.height = 690, 870
     t.window.minwidth, t.window.minheight = 360, 430
     t.window.resizable = true

@@ -67,7 +67,7 @@ for i, game in ipairs(games.list) do
 end
 
 -- The themes that are of no game.
-local originals = { require("src.robot")(love, Addon) }
+local originals = { require("src.jungle")(love, Addon), require("src.robot")(love, Addon) }
 
 ---@param method string "Taken" or "Complete"
 ---@return number count of the games of which the files are there
@@ -291,6 +291,7 @@ function love.update(elapsed)
         dropped = nil
     end
     if themes.shown or welcome.shown then
+        if view.art.Stop then view.art.Stop() end
         view:PlayMusic(Addon.db.profile.music)
     else
         controller:Tick(elapsed)

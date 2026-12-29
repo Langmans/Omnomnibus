@@ -1,0 +1,64 @@
+# What the theme Dungeon Keeper 2 takes out of the game on this computer: sounds in its packages by their name there, which
+# is cut at 15 letters. The adviser is the same in every language; what he says is in the game's
+# Data/Text/Default/Speech.str.
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+sound level Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/theme003.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/theme004.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly002.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/specl006.mp2
+sound heart Data/Sound/Sfx/Global/KeeperSpellsHD.sdt/REAPER_1te.mp2
+sound reaper Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_HELLO2.mp Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_HELLO3.mp Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_INTRO.mp2 Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_HAPPY5.mp
+sound gloat Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_HAPPY2.mp Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_MELEE4.mp Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_MELEE6.mp Data/Sound/Sfx/Global/ReaperHD.sdt/HORNY_MELEE9.mp
+sound death Data/Sound/Sfx/Global/ImpHD.sdt/ip_die_1.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/ip_die_2.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/ip_die_3.mp2
+sound damn Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/misc015.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/fight011.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/heart003.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly031.mp2
+sound cleared Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/misc014.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/moods007.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/moods010.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/moods011.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/moods012.mp2
+sound extraLife Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/specl012.mp2
+sound king Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/moods013.mp2
+sound disco Data/Sound/Sfx/Global/SetPiecesHD.sdt/DiscoInfernoUpd
+sound idle Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly003.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly004.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly005.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly006.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly007.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly009.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly010.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly011.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly013.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly016.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly017.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly018.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly019.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly021.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly023.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly024.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly025.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly026.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly027.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly028.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly029.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly030.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly032.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly033.mp2
+sound over Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/theme001.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/misc017.mp2
+sound coin Data/Sound/Sfx/Global/ObjectsHD.sdt/keep84.mp2 Data/Sound/Sfx/Global/ObjectsHD.sdt/keep30.mp2
+sound step Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft1.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft2.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft3.mp2
+sound knight-laugh Data/Sound/Sfx/Global/KnightHD.sdt/kt_happy02.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_happy03.mp2
+sound knight-chicken Data/Sound/Sfx/Global/KnightHD.sdt/kt_charge01.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_hello03.mp2
+sound knight-rude Data/Sound/Sfx/Global/KnightHD.sdt/kt_angry01.mp2
+sound knight-death Data/Sound/Sfx/Global/KnightHD.sdt/kt_die01.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_die02.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_die03.mp2
+sound guard-laugh Data/Sound/Sfx/Global/GuardHD.sdt/gd_happy1.mp2 Data/Sound/Sfx/Global/GuardHD.sdt/gd_happy5.mp2
+sound guard-chicken Data/Sound/Sfx/Global/GuardHD.sdt/gd_charge2.mp2 Data/Sound/Sfx/Global/GuardHD.sdt/gd_hello1.mp2
+sound guard-rude Data/Sound/Sfx/Global/GuardHD.sdt/gd_angry.mp2
+sound guard-death Data/Sound/Sfx/Global/GuardHD.sdt/gd_die3.mp2
+sound thief-laugh Data/Sound/Sfx/Global/ThiefHD.sdt/tf_happy_2.mp2
+sound thief-chicken Data/Sound/Sfx/Global/ThiefHD.sdt/tf_charge3.mp2 Data/Sound/Sfx/Global/ThiefHD.sdt/tf_hello1.mp2
+sound thief-rude Data/Sound/Sfx/Global/ThiefHD.sdt/tf_angry_3.mp2
+sound thief-death Data/Sound/Sfx/Global/ThiefHD.sdt/tf_die.mp2
+sound dwarf-laugh Data/Sound/Sfx/Global/DwarfHD.sdt/dw_happy01.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_happy02.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_happy05.mp2
+sound dwarf-chicken Data/Sound/Sfx/Global/DwarfHD.sdt/dw_chrg14.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_chrg15.mp2
+sound dwarf-rude Data/Sound/Sfx/Global/DwarfHD.sdt/dw_angry06.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_angry12.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_angry20.mp2
+sound dwarf-death Data/Sound/Sfx/Global/DwarfHD.sdt/dw_dye03.mp2 Data/Sound/Sfx/Global/DwarfHD.sdt/dw_dye04.mp2
+sound archer-laugh Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_happy01.mp2 Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_happy02.mp2
+sound archer-chicken Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_chrg03.mp2 Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_chrg04.mp2 Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_chrg09.mp2
+sound archer-rude Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_angr23.mp2 Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_angr29.mp2
+sound archer-death Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_dye01.mp2 Data/Sound/Sfx/Global/ElvenArcherHD.sdt/ea_dye02.mp2
+sound wizard-laugh Data/Sound/Sfx/Global/WizardHD.sdt/WZ_HAPPY1.mp2 Data/Sound/Sfx/Global/WizardHD.sdt/WZ_HAPPY2.mp2
+sound wizard-chicken Data/Sound/Sfx/Global/WizardHD.sdt/wz_charge.mp2 Data/Sound/Sfx/Global/WizardHD.sdt/WZ_HELLO1.mp2
+sound wizard-rude Data/Sound/Sfx/Global/WizardHD.sdt/WZ_ANGRY1.mp2 Data/Sound/Sfx/Global/WizardHD.sdt/WZ_ANGRY2.mp2 Data/Sound/Sfx/Global/WizardHD.sdt/WZ_ANGRY4.mp2
+sound wizard-death Data/Sound/Sfx/Global/WizardHD.sdt/WZ_DIE1.mp2 Data/Sound/Sfx/Global/WizardHD.sdt/WZ_DIE2.mp2
+sound monk-laugh Data/Sound/Sfx/Global/MonkHD.sdt/mk_happy_2.mp2
+sound monk-chicken Data/Sound/Sfx/Global/MonkHD.sdt/mk_charge_2.mp2 Data/Sound/Sfx/Global/MonkHD.sdt/mk_charge_3.mp2
+sound monk-rude Data/Sound/Sfx/Global/MonkHD.sdt/mk_angry_1.mp2
+sound monk-death Data/Sound/Sfx/Global/MonkHD.sdt/mk_dying_2.mp2
+sound bile-laugh Data/Sound/Sfx/Global/BileHD.sdt/bd_hap01.mp2 Data/Sound/Sfx/Global/BileHD.sdt/bd_hap02.mp2
+sound bile-chicken Data/Sound/Sfx/Global/BileHD.sdt/bd_chrg01.mp2 Data/Sound/Sfx/Global/BileHD.sdt/bd_chrg02.mp2
+sound bile-rude Data/Sound/Sfx/Global/BileHD.sdt/bd_angr01.mp2
+sound bile-death Data/Sound/Sfx/Global/BileHD.sdt/bd_die01.mp2 Data/Sound/Sfx/Global/BileHD.sdt/bd_die02.mp2
+sound goblin-laugh Data/Sound/Sfx/Global/GoblinHD.sdt/gb_happy03.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_happy05.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_happy09.mp2
+sound goblin-chicken Data/Sound/Sfx/Global/GoblinHD.sdt/gb_chrg10.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_chrg12.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_chrg17.mp2
+sound goblin-rude Data/Sound/Sfx/Global/GoblinHD.sdt/gb_angr01.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_angr09.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_angr10.mp2
+sound goblin-death Data/Sound/Sfx/Global/GoblinHD.sdt/gb_die05.mp2 Data/Sound/Sfx/Global/GoblinHD.sdt/gb_die08.mp2
+sound skeleton-laugh Data/Sound/Sfx/Global/SkeletonHD.sdt/Sk_hello.mp2
+sound skeleton-chicken Data/Sound/Sfx/Global/SkeletonHD.sdt/sk_charge_1.mp2 Data/Sound/Sfx/Global/SkeletonHD.sdt/sk_charge_2.mp2
+sound skeleton-rude Data/Sound/Sfx/Global/SkeletonHD.sdt/sk_melee_3.mp2 Data/Sound/Sfx/Global/SkeletonHD.sdt/sk_melee_5.mp2
+sound skeleton-death Data/Sound/Sfx/Global/SkeletonHD.sdt/sk_bone_die.mp2
+sound warlock-laugh Data/Sound/Sfx/Global/WarlockHD.sdt/wl_happy_1.mp2 Data/Sound/Sfx/Global/WarlockHD.sdt/wl_happy_3.mp2 Data/Sound/Sfx/Global/WarlockHD.sdt/wl_happy_4.mp2
+sound warlock-chicken Data/Sound/Sfx/Global/WarlockHD.sdt/wl_charge02.mp2 Data/Sound/Sfx/Global/WarlockHD.sdt/wl_hello.mp2
+sound warlock-rude Data/Sound/Sfx/Global/WarlockHD.sdt/wl_unhappy.mp2
+sound warlock-death Data/Sound/Sfx/Global/WarlockHD.sdt/wl_dying_1.mp2 Data/Sound/Sfx/Global/WarlockHD.sdt/wl_dying_4.mp2
+music all Data/Sound/Sfx/Global/Track_ZeroHD.sdt/basszero1.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/basszero2.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero2.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero21.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero51r.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero52.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero53.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero54.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/Zero55.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero_31.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero_32.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero_33.mp2 Data/Sound/Sfx/Global/Track_ZeroHD.sdt/zero_34.mp2

@@ -1,0 +1,43 @@
+# Dungeon Keeper 2
+
+You are an imp in its own cellar, and the heroes have come for your gold. **T** has it in the list of [themes](themes.md).
+
+![The rock with veins of gold, the reaper, and the disco in the fort](keeper.jpg)
+
+You gather coins. The big potion is the heart of the dungeon: as long as it works you are the reaper, and they run. The adviser
+sees everything, and makes fun of who stands still. Who catches all four with one heart has a jackpot, with a disco.
+
+| Key | |
+|---|---|
+| F | who hunts you: a knight or a guard, a thief or a dwarf, an archer, and a wizard or a monk; or your own bile demon, goblin, skeleton and warlock, who want their wages |
+| B | the board: the rock, the fort, or plain |
+| L | portraits or discs |
+| M | the sounds, and so what the adviser says |
+
+## With the game
+
+The portraits and boards were made for Murgulp and come along, and so do lines and a disco of our own. With **Dungeon Keeper 2**
+on your computer you hear the game itself:
+
+**Drag the folder `Dungeon Keeper 2` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and then
+go up one folder.
+
+That takes a second, and is needed once. The adviser, the creatures, the reaper, the music and the song of its casino are the
+game's from then on, in the language you have the game in. The pictures stay ours.
+
+Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
+`%APPDATA%\Murgulp\dk2`, 13 MB. Nothing is downloaded and nothing in the game's folder is changed. To be rid of them, delete that
+folder; the painted theme stays.
+
+- Tried with that of Steam, in Dutch.
+
+## How it was made
+
+How the game's packages of sounds (`.sdt`) are built was found by looking at them: how many sounds there are, where each begins,
+and then per sound a head with its size and name, and MPEG audio. [src/sdt.lua](../src/sdt.lua) reads them.
+
+The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
+license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
+the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0, with voices of its own:
+[tools/voices.py](../tools/voices.py). The disco without the game is calculated by [tools/tunes.py](../tools/tunes.py). No
+picture or sound of the game went into them.

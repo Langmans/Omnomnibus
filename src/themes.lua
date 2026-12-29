@@ -21,7 +21,7 @@ return function(love, view, L, arts, Choose)
         for _, art in ipairs(arts) do
             Row({
                 text = art.title,
-                size = 15,
+                size = 12,
                 color = art == view.art and CHOSEN or TEXT,
                 run = function()
                     Choose(art)

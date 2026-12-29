@@ -139,12 +139,19 @@ return function(love, list, open, pack, theme)
         end, data)
     end
 
+    ---What a sound is called here.
+    ---@param sound number|string a sound kit of World of Warcraft, or a name in the list
+    ---@return number|string name a number when there is none here
+    function own.Named(sound)
+        return theme.kits[sound] or sound
+    end
+
     ---Plays one of the files of a sound.
     ---@param sound number|string a sound kit of World of Warcraft, or a name in the list
     ---@param volume number?
     ---@return table? source
     function art.Play(sound, volume)
-        sound = theme.kits[sound] or sound
+        sound = own.Named(sound)
         if own.Sound then sound = own.Sound(sound) end
         -- Not every sound of the addon has one here.
         if type(sound) ~= "string" then return end

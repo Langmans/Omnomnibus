@@ -18,7 +18,8 @@ Windows does not know this program and may say "Windows protected your PC". Then
   F11                 full screen
   Esc                 stop
 
-Do you have WoW: Forever, Diablo II: Resurrected, Age of Empires II: Definitive Edition, Duke Nukem 3D or Red Alert 2:
-Yuri's Revenge? Drag the folder of that game onto the window, and its voices, sounds and music are in here too.
+Do you have WoW: Forever, Diablo II: Resurrected, Age of Empires II: Definitive Edition, Duke Nukem 3D, Red Alert 2:
+Yuri's Revenge or Dungeon Keeper 2? Drag the folder of that game onto the window, and its voices, sounds and music are
+in here too.
 
 The best scores are kept in %APPDATA%\Murgulp.

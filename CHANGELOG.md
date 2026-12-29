@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0
+
+- A new theme, Dungeon Keeper 2: an imp in its own cellar, a heart that wakes the reaper, and a disco for who catches all four.
+  Painted, with lines of our own; with the game's own adviser, creatures and music when you drag its folder onto the window.
+- A new theme, Gorilla in the jungle: bananas, a barrel to throw, and a crocodile with a hat. All our own.
+- On Hard one in three of those who flee has a spell against you, once a level: a warrior and a rogue hunt on,
+  a hunter cannot be touched, and a mage is a block of ice where nobody passes. An orange ring shows who does. In the theme World
+  of Warcraft it is the icon and the sound of that spell: drag the folder of the game onto the window once more for it.
+- In the theme World of Warcraft, whoever catches you may cry for you too, not meaning it.
+- Murgulp has an icon of its own.
+
 ## 0.7.0
 
 - A new theme, Duke Nukem 3D: aliens in the city, a club, and a hero who swears about all of it. Painted, with lines of our own;

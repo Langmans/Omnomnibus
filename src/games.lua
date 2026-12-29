@@ -46,6 +46,14 @@ local games = {
         folder = "ra2",
         module = "src.yuri",
     },
+    {
+        title = "Dungeon Keeper 2",
+        program = "DKII.EXE",
+        manifest = "../../appmanifest_2616460.acf",
+        list = "dk2.txt",
+        folder = "dk2",
+        module = "src.keeper",
+    },
 }
 
 ---The lines of such a list: what kind of thing, its name, and its files.

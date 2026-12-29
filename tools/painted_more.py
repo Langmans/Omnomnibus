@@ -1,4 +1,4 @@
-"""Makes painted/duke, painted/robot and painted/yuri, as painted.py does painted/diablo2.
+"""Makes painted/duke, robot, yuri, jungle, keeper and icon, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
     python tools/painted_more.py cut <folder> <theme>
@@ -8,6 +8,7 @@ The folder has a folder per theme. The heroes are nobody who exists, and no copi
 
 import pathlib
 import random
+import struct
 import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -26,6 +27,8 @@ FLAT = (
 ACTION = "A painted game portrait in the style of a poster of an action film of the nineties, bold brush strokes: "
 STEEL = "A painted game portrait of a dark future at night, oil paint, cold blue rim light: "
 WAR = "A painted game portrait in the style of a bold propaganda poster of the cold war, strong light: "
+WILD = "A painted game portrait in the style of a bright adventure cartoon, bold brush strokes, warm sunlight: "
+DEEP = "A painted game portrait in the style of dark humorous fantasy, oil paint, light of torches: "
 
 THEMES = {
     "duke": {
@@ -115,8 +118,62 @@ THEMES = {
         "base-wall": FLAT[0] + "rows of sandbags, stacked neatly, olive and beige." + FLAT[1],
         "base-floor": FLAT[0] + "short dry green grass with patches of brown earth and tracks of caterpillars." + FLAT[1],
     },
+    "jungle": {
+        "hero": WILD
+        + "a strong friendly gorilla with a broad grin, thick dark brown fur, a headband of green leaves and a necklace of "
+        "small white shells." + FACE + "dark green.",
+        "crocodile": WILD
+        + "a burly crocodile bandit with an iron cap, one broken tooth and a leather strap with spikes." + FACE + "dark red.",
+        "cobra": WILD + "a sly cobra with its hood spread wide, a black eye patch and its tongue out." + FACE + "dark ochre.",
+        "wasp": WILD + "a giant angry wasp with big shiny eyes, yellow and black stripes and a leather flying cap." + FACE + "dark olive green.",
+        "vulture": WILD
+        + "a vulture witch doctor with a bald pink neck, a crown of blue feathers and a string of small bones." + FACE + "dark blue.",
+        "boar": WILD + "a furious wild boar with big curved tusks and war paint." + FACE + "dark red.",
+        "piranha": WILD + "a piranha with a huge jaw full of sharp teeth and yellow eyes." + FACE + "dark ochre.",
+        "chameleon": WILD + "a chameleon hunter with a crest, two round eyes that look different ways and a hat of leaves." + FACE + "dark green.",
+        "octopus": WILD + "a wise purple octopus with a golden ring in one arm, arms curling around its head." + FACE + "dark blue.",
+        "banana": "A bright painting of one single ripe yellow banana, curved, with a thick dark outline." + THING,
+        "barrel": "A bright painting of one wooden barrel with golden hoops, light shining out between its planks." + THING,
+        "forest-wall": FLAT[0] + "dense big green jungle leaves and ferns, layered, a few small red flowers." + FLAT[1],
+        "forest-floor": FLAT[0] + "trodden brown earth of a forest path with small stones, roots and moss." + FLAT[1],
+        "mine-wall": FLAT[0] + "brown cave rock held by rough wooden beams, with a few blue crystals." + FLAT[1],
+        "mine-floor": FLAT[0] + "old wooden planks of a mine, dark, worn, with nails and gaps." + FLAT[1],
+    },
+    "keeper": {
+        "hero": DEEP
+        + "a small cheeky imp, a goblin like miner with big pointed ears, grey green skin, yellow eyes, a wide toothy grin "
+        "and a pickaxe over the shoulder." + FACE + "dark brown.",
+        "reaper": DEEP
+        + "a huge red demon with long curved black horns, burning yellow eyes, a grin full of teeth and a big scythe over "
+        "the shoulder." + FACE + "very dark red.",
+        "knight": DEEP + "a proud knight in shining plate armour with a closed helmet and a white plume." + FACE + "dark red.",
+        "guard": DEEP + "a royal guard with a tall round helmet, a halberd, a blue tabard and a stern moustache." + FACE + "dark red.",
+        "thief": DEEP + "a sneaky thief with a brown hood, a mask over his eyes, a stubble and a crooked smile." + FACE + "dark ochre.",
+        "dwarf": DEEP + "a stout dwarf miner with a huge red beard and an iron helmet with a candle on it." + FACE + "dark ochre.",
+        "archer": DEEP + "an elven archer, a woman with long blond hair, pointed ears, a green cloak and a bow." + FACE + "dark green.",
+        "wizard": DEEP + "an old wizard with a long white beard, a tall blue pointed hat with stars and round glasses." + FACE + "dark blue.",
+        "monk": DEEP + "a bald cheerful monk with a brown habit, a big belly and a glowing wooden staff." + FACE + "dark blue.",
+        "bile": DEEP + "a very fat pink demon with small horns, tiny eyes and a big mouth that burps." + FACE + "dark red.",
+        "goblin": DEEP + "a mean green goblin warrior with a spiked helmet and one big tooth." + FACE + "dark ochre.",
+        "skeleton": DEEP + "a skeleton warrior, a grinning skull with a dented iron helmet and glowing green eyes." + FACE + "dark green.",
+        "warlock": DEEP + "a sinister warlock with a dark red robe with a high collar, a black goatee and a burning book." + FACE + "dark blue.",
+        "gold": "An oil painting of one single big round thick gold coin with a grinning skull on it, seen straight from the front, only this one coin." + THING,
+        "heart": "An oil painting of a glowing red heart shaped crystal held in claws of dark stone, light shining out of it." + THING,
+        "rock-wall": FLAT[0] + "dark brown earth and rock with bright veins and nuggets of gold." + FLAT[1],
+        "rock-floor": FLAT[0] + "old square stone tiles of a dungeon, dark grey, worn, with small cracks." + FLAT[1],
+        "fort-wall": FLAT[0] + "a wall of big dark stone blocks with iron bands and rivets, faint red light in the seams." + FLAT[1],
+        "fort-floor": FLAT[0] + "cracked black rock with thin glowing orange lava in the cracks." + FLAT[1],
+    },
+    "icon": {
+        "murloc": "A bright clear painting for the icon of a computer game: the head of a cheerful murloc, a green blue fish man with "
+        "a big open mouth, round yellow eyes and a tall orange fin on its head, seen half from the side, thick dark outline, "
+        "in a round golden bubble. The background is plain black, empty, and reaches all edges. Bold clear shapes that read well when very small. No letters.",
+    },
 }
 # The middle of what is shown and how much around it, of 256; the rest is shown whole.
+# Without what is behind them.
+LOOSE = ("banana",)
+ICON_SIZES, ICON_SHOWN = (16, 32, 48, 64, 128, 256), 0.945
 CUT = {
     ("duke", "hero"): (128, 96, 190),
     ("duke", "pig"): (128, 112, 206),
@@ -151,6 +208,31 @@ CUT = {
     ("yuri", "squid"): (130, 124, 226),
     ("yuri", "ore"): (128, 130, 226),
     ("yuri", "brain"): (128, 128, 250),
+    ("jungle", "hero"): (128, 112, 216),
+    ("jungle", "crocodile"): (142, 96, 200),
+    ("jungle", "cobra"): (134, 84, 150),
+    ("jungle", "wasp"): (120, 96, 190),
+    ("jungle", "vulture"): (136, 104, 206),
+    ("jungle", "boar"): (134, 116, 214),
+    ("jungle", "piranha"): (142, 118, 206),
+    ("jungle", "chameleon"): (136, 100, 192),
+    ("jungle", "octopus"): (128, 98, 196),
+    ("jungle", "barrel"): (128, 126, 240),
+    ("keeper", "gold"): (131, 128, 232),
+    ("keeper", "heart"): (128, 128, 244),
+    ("keeper", "hero"): (142, 122, 196),
+    ("keeper", "reaper"): (142, 90, 180),
+    ("keeper", "knight"): (138, 84, 164),
+    ("keeper", "guard"): (136, 84, 164),
+    ("keeper", "thief"): (128, 96, 168),
+    ("keeper", "dwarf"): (142, 104, 200),
+    ("keeper", "archer"): (128, 96, 176),
+    ("keeper", "wizard"): (134, 100, 194),
+    ("keeper", "monk"): (134, 80, 140),
+    ("keeper", "bile"): (128, 96, 186),
+    ("keeper", "goblin"): (138, 100, 180),
+    ("keeper", "skeleton"): (142, 100, 180),
+    ("keeper", "warlock"): (134, 78, 152),
 }
 
 
@@ -186,6 +268,28 @@ def loose(image, file):
     image.resize((image.width // 2, image.height // 2), Image.LANCZOS).save(file, optimize=True)
 
 
+def icon(image):
+    """That of the window, and the one for the program: in the sizes LÖVE's has, not squeezed, so tools/build.py can put
+    each in the place of LÖVE's. https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)"""
+    middle, half = (image.width // 2, image.height // 2), round(image.width * ICON_SHOWN / 2)
+    image = image.crop((middle[0] - half, middle[1] - half, middle[0] + half, middle[1] + half))
+    large = image.resize((1024, 1024), Image.LANCZOS).convert("RGBA")
+    mask = Image.new("L", large.size)
+    ImageDraw.Draw(mask).ellipse((4, 4, 1019, 1019), fill=255)
+    large.putalpha(mask)
+    large.resize((128, 128), Image.LANCZOS).save("painted/icon.png", optimize=True)
+    heads, pictures, at = b"", b"", 6 + 16 * len(ICON_SIZES)
+    for size in ICON_SIZES:
+        small = large.resize((size, size), Image.LANCZOS).transpose(Image.FLIP_TOP_BOTTOM)
+        colours = small.tobytes("raw", "BGRA")
+        # Behind the colours, a bit per dot for old programs: all of it is to be drawn.
+        bits = bytes((size + 31) // 32 * 4 * size)
+        data = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, len(colours), 0, 0, 0, 0) + colours + bits
+        heads += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), at + len(pictures))
+        pictures += data
+    pathlib.Path("tools/murgulp.ico").write_bytes(struct.pack("<HHH", 0, 1, len(ICON_SIZES)) + heads + pictures)
+
+
 def is_stone(name):
     return name.endswith(("-wall", "-floor"))
 
@@ -202,12 +306,15 @@ def main():
             {name: (1, text) for name, text in words.items() if is_stone(name)},
         )
         return
+    if theme == "icon":
+        icon(opened(folder, "murloc"))
+        return
     out = pathlib.Path("painted") / theme
     out.mkdir(parents=True, exist_ok=True)
     for name in words:
         if is_stone(name):
             tile(opened(folder, name), out / f"{name}.jpg")
-        elif name.startswith("dancer"):
+        elif name.startswith("dancer") or name in LOOSE:
             loose(opened(folder, name), out / f"{name}.png")
         else:
             round_(part(opened(folder, name), CUT.get((theme, name), (128, 128, 256))), out / f"{name}.png")

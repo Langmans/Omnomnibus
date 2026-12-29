@@ -18,6 +18,9 @@ local REPEAT, FLOOR = 5, 0.32
 -- A step is heard every so many cells. Both are under the voices.
 local STEP_CELLS, STEP_VOLUME, MUSIC_VOLUME = 3, 0.35, 0.3
 
+-- How much is seen of a rogue that is vanished.
+local VANISHED = 0.3
+
 ---@param Addon table the addon's namespace
 ---@param love table
 ---@return table view
@@ -399,6 +402,15 @@ return function(Addon, love)
                 name, color = state, blink and "warning" or state
                 -- With an art that converts them, they keep their face in another colour.
                 image = Icon(view.art.converts and "converted-" .. face or state)
+            elseif state == "escape" then
+                -- Only the game itself has icons for their spells; a pack's figures have no ring else.
+                color = state
+                alpha = hunter.kind.key == "rogue" and VANISHED or 1
+                image = Icon(hunter.kind.key .. "Escape") or image
+                if view.art.own then
+                    local x, y = game:Where(hunter)
+                    Disc(x, y, Window.RING_SIZE * 1.15, color, 0.6 * alpha)
+                end
             end
             Figure(game, hunter, color, image, 1, alpha)
             DrawBadges(game, hunter, name, face, alpha)
