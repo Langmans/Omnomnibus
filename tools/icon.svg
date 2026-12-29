@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The hungry bus of Omnomnibus. tools/icon.py makes the icons of it. -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c50"/><stop offset="1" stop-color="#050a20"/></linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a45"/><stop offset="1" stop-color="#c81e2c"/></linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="126" fill="url(#night)"/>
+  <g fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 92V64H50"/><path d="M62 38H104V24"/><path d="M152 24V38H194"/><path d="M206 64H234V92"/>
+    <path d="M16 150H30V186"/><path d="M240 150H226V186"/>
+  </g>
+  <g stroke="#1b0a12" stroke-width="7" stroke-linejoin="round">
+    <rect x="62" y="196" width="30" height="36" rx="9" fill="#39404f"/>
+    <rect x="164" y="196" width="30" height="36" rx="9" fill="#39404f"/>
+    <rect x="31" y="112" width="20" height="36" rx="9" fill="#ffc83d"/>
+    <rect x="205" y="112" width="20" height="36" rx="9" fill="#ffc83d"/>
+    <path d="M48 104C48 66 76 54 128 54S208 66 208 104V192Q208 212 188 212H68Q48 212 48 192Z" fill="url(#paint)"/>
+    <circle cx="96" cy="82" r="29" fill="#fff"/>
+    <circle cx="160" cy="82" r="29" fill="#fff"/>
+    <path d="M66 124H190Q196 124 195 131C192 172 168 196 128 196S64 172 61 131Q60 124 66 124Z" fill="#4a0a1c"/>
+  </g>
+  <circle cx="102" cy="88" r="14" fill="#111522"/><circle cx="154" cy="88" r="14" fill="#111522"/>
+  <circle cx="107" cy="82" r="5" fill="#fff"/><circle cx="159" cy="82" r="5" fill="#fff"/>
+  <path d="M70 128H186L177 147L167 131L157 147L147 131L138 147L128 131L118 147L109 131L99 147L89 131L79 147Z" fill="#fff"/>
+  <path d="M94 184Q128 160 162 184Q148 192 128 192T94 184Z" fill="#f0607a"/>
+  <circle cx="128" cy="166" r="17" fill="#ffd23d" stroke="#8a5200" stroke-width="5"/>
+  <circle cx="123" cy="160" r="4" fill="#fff6c8"/>
+</svg>
