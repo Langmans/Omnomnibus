@@ -8,7 +8,7 @@ Starten: dubbelklik op Murgulp.exe. Laat hem in deze map staan, met de bestanden
 Windows kent dit programma niet en zegt misschien "Windows heeft uw pc beschermd". Kies dan "Meer
 informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Murgulp-Desktop
 
-  Pijltjes of W A S D   zwemmen
+  Pijltjes of W A S D   bewegen
   P                     pauze
   1 2 3                 een nieuw spel op makkelijk, normaal of moeilijk
   T                     het thema, en wie het heeft gemaakt

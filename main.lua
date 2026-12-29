@@ -71,7 +71,8 @@ local themes = require("src.themes")(love, view, Addon.L, arts, function(chosen)
     Addon.db.profile.theme = chosen.name
     view:SetArt(chosen)
 end)
-themes.hasGame = hasGame
+-- What was taken for an older version can lack an icon of this one; then the window asks for the folder again.
+themes.hasGame = hasGame and art.Icon("big") ~= nil
 
 local welcome = require("src.welcome")(love, view, Addon.L, language, function()
     return themes.hasGame

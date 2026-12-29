@@ -8,7 +8,7 @@ Start: double-click Murgulp.exe. Keep it in this folder, with the files next to 
 Windows does not know this program and may say "Windows protected your PC". Then choose "More info" and
 "Run anyway". The source: https://github.com/Langmans/Murgulp-Desktop
 
-  Arrows or W A S D   swim
+  Arrows or W A S D   move
   P                   pause
   1 2 3               a new game on Easy, Normal or Hard
   T                   the theme, and who made it

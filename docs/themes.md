@@ -1,6 +1,6 @@
 # Themes
 
-**T** opens the list. Up and down choose, and the board behind it shows the theme at once; Enter swims on. Below
+**T** opens the list. Up and down choose, and the board behind it shows the theme at once; Enter plays on. Below
 the list is who made it, with links that open in your browser.
 
 ![Choosing a theme](choosing.jpg)

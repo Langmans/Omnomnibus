@@ -124,11 +124,31 @@ return function(Addon, love)
         if size == 1 then Disc(x + Maze.DX[actor.dir] * 0.22, y + Maze.DY[actor.dir] * 0.22, 0.25, "background") end
     end
 
+    ---Who a hunter is, small at its top right and left, as the addon has it. A pack's figures say it themselves.
+    ---@param name string the icon it has now
+    ---@param face string the one it has when it hunts
+    local function DrawBadges(game, hunter, name, face, alpha)
+        if view.art.own then return end
+        local x, y = game:Where(hunter)
+        y = y - Window.BADGE_AWAY
+        local function Badge(badge, side)
+            local image = Icon(badge, alpha < 1)
+            if not image then return end
+            Disc(x + side * Window.BADGE_AWAY, y, Window.BADGE_RING, hunter.kind.key, alpha)
+            DrawIcon(image, x + side * Window.BADGE_AWAY, y, Window.BADGE_SIZE, alpha)
+        end
+        local class, race = Window.Badges(hunter, name, face)
+        Badge(class, 1)
+        Badge(race, -1)
+    end
+
     ---A hunter's face, or else the icon of its class.
     local function Face(hunter, grey)
         local wantsFace = Addon.db.profile.look == "races" or not Addon.Voices.hasClasses
         local face = wantsFace and Addon.Voices.faces[hunter.number] or nil
-        return Icon(face, grey) or Icon(hunter.kind.key, grey)
+        local image = Icon(face, grey)
+        if image then return image, face end
+        return Icon(hunter.kind.key, grey), hunter.kind.key
     end
 
     ---@param shown boolean
@@ -166,7 +186,7 @@ return function(Addon, love)
         end
     end
 
-    ---The murloc's feet, while it swims.
+    ---The murloc's feet, while it moves.
     function view:Walk(game)
         if game.player.cell == self.cell then return end
         self.cell, self.cells = game.player.cell, (self.cells or 0) + 1
@@ -344,13 +364,15 @@ return function(Addon, love)
         Figure(game, player, "murloc", murloc, size, 1, murlocLooksLeft)
         for _, hunter in ipairs(game.hunters) do
             local state = hunter.machine.name
+            local isSpirit = state == "spirit"
+            local alpha = isSpirit and 0.35 or 1
+            local image, face = Face(hunter, isSpirit)
+            local name, color = face, isSpirit and state or hunter.kind.key
             if state == "fleeing" then
-                Figure(game, hunter, blink and "warning" or state, Icon(state), 1)
-            elseif state == "spirit" then
-                Figure(game, hunter, state, Face(hunter, true), 1, 0.35)
-            else
-                Figure(game, hunter, hunter.kind.key, Face(hunter), 1)
+                image, name, color = Icon(state), state, blink and "warning" or state
             end
+            Figure(game, hunter, color, image, 1, alpha)
+            DrawBadges(game, hunter, name, face, alpha)
         end
     end
 

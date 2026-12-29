@@ -19,7 +19,7 @@ Windows has been tried.
 
 | Key | |
 |---|---|
-| Arrows, W A S D | swim |
+| Arrows, W A S D | move |
 | P | pause; it also pauses when you go to another window |
 | 1 2 3 | a new game on Easy, Normal or Hard |
 | T | the [theme](docs/themes.md), and who made it |

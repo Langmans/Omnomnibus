@@ -4,6 +4,9 @@
 
 - The keys at the bottom look like keys, and only those that do something in the theme are there. Sound and music
   are faint when they are off.
+- In the theme World of Warcraft the icon of Divine Shield instead of a potion, and the icon of their class small beside
+  the adventurers; sheep on the run have their face too. Every level begins with the murloc's cry. Drag the folder of World of Warcraft onto the window once more
+  for the new icon.
 
 ## 0.3.0
 

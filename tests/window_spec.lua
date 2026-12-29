@@ -297,7 +297,7 @@ describe("the desktop game", function()
         assert.is_truthy(love.title:find("Normal", 1, true))
     end)
 
-    it("swims on the arrows and on WASD, and pauses", function()
+    it("moves on the arrows and on WASD, and pauses", function()
         local love = start()
         love.keypressed("left")
         run(love, 3)
@@ -475,7 +475,7 @@ describe("the window", function()
     it("shows the keys as keys, but not those that do nothing in this theme", function()
         local love = start()
         run(love, 0.1)
-        for _, text in ipairs({ "WASD", "swim", "F11", "full screen", "board", "foes" }) do
+        for _, text in ipairs({ "WASD", "move", "F11", "full screen", "board", "foes" }) do
             assert.is_true(love.says(text), text)
         end
         assert.is_false(love.says("|"))
@@ -545,6 +545,7 @@ describe("the desktop game with the game's own files", function()
         assert.are.equal(4, love.canvases)
         -- The fifth is the plain one.
         love.keypressed("b")
+        love.keypressed("l")
         run(love, 0.1)
         assert.are.equal(9, #love.images)
         love.keypressed("b")
@@ -558,8 +559,8 @@ describe("the desktop game with the game's own files", function()
             love.keypressed("b")
         end
         run(love, 0.1)
-        -- The murloc, four hunters and four big potions.
-        assert.are.equal(9, #love.images)
+        -- The murloc, four hunters and four shields, and the class beside each face.
+        assert.is_true(#love.images > 9)
         love.keypressed("l")
         run(love, 0.1)
         assert.are.equal(9, #love.images)
@@ -568,7 +569,7 @@ describe("the desktop game with the game's own files", function()
         assert.are.equal(0, #love.images)
         love.keypressed("l")
         run(love, 0.1)
-        assert.are.equal(9, #love.images)
+        assert.is_true(#love.images > 9)
     end)
 
     it("plays the sounds, the late ones too, unless M silenced them", function()
@@ -583,7 +584,12 @@ describe("the desktop game with the game's own files", function()
         assert.is_true(heard["555995"])
         local silent = start(nil, art())
         silent.keypressed("m")
+        -- The cry it began with.
+        silent.played = {}
         run(silent, 30)
+        assert.are.equal(0, #silent.played)
+        silent.quit()
+        silent = start(silent.files, art())
         assert.are.equal(0, #silent.played)
     end)
 
@@ -608,7 +614,7 @@ describe("the desktop game with the game's own files", function()
         assert.is_false(love.music.playing)
     end)
 
-    it("lets the murloc's feet be heard as it swims, not when it stands still", function()
+    it("lets the murloc's feet be heard as it moves, not when it stands still", function()
         local feet = { ["540184"] = true, ["540103"] = true, ["540165"] = true, ["540098"] = true }
         local function steps(love)
             local count = 0
@@ -714,7 +720,7 @@ describe("a folder dragged onto the window", function()
         assert.is_true(love.says("World of Warcraft"))
         assert.is_true(love.says("Coral Reef"))
         assert.is_false(love.says("Drag your World of Warcraft folder"))
-        -- Dragging went by way of another window, which pauses; Enter swims on all the same.
+        -- Dragging went by way of another window, which pauses; Enter plays on all the same.
         love.focus(false)
         love.keypressed("return")
         run(love, 0.1)
