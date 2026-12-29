@@ -46,4 +46,14 @@ local function Kept(file)
     return (file:gsub("/", "-"))
 end
 
-return { list = games, Lines = Lines, Kept = Kept }
+---What is made of a file of the game: it can be cut short, or be of another kind after an update.
+---@param make function
+---@param data string?
+---@return any made nil when nothing can be made of it, or there is no file
+local function Try(make, data)
+    if not data then return end
+    local fine, made = pcall(make, data)
+    return fine and made or nil
+end
+
+return { list = games, Lines = Lines, Kept = Kept, Try = Try }

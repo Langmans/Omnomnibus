@@ -81,9 +81,10 @@ end
 ---@param read fun(path: string, offset: number?, size: number?): string? of a file in the game's folder
 ---@param list fun(path: string): string[] the names of the files in one of its folders
 ---@param inflate fun(data: string): string zlib
+---@param md5 fun(data: string): string of sixteen bytes
 ---@return (fun(ids: table<number|string, boolean>, found: fun(id: number|string, data: string)))? extract
 ---@return string? problem
-return function(product, read, list, inflate)
+return function(product, read, list, inflate, md5)
     local info = read(".build.info")
     local build = info and BuildInfo(info, product, "Build Key")
     local config = build and read(("Data/config/%s/%s/%s"):format(build:sub(1, 2), build:sub(3, 4), build))
@@ -97,13 +98,18 @@ return function(product, read, list, inflate)
     end
 
     ---@param data string in blocks, each plain or compressed
-    ---@return string? data nil when a block is encrypted
-    local function Unpack(data)
+    ---@param short string how its key begins: the checksum of all of it when it is a single block
+    ---@return string? data nil when a block is encrypted, or is not what its checksum says
+    local function Unpack(data, short)
         if data:sub(1, 4) ~= "BLTE" then return end
         local header = Big(data, 5, 4)
+        if header == 0 and md5(data):sub(1, #short) ~= short then return end
         local parts, at = {}, math.max(header, 8) + 1
         for i = 1, header > 0 and Big(data, 10, 3) or 1 do
             local size = header > 0 and Big(data, 13 + (i - 1) * 24, 4) or #data - 8
+            if header > 0 and md5(data:sub(at, at + size - 1)) ~= data:sub(21 + (i - 1) * 24, 36 + (i - 1) * 24) then
+                return
+            end
             local kind, body = data:sub(at, at), data:sub(at + 1, at + size - 1)
             if kind == "N" then
                 parts[i] = body
@@ -134,7 +140,7 @@ return function(product, read, list, inflate)
         -- Ten bits for which data file, thirty for where in it.
         local place, size = Big(index, at + 9, 5), Little(index, at + 14)
         local data = read(("Data/data/data.%03d"):format(math.floor(place / 2 ^ 30)), place % 2 ^ 30, size)
-        return data and Unpack(data:sub(STORED_HEADER + 1))
+        return data and Unpack(data:sub(STORED_HEADER + 1), short)
     end
 
     local encoding = Stored(Bytes(config:match("\nencoding = %x+ (%x+)")))

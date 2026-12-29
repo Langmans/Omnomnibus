@@ -5,6 +5,7 @@
 
 local games = require("src.games")
 
+local Try = games.Try
 local PAINTED = "painted/diablo2/"
 -- What the addon's Voices calls a sound, by its kit there, and what it is here.
 local SOUNDS = {
@@ -174,12 +175,14 @@ return function(love, list, open, Addon, pack)
     ---@return table? image nil when it is not there
     local function Picture(name, part, turn)
         if images[name] == nil then
-            local data = open(pictures[name])
             images[name] = false
-            if data and data:sub(1, 4) == "SpA1" then
-                local width, height = Little(data, 9), Little(data, 13)
+            local width, height
+            local whole = Try(function(data)
+                width, height = Little(data, 9), Little(data, 13)
                 local colours = data:sub(SPRITE_HEADER + 1, SPRITE_HEADER + width * height * 4)
-                local whole = g.newImage(love.image.newImageData(width, height, "rgba8", colours))
+                return g.newImage(love.image.newImageData(width, height, "rgba8", colours))
+            end, open(pictures[name]))
+            if whole then
                 local size = math.ceil(
                     math.max(
                         part.width * math.cos(turn) + part.height * math.sin(turn),
@@ -246,18 +249,28 @@ return function(love, list, open, Addon, pack)
         if not board then return end
         if board == "sanctuary" then
             local file = boards[board][part]
-            local data = not images[file] and open(file)
-            if data then
-                local dds = love.filesystem.newFileData(Dds(data), "stone.dds")
-                images[file] = g.newImage(love.image.newCompressedData(dds))
+            if images[file] == nil then
+                images[file] = Try(function(data)
+                    local dds = love.filesystem.newFileData(Dds(data), "stone.dds")
+                    return g.newImage(love.image.newCompressedData(dds))
+                end, open(file)) or false
                 -- It was made for walls with corners: mirrored, its edges meet.
-                images[file]:setWrap("mirroredrepeat", "mirroredrepeat")
+                if images[file] then images[file]:setWrap("mirroredrepeat", "mirroredrepeat") end
             end
             if images[file] then return images[file], part == 1 and WALL_LIGHT or FLOOR_LIGHT end
             board = "church"
         end
         local stone = Painted(("%s-%s.jpg"):format(board, part == 1 and "wall" or "floor"), "repeat")
         return stone, board == "field" and part == 2 and GRASS_LIGHT or 1
+    end
+
+    ---@param file string
+    ---@param kind string "static" for a short one, "stream" for music
+    ---@return table? source
+    local function Sound(file, kind)
+        return Try(function(data)
+            return love.audio.newSource(love.filesystem.newFileData(data, "sound.flac"), kind)
+        end, open(file))
     end
 
     ---Plays one of the files of a sound.
@@ -268,11 +281,7 @@ return function(love, list, open, Addon, pack)
         local files = sounds[SOUNDS[sound] or sound]
         local file = files and files[math.random(#files)]
         if not file then return end
-        if sources[file] == nil then
-            local data = open(file)
-            sources[file] = data and love.audio.newSource(love.filesystem.newFileData(data, "sound.flac"), "static")
-                or false
-        end
+        if sources[file] == nil then sources[file] = Sound(file, "static") or false end
         local source = sources[file]
         if not source then
             local event = STAND_IN[SOUNDS[sound] or sound] or tostring(sound):find("-death$") and "slay"
@@ -296,9 +305,7 @@ return function(love, list, open, Addon, pack)
         -- The one that was played last waits at the end of the list.
         local file = table.remove(tracks, math.random(#tracks - 1))
         tracks[#tracks + 1] = file
-        local data = open(file)
-        if not data then return pack and pack.Music() end
-        return love.audio.newSource(love.filesystem.newFileData(data, "music.flac"), "stream")
+        return Sound(file, "stream") or pack and pack.Music()
     end
 
     -- The surprises. The leg makes you the king as long as it works; who catches all four with one is told a

@@ -51,13 +51,18 @@ local function Names()
     return header .. names .. files .. keys
 end
 
+-- What the checksum of each stored thing is; a real one takes more than this needs.
+local sums
+
 ---@param rootVersion number? without it, a game with names
 ---@return table<string, string> files
 local function Install(rootVersion)
     local data, index, pages = "", "", {}
+    sums = { Nfi = hash(1), Zev = hash(2) }
     ---Stores a content under the number: its hash and its key are alike.
     local function store(n, blte)
         local stored = ("h"):rep(30) .. blte
+        sums[blte] = hash(n)
         index = index .. hash(n):sub(1, 9) .. big(#data, 5) .. little(#stored)
         data = data .. stored
         pages[#pages + 1] = "\1" .. big(0, 5) .. hash(n) .. hash(n)
@@ -69,7 +74,7 @@ local function Install(rootVersion)
     store(3, plain("three"))
     -- Two parts, the second compressed: here that is backwards.
     local chunks = "BLTE" .. big(12 + 48, 4) .. "\15" .. big(2, 3)
-    chunks = chunks .. big(3, 4) .. big(2, 4) .. hash(0) .. big(3, 4) .. big(2, 4) .. hash(0) .. "Nfi" .. "Zev"
+    chunks = chunks .. big(3, 4) .. big(2, 4) .. hash(1) .. big(3, 4) .. big(2, 4) .. hash(2) .. "Nfi" .. "Zev"
     store(5, chunks)
     store(6, "BLTE" .. big(0, 4) .. "Esecret")
     store(9, plain("other language"))
@@ -123,16 +128,24 @@ local function Install(rootVersion)
 end
 
 local function open(files, product)
-    return require("src.casc")(product or "wowf", function(path, offset, size)
-        local text = files[path]
-        return text and offset and text:sub(offset + 1, offset + size) or text
-    end, function(folder)
-        local names = {}
-        for path in pairs(files) do
-            names[#names + 1] = path:match("^" .. folder .. "/(.+)$")
+    return require("src.casc")(
+        product or "wowf",
+        function(path, offset, size)
+            local text = files[path]
+            return text and offset and text:sub(offset + 1, offset + size) or text
+        end,
+        function(folder)
+            local names = {}
+            for path in pairs(files) do
+                names[#names + 1] = path:match("^" .. folder .. "/(.+)$")
+            end
+            return names
+        end,
+        string.reverse,
+        function(data)
+            return sums[data] or hash(255)
         end
-        return names
-    end, string.reverse)
+    )
 end
 
 describe("an installed game", function()
@@ -156,6 +169,17 @@ describe("an installed game", function()
         open(Install(), "")({ ["data/a.flac"] = true }, function(name)
             assert.are.equal("data/a.flac", name)
         end)
+    end)
+
+    it("leaves out what is not what its checksum says", function()
+        for text, name in pairs({ three = 100, Zev = 103 }) do
+            local files, found = Install(2), {}
+            files["Data/data/data.000"] = files["Data/data/data.000"]:gsub(text, ("?"):rep(#text))
+            open(files)({ [100] = true, [103] = true }, function(id)
+                found[id] = true
+            end)
+            assert.are.same({ [name == 100 and 103 or 100] = true }, found)
+        end
     end)
 
     it("says so when it has neither numbers nor names", function()

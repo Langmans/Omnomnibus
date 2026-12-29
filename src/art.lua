@@ -2,6 +2,7 @@
 -- which file it is, is in files.txt.
 
 local Read = require("src.blp")
+local Try = require("src.games").Try
 
 -- The icons are cut round, without their own border, this many pixels wide.
 local SIZE, INSET = 128, 0.08
@@ -100,8 +101,7 @@ return function(love, list, open)
         local key = name .. (grey and "-" or "")
         if images[key] == nil then
             local numbers = icons[name]
-            local data = numbers and open(numbers[1])
-            local picture = data and Read(data)
+            local picture = numbers and Try(Read, open(numbers[1]))
             local left, top = tonumber(numbers[2]) or 0, tonumber(numbers[3]) or 0
             local size = tonumber(numbers[4]) or picture and picture.width
             local fits = picture and left + size <= picture.width and top + size <= picture.height
@@ -118,8 +118,7 @@ return function(love, list, open)
         local id = boards[name] and boards[name][part]
         if not id then return end
         if images[id] == nil then
-            local data = open(id)
-            local picture = data and Read(data)
+            local picture = Try(Read, open(id))
             images[id] = false
             if picture then
                 local pixels = love.image.newImageData(picture.width, picture.height)
@@ -137,6 +136,16 @@ return function(love, list, open)
         return images[id] or nil
     end
 
+    ---@param id string
+    ---@param ending string of the kind of file it is
+    ---@param kind string "static" for a short one, "stream" for music
+    ---@return table? source
+    local function Sound(id, ending, kind)
+        return Try(function(data)
+            return love.audio.newSource(love.filesystem.newFileData(data, id .. ending), kind)
+        end, open(id))
+    end
+
     ---Plays one of the files of a sound kit.
     ---@param kit number
     ---@param volume number?
@@ -144,11 +153,7 @@ return function(love, list, open)
         local numbers = sounds[kit]
         local id = numbers and numbers[math.random(#numbers)]
         if not id then return end
-        if sources[id] == nil then
-            local data = open(id)
-            sources[id] = data and love.audio.newSource(love.filesystem.newFileData(data, id .. ".ogg"), "static")
-                or false
-        end
+        if sources[id] == nil then sources[id] = Sound(id, ".ogg", "static") or false end
         if not sources[id] then return end
         sources[id]:stop()
         sources[id]:setVolume(volume or 1)
@@ -168,8 +173,7 @@ return function(love, list, open)
         -- The one that was played last waits at the end of the list.
         local id = table.remove(tracks, math.random(#tracks - 1))
         tracks[#tracks + 1] = id
-        local data = open(id)
-        return data and love.audio.newSource(love.filesystem.newFileData(data, id .. ".mp3"), "stream")
+        return Sound(id, ".mp3", "stream")
     end
 
     return art

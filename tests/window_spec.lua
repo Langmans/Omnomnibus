@@ -133,11 +133,13 @@ local function FakeLove(files)
             return data
         end,
         newCompressedData = function(data)
+            if data:find("rubbish", 1, true) then error("not a picture") end
             return { data = data }
         end,
     }
     love.audio = {
         newSource = function(data, kind)
+            if data == "rubbish" then error("not a sound") end
             local source = { data = data, playing = false }
             function source.stop()
                 source.playing = false
@@ -677,6 +679,17 @@ describe("the desktop game with the game's own files", function()
         )
     end)
 
+    it("does without sounds and music that are damaged", function()
+        local files = art()
+        for name, data in pairs(files) do
+            if data ~= PLAIN then files[name] = "rubbish" end
+        end
+        local love = start(nil, files)
+        run(love, 5)
+        assert.are.equal(0, #love.played)
+        assert.is_nil(love.music)
+    end)
+
     it("has creatures for adventurers after F, at once", function()
         local love = start(nil, art())
         love.keypressed("l")
@@ -1032,6 +1045,28 @@ describe("the theme Diablo II", function()
             if drew(love, name) then heroes = heroes + 1 end
         end
         assert.are.equal(4, heroes)
+    end)
+
+    it("does without a file that is damaged", function()
+        local files = taken("board stranglethorn")
+        for name in pairs(files) do
+            if name:find("^diablo2/") then files[name] = "rubbish" end
+        end
+        files["packs/dungeoncrawl/level.wav"] = "borrowed"
+        files["packs/dungeoncrawl/music.ogg"] = "tune"
+        local love = start(files)
+        run(love, 0.1)
+        assert.are.same({ "borrowed" }, love.played)
+        assert.are.equal("tune", love.music.data)
+        assert.is_true(drew(love, "coin.png"))
+        -- Cut short in its header, in the pixels, or of another kind.
+        local stone = "diablo2/data-hd-env-texture-act4-diab-act4_diab_walls_c_alb.texture"
+        local sprite = "diablo2/data-hd-global-ui-items-misc-gold-gold.sprite"
+        for _, data in ipairs({ "<DE(", "<DE(" .. ("\0"):rep(30), "SpA1", "SpA1" .. ("\5"):rep(40) }) do
+            files = taken("board stranglethorn")
+            files[stone], files[sprite] = data, data
+            run(start(files), 0.1)
+        end
     end)
 
     it("has the four who guard the sanctuary after F, with their own voices", function()

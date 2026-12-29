@@ -23,9 +23,13 @@ return function(love, game, wanted, folder, List, Save)
         return love.data.decompress("string", "zlib", data)
     end
 
+    local function Md5(data)
+        return love.data.hash("md5", data)
+    end
+
     local extract, problem
     for _, product in ipairs(game.products) do
-        extract, problem = require("src.casc")(product, Read, List, Inflate)
+        extract, problem = require("src.casc")(product, Read, List, Inflate, Md5)
         if extract then break end
     end
     if not extract then return nil, problem end

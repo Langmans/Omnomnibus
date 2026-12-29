@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- What is taken out of World of Warcraft or Diablo II is checked by the checksums of those games, and what is damaged is
+  left out.
+- A damaged file no longer stops the game. In Diablo II what is painted, or a sound of Dungeon Crawl, takes its place.
+
 ## 0.5.0
 
 - A theme Diablo II, painted for this game: you are a cow in a gothic church, and eight heroes hunt you, or with F those
