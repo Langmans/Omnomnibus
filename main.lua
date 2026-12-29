@@ -24,23 +24,28 @@ for key in ("wasdp"):gmatch(".") do
     KEYS[key] = key:upper()
 end
 
----A file that fetch/ put there.
+-- Where the files of World of Warcraft are that were taken from a folder dragged onto the window.
+local TAKEN = "art"
+
+---A file of World of Warcraft: fetch/ put it in .art, or it was taken by the game itself.
 ---@param id string
 ---@return string?
 local function Open(id)
     local file = io.open(".art/" .. id, "rb")
-    if not file then return end
+    if not file then return (love.filesystem.read(TAKEN .. "/" .. id)) end
     local data = file:read("*a")
     file:close()
     return data
 end
 
-local art = require("src.art")(love, love.filesystem.read("files.txt"), Open)
+local FILES = love.filesystem.read("files.txt")
+local art = require("src.art")(love, FILES, Open)
 local view = require("src.view")(Addon, love)
 
 -- Where the pictures and sounds can come from, the game's own files first when they are there.
 local arts = require("src.packs")(love)
-if art.Icon("murloc") then
+local hasGame = art.Icon("murloc") ~= nil
+if hasGame then
     table.insert(arts, 1, art)
 elseif #arts == 0 then
     art.title, art.credits = "Plain discs", {}
@@ -52,6 +57,34 @@ local themes = require("src.themes")(love, view, arts, function(chosen)
     Addon.db.profile.theme = chosen.name
     view:SetArt(chosen)
 end)
+themes.hasGame = hasGame
+
+---Takes what the game needs out of a folder that was dragged onto the window.
+---@param folder string
+local function Take(folder)
+    -- Only through a mount can LÖVE list a folder that is not its own.
+    local count = love.filesystem.mount(folder, "dropped")
+        and require("src.take")(love, FILES, folder, function(path)
+            return love.filesystem.getDirectoryItems("dropped/" .. path)
+        end, function(id, data)
+            love.filesystem.createDirectory(TAKEN)
+            love.filesystem.write(TAKEN .. "/" .. id, data)
+        end)
+    love.filesystem.unmount(folder)
+    local taken = require("src.art")(love, FILES, Open)
+    if not count or not taken.Icon("murloc") then
+        themes.message = "WoW: Forever was not found in that folder. It is the one called World of Warcraft."
+        return
+    end
+    -- In the place of the discs, or of what was taken before.
+    if arts[1] == art then table.remove(arts, 1) end
+    art = taken
+    table.insert(arts, 1, art)
+    themes.hasGame, themes.message = true, nil
+    themes.Choose(art)
+end
+-- The folder to take from, once the window has said so.
+local dropped
 
 local store = { name = Addon.NAME, bestScores = { easy = 0, normal = 0, hard = 0 }, records = {} }
 local controller
@@ -150,7 +183,18 @@ function love.load(words)
     end
 end
 
+---A folder was dragged onto the window.
+---@param folder string
+function love.directorydropped(folder)
+    dropped = { folder = folder }
+    themes.shown, themes.message = true, "One moment..."
+end
+
 function love.update(elapsed)
+    if dropped and dropped.said then
+        Take(dropped.folder)
+        dropped = nil
+    end
     if themes.shown then
         view:PlayMusic(Addon.db.profile.music)
     else
@@ -164,6 +208,7 @@ end
 function love.draw()
     view:Paint()
     if themes.shown then themes.Paint() end
+    if dropped then dropped.said = true end
 end
 
 function love.mousepressed(x, y)
@@ -174,6 +219,7 @@ function love.keypressed(key)
     local profile = Addon.db.profile
     if themes.shown then
         themes.Key(key)
+        if not themes.shown then controller.game.paused = false end
     elseif DIFFICULTY_KEYS[key] then
         controller:SetDifficulty(DIFFICULTY_KEYS[key])
         -- Here the keys are the game's already, so it need not wait.

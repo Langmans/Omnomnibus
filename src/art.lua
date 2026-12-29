@@ -71,7 +71,7 @@ return function(love, list, open)
             {
                 what = "Icons, stones, sounds and music",
                 by = "Blizzard Entertainment",
-                license = "from your own game, not to be shared",
+                license = "out of your own game",
                 link = "https://worldofwarcraft.blizzard.com",
             },
         },

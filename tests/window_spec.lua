@@ -129,6 +129,14 @@ local function FakeLove(files)
             return name == "files.txt" and FILES or love.files[name]
         end,
         load = loadfile,
+        createDirectory = function() end,
+        mount = function(path)
+            love.mounted = path
+            return true
+        end,
+        unmount = function()
+            love.mounted = nil
+        end,
         write = function(name, text)
             love.files[name] = text
             return true
@@ -497,6 +505,85 @@ describe("the desktop game with the game's own files", function()
         -- The board, three hunters and four big potions.
         assert.are.equal(8, #love.images)
         run(love, 30)
+    end)
+end)
+
+describe("a folder dragged onto the window", function()
+    local casc = package.loaded["src.casc"]
+    after_each(function()
+        package.loaded["src.casc"], package.loaded["src.take"] = casc, nil
+    end)
+
+    ---An installed game that has these files.
+    local function installed(files)
+        package.loaded["src.take"] = nil
+        package.loaded["src.casc"] = function(_, _, list)
+            if not files then return nil, "nothing there" end
+            list("Data/data")
+            return function(ids, found)
+                for id, data in pairs(files) do
+                    if ids[id] then found(id, data) end
+                end
+            end
+        end
+    end
+
+    local function drop(love)
+        love.directorydropped("D:\\Games\\World of Warcraft")
+        -- It says what it does before the window stands still for it.
+        love.texts = {}
+        love.draw()
+        assert.is_true(love.says("One moment"))
+        run(love, 0.1)
+    end
+
+    it("gives the theme World of Warcraft, which is there the next time too", function()
+        installed({ [134169] = PLAIN, [1] = "not asked for" })
+        local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        love.keypressed("t")
+        run(love, 0.1)
+        assert.is_true(love.says("drag its folder"))
+        drop(love)
+        assert.is_falsy(love.title:find("Coral Reef", 1, true))
+        assert.is_true(love.says("World of Warcraft"))
+        assert.is_true(love.says("Coral Reef"))
+        assert.is_false(love.says("drag its folder"))
+        -- Dragging went by way of another window, which pauses; Enter swims on all the same.
+        love.focus(false)
+        love.keypressed("return")
+        run(love, 0.1)
+        assert.is_false(love.says("Paused"))
+        assert.are.equal(PLAIN, love.files["art/134169"])
+        assert.is_nil(love.files["art/1"])
+        assert.is_nil(love.mounted)
+        drop(love)
+        local count = 0
+        for _, text in ipairs(love.texts) do
+            if text == "World of Warcraft" then count = count + 1 end
+        end
+        assert.are.equal(1, count)
+        love.quit()
+        assert.is_falsy(start(love.files).title:find("Coral Reef", 1, true))
+    end)
+
+    it("takes the place of the plain discs when there is no other theme", function()
+        installed({ [134169] = PLAIN })
+        local love = start()
+        drop(love)
+        assert.is_true(love.says("World of Warcraft"))
+        assert.is_false(love.says("Plain discs"))
+    end)
+
+    it("says so when it is another folder, and leaves the theme as it was", function()
+        installed(nil)
+        local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        drop(love)
+        assert.is_true(love.says("not found in that folder"))
+        assert.is_truthy(love.title:find("Coral Reef", 1, true))
+        love.keypressed("escape")
+        love.keypressed("t")
+        run(love, 0.1)
+        assert.is_true(love.says("drag its folder"))
     end)
 end)
 

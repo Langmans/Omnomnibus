@@ -35,7 +35,8 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 ## More
 
 - [Themes](docs/themes.md): the three that come along, with their makers, and how to make one of your own.
-- [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), out of your own installation.
+- [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
+  game: drag its folder onto the window.
 - [How it is made](docs/technical.md), from the source to a release.
 
 ## License

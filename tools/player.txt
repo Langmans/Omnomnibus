@@ -16,4 +16,7 @@ Windows does not know this program and may say "Windows protected your PC". Then
   M  N                sounds, music
   Esc                 stop
 
+Do you have WoW: Forever? Drag its folder World of Warcraft onto the window, and the game has its icons,
+sounds and music.
+
 The best scores are kept in %APPDATA%\Murgulp.

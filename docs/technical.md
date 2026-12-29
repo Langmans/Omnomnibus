@@ -9,7 +9,8 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/view.lua` | draws: the same interface as the addon's window ([UI/View.lua](https://github.com/Langmans/Murgulp/blob/main/UI/View.lua)) |
 | `src/packs.lua`, `src/themes.lua` | the themes, and the screen to choose one |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `fetch/`, `src/casc.lua` | take the files of `files.txt` out of the installed game |
+| `src/take.lua`, `src/casc.lua` | take the files of `files.txt` out of the installed game |
+| `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
 | `tools/build.py` | makes the program |
 

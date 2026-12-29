@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Drag the folder of World of Warcraft onto the window, and the game has its icons, stones, sounds and music.
+- Leaving the screen of themes also ends a pause.
+
 ## 0.1.0
 
 - The game of the addon Murgulp in a window of its own, with a program for Windows.
