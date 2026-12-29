@@ -11,12 +11,16 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/diablo.lua` | the theme Diablo II |
-| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt` |
-| `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of the installed game |
+| `src/diablo.lua`, `src/aoe2.lua` | the themes Diablo II and Age of Empires II, on what they share: `src/gameart.lua` |
+| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt` |
+| `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's |
+| `src/pck.lua` | the same for a game of Steam's, with the sounds in packages of Wwise |
+| `src/playable.lua`, `src/wwise.lua`, `src/opus.lua`, `vorbis/` | make the sounds of Wwise into Ogg and WAV; `src/unpack.lua` does the next track next to the game |
 | `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
-| `tools/painted.py` | paints the pictures of Diablo II, and cuts them |
+| `tools/painted.py`, `tools/painted_aoe2.py` | paint the pictures of Diablo II and Age of Empires II, and cut them |
+| `tools/horn.py` | makes the horn of a surprise in Age of Empires II |
+| `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
 | `tools/build.py` | makes the program |
 
 ## From the source
@@ -54,5 +58,11 @@ How the files of the games are put together:
 - the pictures of World of Warcraft: [BLP](https://wowdev.wiki/BLP) on wowdev.wiki, and Microsoft's
   [Block Compression](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)
   for the blocks of 4 by 4;
+- the packages and sounds of Age of Empires II are of the sound engine Wwise. How its Vorbis was packed was found out in
+  [ww2ogg](https://github.com/hcs64/ww2ogg), of which the list of codebooks in `vorbis/` is, under its
+  [own license](../vorbis/LICENSE); what is written follows the
+  [Vorbis specification](https://xiph.org/vorbis/doc/Vorbis_I_spec.html) and that of [Ogg](https://xiph.org/ogg/doc/framing.html).
+  Its voices are Opus, which the [decoder of Windows](https://learn.microsoft.com/en-us/windows/win32/medfound/opus-audio-decoder)
+  unpacks;
 - which number is which file: the [community listfile](https://github.com/wowdev/wow-listfile);
 - which sound belongs to which sound kit: the client's own tables, on [wago.tools](https://wago.tools/db2/SoundKitEntry).

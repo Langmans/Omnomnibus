@@ -10,6 +10,7 @@ the list is who made it, with links that open in your browser.
 | [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | nothing |
 | [World of Warcraft](#world-of-warcraft) | your own WoW: Forever |
 | [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
+| [Age of Empires II](#age-of-empires-ii) | nothing; your own Definitive Edition adds portraits, sounds and music |
 | [Your own](#your-own) | a folder with pictures and sounds |
 
 ## Arcade
@@ -73,6 +74,14 @@ A cow in a gothic church, or in a field, hunted by eight heroes, and some surpri
 your own Diablo II: Resurrected adds its voices, sounds and music: [how that goes](diablo-2.md).
 
 ![Diablo II](diablo2.jpg)
+
+## Age of Empires II
+
+A monk among a knight, a scout, an archer and a foot soldier of four colours, and a relic that lets him sing. Painted for
+Murgulp by Langmans; your own Age of Empires II: Definitive Edition adds its portraits, stone, voices, sounds and music:
+[how that goes](age-of-empires-2.md).
+
+![Age of Empires II](aoe2.jpg)
 
 ## Your own
 

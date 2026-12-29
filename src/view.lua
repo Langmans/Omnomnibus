@@ -245,8 +245,11 @@ return function(Addon, love)
     end
 
     ---Stone over a part of the board, in line with the stone next to it.
-    local function DrawStone(image, x, y, w, h, light)
-        local perPixel = image:getWidth() / (REPEAT * CELL)
+    ---@param stone table the picture, how light it is, and after how many cells it repeats
+    local function DrawStone(stone, x, y, w, h, light)
+        local image = stone.image
+        local perPixel = image:getWidth() / (stone.cells * CELL)
+        light = light * stone.light
         local quad = g.newQuad(x * perPixel, y * perPixel, w * perPixel, h * perPixel, image:getDimensions())
         g.setColor(light, light, light)
         g.draw(image, quad, x, y, 0, 1 / perPixel)
@@ -281,10 +284,8 @@ return function(Addon, love)
         end
     end
 
-    ---@param wallLight number how much lighter than the picture
-    ---@param floorLight number
-    local function DrawStones(wall, floor, wallLight, floorLight)
-        DrawStone(floor, 0, 0, width, height, FLOOR * floorLight)
+    local function DrawStones(wall, floor)
+        DrawStone(floor, 0, 0, width, height, FLOOR)
         for cell = 1, Maze.WIDTH * Maze.HEIGHT do
             local x, y = Maze.Position(cell)
             if IsWall(x, y) then
@@ -294,7 +295,7 @@ return function(Addon, love)
                     g.setColor(0, 0, 0, 0.5)
                     g.rectangle("fill", left, top + CELL, CELL, CELL / 4)
                 end
-                DrawStone(wall, left, top, CELL, CELL, 0.85 * wallLight)
+                DrawStone(wall, left, top, CELL, CELL, 0.85)
                 -- Light on the edges above and left, dark on those below and right.
                 g.setColor(1, 1, 1, 0.35)
                 if not IsWall(x, y - 1) then g.rectangle("fill", left, top, CELL, 1.5) end
@@ -312,8 +313,11 @@ return function(Addon, love)
         local key = board .. scale
         if stones.key == key then return stones.canvas end
         stones.key, stones.canvas = key, nil
-        local wall, wallLight = view.art.Board(board, 1)
-        local floor, floorLight = view.art.Board(board, 2)
+        local function Stone(part)
+            local image, light, cells = view.art.Board(board, part)
+            return image and { image = image, light = light or 1, cells = cells or REPEAT }
+        end
+        local wall, floor = Stone(1), Stone(2)
         local lines = view.art.lines
         if not lines and not (wall and floor) then return end
         local canvas = g.newCanvas(math.ceil(width * scale), math.ceil(height * scale))
@@ -328,7 +332,7 @@ return function(Addon, love)
             g.setColor(lines[1] * 0.15, lines[2] * 0.15, lines[3] * 0.15)
             DrawWalls(INSET + LINE)
         else
-            DrawStones(wall, floor, wallLight or 1, floorLight or 1)
+            DrawStones(wall, floor)
         end
         g.pop()
         stones.canvas = canvas
@@ -392,7 +396,9 @@ return function(Addon, love)
             local image, face = Face(hunter, isSpirit)
             local name, color = face, isSpirit and state or hunter.kind.key
             if state == "fleeing" then
-                image, name, color = Icon(state), state, blink and "warning" or state
+                name, color = state, blink and "warning" or state
+                -- With an art that converts them, they keep their face in another colour.
+                image = Icon(view.art.converts and "converted-" .. face or state)
             end
             Figure(game, hunter, color, image, 1, alpha)
             DrawBadges(game, hunter, name, face, alpha)

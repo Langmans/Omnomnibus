@@ -127,16 +127,18 @@ end)
 ---@param folder string
 local function Take(folder)
     -- Only through a mount can LÖVE list a folder that is not its own.
-    local mounted, taken = love.filesystem.mount(folder, "dropped"), nil
+    local mounted, taken, busy = love.filesystem.mount(folder, "dropped"), nil, false
     for i, game in ipairs(games.list) do
-        local count = mounted
-            and not taken
-            and require("src.take")(love, game, love.filesystem.read(game.list), folder, function(path)
+        local count, problem
+        if mounted and not taken then
+            count, problem = require("src.take")(love, game, love.filesystem.read(game.list), folder, function(path)
                 return love.filesystem.getDirectoryItems("dropped/" .. path)
             end, function(name, data)
                 love.filesystem.createDirectory(game.folder)
                 love.filesystem.write(game.folder .. "/" .. name, data)
             end)
+        end
+        busy = busy or problem == "busy"
         local art = count and MakeArt(game)
         if art and art.Taken() then
             ofGames[i], taken = art, art
@@ -146,7 +148,7 @@ local function Take(folder)
     end
     love.filesystem.unmount(folder)
     if not taken then
-        themes.message = Addon.L.NOT_FOUND
+        themes.message = busy and Addon.L.BUSY or Addon.L.NOT_FOUND
         return
     end
     ListArts()

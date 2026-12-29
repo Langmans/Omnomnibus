@@ -18,7 +18,7 @@ Windows does not know this program and may say "Windows protected your PC". Then
   F11                 full screen
   Esc                 stop
 
-Do you have WoW: Forever or Diablo II: Resurrected? Drag the folder of that game onto the window, and its
-voices, sounds and music are in here too.
+Do you have WoW: Forever, Diablo II: Resurrected or Age of Empires II: Definitive Edition? Drag the folder of
+that game onto the window, and its voices, sounds and music are in here too.
 
 The best scores are kept in %APPDATA%\Murgulp.

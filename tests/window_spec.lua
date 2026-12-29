@@ -1,7 +1,7 @@
 -- The game in its window, on a stand-in for LÖVE.
 
 local LISTS = {}
-for _, name in ipairs({ "files.txt", "diablo2.txt" }) do
+for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt" }) do
     local file = assert(io.open(name))
     LISTS[name] = file:read("*a")
     file:close()
@@ -120,13 +120,27 @@ local function FakeLove(files)
         end,
     }
     love.image = {
-        newImageData = function(width, height)
+        newImageData = function(width, height, _, bytes)
+            if bytes and #bytes ~= width * height * 4 then error("not so many pixels") end
             -- One number for a side, a text for the bytes of a picture.
             if type(width) == "string" then
                 if width == "rubbish" then error("not a picture") end
                 return { data = width }
             end
             local data = { width = width, height = height, pixels = {} }
+            function data.getWidth()
+                return width
+            end
+            function data:paste(from)
+                self.data = "portrait"
+                self.from = from
+            end
+            -- Two pixels say enough: one with the player's colour, and one without.
+            function data:mapPixel(change)
+                self.data = "portrait"
+                    .. (" %.2f %.2f %.2f"):format(change(width / 2, height / 2, 1, 1, 1, 0))
+                    .. (" %.2f"):format((change(width / 2, height / 2, 0.5, 1, 1, 1)))
+            end
             function data:setPixel(x, y, r, g, b, a)
                 self.pixels[y * width + x] = { r, g, b, a }
             end
@@ -164,6 +178,28 @@ local function FakeLove(files)
     love.keyboard = {
         isDown = function()
             return love.alt == true
+        end,
+    }
+    love.thread = {
+        newChannel = function()
+            local channel = {}
+            function channel:push(data)
+                self.data = data
+            end
+            function channel:pop()
+                local data = self.data
+                self.data = nil
+                return data
+            end
+            return channel
+        end,
+        newThread = function(file)
+            return {
+                start = function(_, ...)
+                    love.threads = (love.threads or 0) + 1
+                    loadfile(file)(...)
+                end,
+            }
         end,
     }
     love.system = {
@@ -782,7 +818,7 @@ describe("a folder dragged onto the window", function()
         installed(nil)
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         drop(love)
-        assert.is_true(love.says("Neither WoW: Forever nor Diablo II"))
+        assert.is_true(love.says("None of the games that lend a theme"))
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
         love.keypressed("escape")
         love.keypressed("t")
@@ -1011,23 +1047,33 @@ describe("the theme Diablo II", function()
         local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
         assert.is_truthy(love.title:find("Coral Reef", 1, true))
         love.keypressed("t")
-        love.keypressed("up")
+        love.keypressed("down")
         run(love, 0.1)
         assert.is_true(love.says("Diablo II"))
-        assert.is_true(love.says("WoW: Forever / Diablo II: Resurrected"))
+        assert.is_true(love.says("WoW: Forever / Diablo II: Resurrected / Age of Empires II: DE"))
         for _, name in ipairs({ "cow", "coin", "shrine", "church" }) do
             assert.is_true(drew(love, "painted/diablo2/" .. name), name)
         end
     end)
 
-    it("borrows its sounds and music then", function()
+    it("has every sound that was made for it", function()
+        for sound in ("moo-level moo-cry moo-gurgle moo-death"):gmatch("%S+") do
+            for i = 1, 2 do
+                local file = io.open(("painted/diablo2/%s-%d.ogg"):format(sound, i), "rb")
+                assert.are.equal("OggS", file and file:read(4), sound)
+                file:close()
+            end
+        end
+    end)
+
+    it("moos by itself then, and borrows the rest", function()
         local love = start({
-            ["packs/dungeoncrawl/level.wav"] = "borrowed",
             ["packs/dungeoncrawl/music.ogg"] = "tune",
             ["settings.txt"] = "theme diablo2",
         })
         run(love, 0.1)
-        assert.are.same({ "borrowed" }, love.played)
+        assert.are.equal(1, #love.played)
+        assert.is_truthy(love.played[1]:find("painted/diablo2/moo%-level%-%d%.ogg"))
         assert.are.equal("tune", love.music.data)
     end)
 
@@ -1056,11 +1102,10 @@ describe("the theme Diablo II", function()
         for name in pairs(files) do
             if name:find("^diablo2/") then files[name] = "rubbish" end
         end
-        files["packs/dungeoncrawl/level.wav"] = "borrowed"
         files["packs/dungeoncrawl/music.ogg"] = "tune"
         local love = start(files)
         run(love, 0.1)
-        assert.are.same({ "borrowed" }, love.played)
+        assert.is_truthy(love.played[1]:find("painted/diablo2/moo-level", 1, true))
         assert.are.equal("tune", love.music.data)
         assert.is_true(drew(love, "coin.png"))
         -- Cut short in its header, in the pixels, or of another kind.
@@ -1209,9 +1254,201 @@ describe("the theme Diablo II", function()
         run(love, 0.1)
         package.loaded["src.casc"], package.loaded["src.take"] = kept, nil
         assert.is_true(love.says("Diablo II"))
-        assert.is_true(love.says("Have WoW: Forever? Drag"))
+        assert.is_true(love.says("Have WoW: Forever / Age of Empires II: DE? Drag"))
         assert.is_string(love.files["diablo2/data-global-sfx-item-gold.flac"])
         love.quit()
         assert.is_truthy(love.files["settings.txt"]:find("theme diablo2", 1, true))
+    end)
+end)
+
+describe("the theme Age of Empires II", function()
+    ---As it is kept after it was dragged onto the window: each file its own name.
+    local function taken(settings)
+        local files = { ["settings.txt"] = "theme aoe2\n" .. (settings or "") }
+        for name in LISTS["aoe2.txt"]:gsub("#[^\n]*", ""):gmatch("%S+/%S+") do
+            files["aoe2/" .. name:gsub("/", "-")] = name .. ("."):rep(262272 - #name)
+        end
+        return files
+    end
+
+    -- What makes a sound of the game playable says which it was.
+    before_each(function()
+        package.loaded["src.playable"] = function(data)
+            return data:match("^[^.]+%.?[^.]*%.pck/%d+") or error("no sound"), "sound.wav"
+        end
+        package.loaded["src.aoe2"] = nil
+    end)
+    after_each(function()
+        package.loaded["src.playable"], package.loaded["src.aoe2"] = nil, nil
+    end)
+
+    ---The numbers of a sound in the list.
+    local function heard(love, sound)
+        local line = LISTS["aoe2.txt"]:match("\nsound " .. sound .. " ([^\n]+)")
+        for _, played in ipairs(love.played) do
+            if line:find(played, 1, true) then return true end
+        end
+        return false
+    end
+
+    local function drew(love, pattern)
+        for _, image in ipairs(love.images) do
+            if type(image) == "string" and image:find(pattern, 1, true) then return true end
+        end
+        return false
+    end
+
+    it("is there without the game, painted", function()
+        local love = start({ ["settings.txt"] = "theme aoe2" })
+        run(love, 0.1)
+        assert.is_true(love.says("Dark Age"))
+        for _, name in ipairs({ "monk", "knight", "scout", "archer", "militia", "gold", "relic", "village" }) do
+            assert.is_true(drew(love, "painted/aoe2/" .. name), name)
+        end
+    end)
+
+    it("has the game's portraits in the colours of the players, its stone, sounds and music", function()
+        local love = start(taken())
+        run(love, 0.1)
+        -- White becomes the player's colour, what is not his stays as it is.
+        assert.is_true(drew(love, "portrait 0.98 0.38 1.00 0.62"))
+        assert.is_true(drew(love, "portrait 1.00 0.20 0.15 0.62"))
+        assert.is_false(drew(love, "painted"))
+        assert.is_true(heard(love, "level"))
+        assert.is_truthy(love.music.data:find("wwise/Base.1.pck", 1, true))
+        -- The next one is made meanwhile.
+        local first = love.music
+        assert.are.equal(1, love.threads)
+        first.playing = false
+        run(love, 0.1)
+        assert.is_true(love.music ~= first and love.music.data ~= first.data)
+        assert.are.equal(2, love.threads)
+    end)
+
+    it("does without files that are damaged", function()
+        local files = taken()
+        for name in pairs(files) do
+            if name:find("^aoe2/") then files[name] = "rubbish" end
+        end
+        files["packs/dungeoncrawl/level.wav"] = "borrowed"
+        local love = start(files)
+        run(love, 0.1)
+        assert.are.same({ "borrowed" }, love.played)
+        assert.is_true(drew(love, "painted/aoe2/monk"))
+        assert.is_true(drew(love, "painted/aoe2/gold"))
+    end)
+
+    describe("by itself", function()
+        local love, art, addon
+        before_each(function()
+            love = FakeLove({})
+            addon = LoadAddon()
+            addon.db = { profile = { board = "blackfathom", sounds = true } }
+            art = require("src.aoe2")(love, LISTS["aoe2.txt"], function(name)
+                return taken()["aoe2/" .. name:gsub("/", "-")]
+            end, addon)
+        end)
+
+        it("lets the monk sing, and gives who hears it his colour", function()
+            art.Play(1489)
+            art.Play(417)
+            assert.is_true(heard(love, "relic") and heard(love, "wololo"))
+            assert.is_truthy(art.Icon("knight1").data:find("1.00 0.20 0.15", 1, true))
+            assert.is_truthy(art.Icon("converted-knight1").data:find("0.98 0.38 1.00", 1, true))
+            art.Play(art.voices.RACES.knight[1].death)
+            assert.is_true(heard(love, "converted"))
+            assert.is_nil(art.Icon("fleeing"))
+            assert.is_nil(art.Icon("warrior"))
+        end)
+
+        it("lets everybody mock, and beasts growl", function()
+            for _, sound in ipairs({ "laugh", "chicken", "rude" }) do
+                art.Play(art.voices.RACES.archer[2][sound])
+            end
+            assert.is_true(heard(love, "laugh") and heard(love, "taunt") and heard(love, "rude"))
+            art.Play(art.voices.CREATURES.mage.chicken)
+            assert.is_true(heard(love, "bear"))
+            art.Play(art.voices.RACES.scout[1].laugh)
+            assert.is_true(heard(love, "horse"))
+            assert.is_truthy(art.Icon("bear"))
+        end)
+
+        it("is quiet at a sound of the addon that it has none for", function()
+            assert.is_nil(art.Play(414))
+            assert.are.same({}, love.played)
+        end)
+
+        it("goes from age to age", function()
+            local game = {
+                State = function()
+                    return "ready"
+                end,
+            }
+            for level, age in pairs({ "Dark Age", "Feudal Age", "Castle Age", "Imperial Age", "Imperial Age" }) do
+                game.level = level
+                assert.are.equal(age, art.Message(game, "Mrglglgl!"))
+            end
+            game.paused = true
+            assert.are.equal("Paused", art.Message(game, "Paused"))
+        end)
+
+        it("has a car for who converts all four with one relic", function()
+            local game = {
+                State = function()
+                    return "playing"
+                end,
+            }
+            local view = {
+                Frame = function()
+                    return 1, 0, 0, 400, 500
+                end,
+            }
+            art.OnEvent("shield")
+            for _ = 1, 3 do
+                art.OnEvent("slay")
+            end
+            art.PaintOver(view)
+            assert.are.equal("", art.Message(game, ""))
+            assert.are.equal(0, #love.images)
+            art.OnEvent("slay")
+            art.PaintOver(view)
+            assert.are.equal("How do you turn this on?", art.Message(game, ""))
+            assert.are.equal(1, #love.images)
+            -- It blows its horn while the engine starts, and then drives off.
+            art.Watch()
+            assert.are.equal("painted/aoe2/car-1.ogg", love.played[1])
+            assert.is_true(heard(love, "engine"))
+            assert.is_false(heard(love, "drive"))
+            love.time = 2
+            art.Watch()
+            art.Watch()
+            assert.is_true(heard(love, "drive"))
+            assert.are.equal(3, #love.played)
+            love.time = 10
+            assert.are.equal("", art.Message(game, ""))
+            art.OnEvent("over")
+            assert.is_true(heard(love, "over"))
+        end)
+
+        it("has two more boards with the game, and the village for any other", function()
+            assert.is_true(art.HasBoard("sunkentemple") and art.HasBoard("stranglethorn") and art.HasBoard("plain"))
+            assert.is_false(art.HasBoard("wailingcaverns"))
+            assert.is_truthy(art.Board("wailingcaverns", 1).data:find("g_rd1", 1, true))
+            assert.is_nil(art.Board("plain", 1))
+        end)
+    end)
+
+    it("is not taken while Steam is still downloading it", function()
+        local kept = package.loaded["src.pck"]
+        package.loaded["src.pck"], package.loaded["src.take"] =
+            function()
+                return nil, "busy"
+            end, nil
+        local love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        love.directorydropped("C:\\Steam\\steamapps\\common\\AoE2DE")
+        love.draw()
+        run(love, 0.1)
+        package.loaded["src.pck"], package.loaded["src.take"] = kept, nil
+        assert.is_true(love.says("still being downloaded"))
     end)
 end)

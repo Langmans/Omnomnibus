@@ -1,12 +1,10 @@
 -- The theme Diablo II: a cow in the Chaos Sanctuary, hunted by the heroes. The portraits and the boards are
 -- painted for this game, in painted/diablo2. The voices, sounds, music, items and one more board are the player's
--- own game's, as diablo2.txt has them; without that game a pack lends its sounds. It answers what art.lua answers,
--- and has some surprises of its own.
+-- own game's, as diablo2.txt has them. It has some surprises of its own.
 
 local games = require("src.games")
 
 local Try = games.Try
-local PAINTED = "painted/diablo2/"
 -- What the addon's Voices calls a sound, by its kit there, and what it is here.
 local SOUNDS = {
     [416] = "moo-level",
@@ -27,10 +25,12 @@ local HEROES = {
 }
 -- Who hunts when the player wants creatures instead: those who guard the sanctuary.
 local SERVANTS = { warrior = "doomknight", rogue = "venomlord", hunter = "oblivionknight", mage = "stormcaster" }
+local SERVES = {}
+for _, name in pairs(SERVANTS) do
+    SERVES[name] = true
+end
 -- What the pack that stands in calls them; a hunter's death is any "-death" that is not here.
 local STAND_IN = {
-    ["moo-level"] = "level",
-    ["moo-death"] = "death",
     shield = "shield",
     shrine = "shield",
     cleared = "cleared",
@@ -87,6 +87,57 @@ local function Dds(data)
     return header .. data:sub(from + 1, from + size)
 end
 
+---@param who string
+---@param what string
+---@return string
+local function Voice(who, what)
+    -- The servants laugh only.
+    if what == "chicken" and SERVES[who] then what = "laugh" end
+    return who .. "-" .. what
+end
+
+---@param data string
+---@return string data
+---@return string name
+local function Playable(data)
+    return data, "sound.flac"
+end
+
+local THEME = {
+    name = "diablo2",
+    title = "Diablo II",
+    credits = {
+        {
+            what = "Portraits, church and field",
+            by = "Langmans, for Murgulp",
+            license = "MIT",
+            link = "https://github.com/Langmans/Murgulp-Desktop",
+        },
+        {
+            what = "The cow, without the game",
+            by = "JarredGibb",
+            license = "CC0",
+            link = "https://freesound.org/people/JarredGibb/",
+        },
+        {
+            what = "Voices, sounds, music and items",
+            by = "Blizzard Entertainment",
+            license = "out of your own game, when you drag it here",
+            link = "https://diablo2.blizzard.com",
+        },
+    },
+    heroes = HEROES,
+    foes = SERVANTS,
+    hunter = "barbarian",
+    -- A ring of blood around the cow.
+    colors = { murloc = { 0.8, 0.07, 0.05 } },
+    kits = SOUNDS,
+    standIn = STAND_IN,
+    made = { ["moo-level"] = 2, ["moo-cry"] = 2, ["moo-gurgle"] = 2, ["moo-death"] = 2 },
+    Voice = Voice,
+    Playable = Playable,
+}
+
 ---@param love table
 ---@param list string of diablo2.txt
 ---@param open fun(name: string): string? the data of a file
@@ -95,79 +146,8 @@ end
 ---@return table art
 return function(love, list, open, Addon, pack)
     local g = love.graphics
-    local pictures, sounds, boards, tracks = {}, {}, {}, {}
-    for kind, name, files in games.Lines(list) do
-        if kind == "picture" then pictures[name] = files[1] end
-        if kind == "board" then boards[name] = files end
-        if kind == "sound" then sounds[name] = files end
-        if kind == "music" then tracks = files end
-    end
-
-    local art = {
-        name = "diablo2",
-        title = "Diablo II",
-        credits = {
-            {
-                what = "Portraits, church and field",
-                by = "Langmans, for Murgulp",
-                license = "MIT",
-                link = "https://github.com/Langmans/Murgulp-Desktop",
-            },
-            {
-                what = "Voices, sounds, music and items",
-                by = "Blizzard Entertainment",
-                license = "out of your own game, when you drag it here",
-                link = "https://diablo2.blizzard.com",
-            },
-        },
-        -- Who the addon's Voices draws from, in place of the races of World of Warcraft.
-        voices = { CLASSES = HEROES, RACES = {}, CREATURES = {} },
-        -- Who stands for the four on the welcome.
-        hunter = "barbarian",
-        -- A ring of blood around the cow.
-        colors = { murloc = { 0.8, 0.07, 0.05 } },
-    }
-    local servants = {}
-    for kind, name in pairs(SERVANTS) do
-        local laugh = name .. "-laugh"
-        art.voices.CREATURES[kind] =
-            { name = name, laugh = laugh, chicken = laugh, rude = name .. "-rude", death = name .. "-death" }
-        servants[name] = true
-    end
-    for _, heroes in pairs(HEROES) do
-        for _, hero in ipairs(heroes) do
-            local voice = {}
-            for _, what in ipairs({ "laugh", "chicken", "rude", "death" }) do
-                voice[what] = hero .. "-" .. what
-            end
-            -- The addon has a man and a woman of each; here they are the same.
-            art.voices.RACES[hero] = { voice, voice }
-        end
-    end
-
-    ---Whether the game's own files are there.
-    ---@return boolean
-    function art.Taken()
-        return open(sounds.coin[1]) ~= nil
-    end
-    art.Complete = art.Taken
-
-    ---@return boolean always, as the pictures come along
-    function art.Ready()
-        return true
-    end
-
-    local images, sources = {}, {}
-
-    ---@param file string
-    ---@param wrap string
-    local function Painted(file, wrap)
-        if not images[file] then
-            images[file] = g.newImage(PAINTED .. file, { mipmaps = true })
-            images[file]:setWrap(wrap, wrap)
-        end
-        return images[file]
-    end
+    local art, own = require("src.gameart")(love, list, open, pack, THEME)
+    local Painted, images = own.Painted, {}
 
     ---A picture of the game, or a part of it, turned and in the middle of a square.
     ---@param name string
@@ -182,7 +162,7 @@ return function(love, list, open, Addon, pack)
                 width, height = Little(data, 9), Little(data, 13)
                 local colours = data:sub(SPRITE_HEADER + 1, SPRITE_HEADER + width * height * 4)
                 return g.newImage(love.image.newImageData(width, height, "rgba8", colours))
-            end, open(pictures[name]))
+            end, open(own.pictures[name]))
             if whole then
                 local size = math.ceil(
                     math.max(
@@ -229,10 +209,7 @@ return function(love, list, open, Addon, pack)
         if name == "big" and Board(Addon.db.profile.board) ~= "field" then return Painted("shrine.png", "clamp") end
         if name == "big" then return Picture("leg", LEG, LEG_TURN) or Painted("leg.png", "clamp") end
         local portrait = isKing and KING[name] or PORTRAITS[name]
-        -- A face is a hero, with 1 or 2 behind it for who it is.
-        local hero = name:match("^(%l+)[12]$")
-        if servants[name] or name == art.hunter then portrait = name end
-        if not portrait and art.voices.RACES[hero] then portrait = hero end
+        portrait = portrait or own.Who(name)
         return portrait and Painted(portrait .. ".png", "clamp") or nil
     end
 
@@ -251,7 +228,7 @@ return function(love, list, open, Addon, pack)
         local board = Board(name)
         if not board then return end
         if board == "sanctuary" then
-            local file = boards[board][part]
+            local file = own.boards[board][part]
             if images[file] == nil then
                 images[file] = Try(function(data)
                     local dds = love.filesystem.newFileData(Dds(data), "stone.dds")
@@ -267,50 +244,9 @@ return function(love, list, open, Addon, pack)
         return stone, board == "field" and part == 2 and GRASS_LIGHT or 1
     end
 
-    ---@param file string
-    ---@param kind string "static" for a short one, "stream" for music
-    ---@return table? source
-    local function Sound(file, kind)
-        return Try(function(data)
-            return love.audio.newSource(love.filesystem.newFileData(data, "sound.flac"), kind)
-        end, open(file))
-    end
-
-    ---Plays one of the files of a sound.
-    ---@param sound number|string a sound kit of World of Warcraft, or a name in diablo2.txt
-    ---@param volume number?
-    ---@return table? source
-    function art.Play(sound, volume)
-        sound = SOUNDS[sound] or sound
-        if sound == "shield" and Board(Addon.db.profile.board) ~= "field" then sound = "shrine" end
-        local files = sounds[sound]
-        local file = files and files[math.random(#files)]
-        if not file then return end
-        if sources[file] == nil then sources[file] = Sound(file, "static") or false end
-        local source = sources[file]
-        if not source then
-            local event = STAND_IN[sound] or sound:find("-death$") and "slay"
-            if event and pack then pack.Event(event, volume) end
-            return
-        end
-        source:stop()
-        source:setVolume(volume or 1)
-        source:play()
-        return source
-    end
-
-    ---@param volume number
-    function art.Step(volume)
-        art.Play("step", volume)
-    end
-
-    ---The next track, by chance and never the same twice in a row.
-    ---@return table? source
-    function art.Music()
-        -- The one that was played last waits at the end of the list.
-        local file = table.remove(tracks, math.random(#tracks - 1))
-        tracks[#tracks + 1] = file
-        return Sound(file, "stream") or pack and pack.Music()
+    -- In the church a shrine sounds, not the leg.
+    function own.Sound(sound)
+        return sound == "shield" and Board(Addon.db.profile.board) ~= "field" and "shrine" or sound
     end
 
     -- The surprises. The leg, or a shrine, makes you the king as long as it works; who catches all four with one is told a

@@ -38,6 +38,8 @@ Windows; the welcome has them all to choose from.
 
 ![The theme World of Warcraft](docs/worldofwarcraft.jpg)
 
+![The theme Age of Empires II](docs/aoe2.jpg)
+
 ![The welcome, over the board of the theme Arcade](docs/welcome.jpg)
 
 The best score is kept per difficulty, and so are your theme and the other choices. The numbers behind the
@@ -48,6 +50,8 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [Themes](docs/themes.md): those that come along, with their makers, and how to make one of your own.
 - [Diablo II](docs/diablo-2.md): a painted theme with a cow, the heroes who hunt it, and some surprises. Whoever has the game
   drags its folder onto the window for the sounds.
+- [Age of Empires II](docs/age-of-empires-2.md): a monk who sings his enemies over to his side. Painted, and with the
+  game's own portraits and sounds for whoever drags its folder onto the window.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.
@@ -56,4 +60,4 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 
 The program is under the [MIT license](LICENSE). Pictures, sounds and music are under those of their makers,
 who are named in [Themes](docs/themes.md) and in the game itself. Murgulp is a fan's game, and no work of
-Blizzard Entertainment.
+Blizzard Entertainment or Microsoft.

@@ -1,0 +1,46 @@
+# What the theme Age of Empires II takes out of the game on this computer: files in its folder, or sounds in one of
+# Wwise's packages by their number there. "voice" is the folder of the language the game was installed in.
+# picture <name> <file>
+# board <name> <wall> <floor>
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+picture monk widgetui/textures/ingame/units/033_50730.DDS
+picture knight widgetui/textures/ingame/units/001_50730.DDS
+picture paladin widgetui/textures/ingame/units/002_50730.DDS
+picture scout widgetui/textures/ingame/units/064_50730.DDS
+picture cavalier widgetui/textures/ingame/units/103_50730.DDS
+picture archer widgetui/textures/ingame/units/017_50730.DDS
+picture crossbowman widgetui/textures/ingame/units/018_50730.DDS
+picture militia widgetui/textures/ingame/units/008_50730.DDS
+picture swordsman widgetui/textures/ingame/units/013_50730.DDS
+picture champion widgetui/textures/ingame/units/012_50730.DDS
+picture wolf widgetui/textures/ingame/units/007_50730.DDS
+picture boar widgetui/textures/ingame/units/098_50730.DDS
+picture bear widgetui/textures/ingame/units/151_50730.DDS
+picture lion widgetui/textures/ingame/units/194_50730.DDS
+picture car widgetui/textures/ingame/units/142_50730.DDS
+picture gold widgetui/textures/ingame/staticons/gold.png
+picture relic widgetui/textures/ingame/icons/indicator_relic.png
+board village resources/_common/terrain/textures/2x/g_rd1.dds resources/_common/terrain/textures/2x/g_gr2.dds
+board desert resources/_common/terrain/textures/2x/g_rd5.dds resources/_common/terrain/textures/2x/g_des.dds
+board winter resources/_common/terrain/textures/2x/g_rck.dds resources/_common/terrain/textures/2x/g_sno.dds
+sound level wwise/Base.pck/521542835 wwise/Base.pck/782750019 wwise/Base.pck/383310482 wwise/Base.pck/293783612 wwise/Base.pck/619014250 wwise/Base.pck/667444526 wwise/Base.pck/74745597 wwise/Base.pck/876872648
+sound relic wwise/Base.pck/1014866830
+sound wololo wwise/voice/Base.pck/563359937
+sound converted wwise/Base.pck/306528058
+sound death wwise/Base.pck/715852913
+sound over wwise/Base.pck/239202675
+sound cleared wwise/Base.pck/149728724
+sound extraLife wwise/Base.pck/707472117
+sound coin wwise/Base.pck/992893093
+sound laugh wwise/voice/Base.pck/205595507 wwise/voice/Base.pck/43608821
+sound taunt wwise/voice/Base.pck/1019708326 wwise/voice/Base.pck/1068321813 wwise/voice/Base.pck/1056374232 wwise/voice/Base.pck/880127192 wwise/voice/Base.pck/146694852
+sound rude wwise/voice/Base.pck/236638353 wwise/voice/Base.pck/977310907 wwise/voice/Base.pck/739851325 wwise/voice/Base.pck/1065180932
+sound engine wwise/Base.pck/140162062
+sound drive wwise/Base.pck/498967931 wwise/Base.pck/145227562 wwise/Base.pck/806577067
+sound horse wwise/Base.pck/110966479 wwise/Base.pck/602912719 wwise/Base.pck/192590430 wwise/Base.pck/482235433 wwise/Base.pck/320384256
+sound boar wwise/Base.pck/169440426 wwise/Base.pck/98426488 wwise/Base.pck/129545131 wwise/Base.pck/452725524 wwise/Base.pck/605415628
+sound wolf wwise/Base.pck/271270797 wwise/Base.pck/499563703 wwise/Base.pck/423720388 wwise/Base.pck/635270254
+sound lion wwise/Base.pck/167046764 wwise/Base.pck/785522413 wwise/Base.pck/544365093 wwise/Base.pck/627729168
+sound bear wwise/Base.pck/856082125 wwise/Base.pck/768752510 wwise/Base.pck/580984189 wwise/Base.pck/490743386 wwise/Base.pck/998788275
+music fields wwise/Base.1.pck/836881343 wwise/Base.1.pck/614065380 wwise/Base.1.pck/672453375 wwise/Base.1.pck/823334257 wwise/Base.1.pck/541150384

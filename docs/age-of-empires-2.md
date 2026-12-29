@@ -1,0 +1,40 @@
+# Age of Empires II
+
+You are a monk, and the soldiers of four players hunt you. **T** has it in the list of [themes](themes.md).
+
+![The village with the soldiers, those a relic sang over to the monk, and the car](aoe2.jpg)
+
+The big potion is a relic: *wololo*, and as long as it works everybody wants to be yours. They wear your colour, with who
+they were small beside them, and run; whoever you catch is converted. Every level is an age further. Who converts all four
+with one relic sees something that does not belong in the Middle Ages.
+
+| Key | |
+|---|---|
+| F | who hunts you: soldiers, or a boar, a wolf, a lion and a bear |
+| B | the board: the village, with the game also a desert and snow, or plain |
+| L | portraits or discs |
+
+## With the game
+
+The portraits, the village and the horn were made for Murgulp and come along. Without the game the other sounds and the
+music are those of the theme Dungeon Crawl. With **Age of Empires II: Definitive Edition** on your computer:
+
+**Drag the folder `AoE2DE` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and then go
+up one folder.
+
+That takes a second, and is needed once. The portraits, the stone, the gold, the relic, the sounds and the music are the
+game's from then on. The voices speak the language you installed the game in, the
+riders bring their horses, and only then the monk sings his *wololo*.
+
+Those files are Microsoft's, so they are not in this repository or in a release, and may not be handed on. The 82 files,
+31 MB, are kept in `%APPDATA%\Murgulp\aoe2`. Nothing is downloaded and nothing in the game's folder is changed. To be rid
+of them, delete that folder; the painted theme stays.
+
+- While Steam is still downloading the game, it cannot be used yet; Murgulp says so.
+- The voices need Windows 10 or later, which has what unpacks them.
+- Only the Definitive Edition; the older ones keep their files in another way.
+
+## How it was made
+
+The pictures by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
+license, on our own computer; the words for each are in [tools/painted_aoe2.py](../tools/painted_aoe2.py). The horn is calculated by [tools/horn.py](../tools/horn.py). No picture or sound of the game went into them.

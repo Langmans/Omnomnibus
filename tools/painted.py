@@ -5,13 +5,15 @@
 
 Painting is done on the computer itself, by the open model Z-Image Turbo: PAINT is a script that takes a file, the
 words, --seed, --size and --tile, and runs it with stable-diffusion.cpp. The same words and seed give the same
-picture. Cutting needs Pillow.
+picture. It needs Pillow.
 """
 
 import os
 import pathlib
 import subprocess
 import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 PAINT = os.environ.get("PAINT", str(pathlib.Path.home() / ".claude/skills/paint-images/scripts/paint.mjs"))
 OUT = pathlib.Path("painted/diablo2")
@@ -217,65 +219,74 @@ LEAN = 40
 NOD, COW_BACK, KING_BACK = 7, (30, 48, 28), (70, 12, 14)
 
 
-def paint(folder, names):
-    for name, (seed, *words) in {**PORTRAITS, **STONE}.items():
+def paint(folder, names, portraits, stones):
+    """Paints the originals of all, or of those with these names."""
+    for name, (seed, words) in {**portraits, **stones}.items():
         if names and name not in names:
             continue
-        size = ["--size=1024x1024", "--tile"] if name in STONE else ["--size=768x768"]
-        subprocess.run(["node", PAINT, str(folder / f"{name}.png"), "".join(words), f"--seed={seed}", *size], check=True)
+        size = ["--size=1024x1024", "--tile"] if name in stones else ["--size=768x768"]
+        subprocess.run(["node", PAINT, str(folder / f"{name}.png"), words, f"--seed={seed}", *size], check=True)
         print(name)
 
 
+def opened(folder, name):
+    return Image.open(folder / f"{name}.png").convert("RGB")
+
+
+def round_(image, file):
+    """Cut round, as large as the game shows it at most."""
+    image = image.convert("RGBA").resize((256, 256), Image.LANCZOS)
+    mask = Image.new("L", (512, 512))
+    ImageDraw.Draw(mask).ellipse((4, 4, 508, 508), fill=255)
+    image.putalpha(mask.resize((256, 256), Image.LANCZOS))
+    image.save(file, optimize=True)
+
+
+def part(image, cut):
+    """The part around a face: its middle and size, of 256."""
+    x, y, size = cut
+    unit, half = image.width / 256, size / 2
+    x, y = min(max(x, half), 256 - half), min(max(y, half), 256 - half)
+    return image.crop(tuple(int(v * unit) for v in (x - half, y - half, x + half, y + half)))
+
+
+def tile(stone, file, light=1.0, top=0.0, bottom=1.0):
+    """A texture that repeats: left and right fit by themselves; mirrored, the top and bottom do too."""
+    stone = stone.crop((0, int(stone.height * top), stone.width, int(stone.height * bottom)))
+    stone = stone.resize((640, round(640 * (bottom - top))), Image.LANCZOS)
+    both = Image.new("RGB", (640, 2 * stone.height))
+    both.paste(stone, (0, 0))
+    both.paste(ImageOps.flip(stone), (0, stone.height))
+    both.point(lambda v: min(255, int(v * light))).save(file, quality=88)
+
+
 def cut(folder):
-    from PIL import Image, ImageDraw, ImageFilter, ImageOps
-
-    def opened(name):
-        return Image.open(folder / f"{name}.png").convert("RGB")
-
-    def round_(image, name):
-        """Cut round, as large as the game shows it at most."""
-        image = image.convert("RGBA").resize((256, 256), Image.LANCZOS)
-        mask = Image.new("L", (512, 512))
-        ImageDraw.Draw(mask).ellipse((4, 4, 508, 508), fill=255)
-        image.putalpha(mask.resize((256, 256), Image.LANCZOS))
-        image.save(OUT / f"{name}.png", optimize=True)
-
-    def part(image, name):
-        x, y, size = CUT[name]
-        unit, half = image.width / 256, size / 2
-        x, y = min(max(x, half), 256 - half), min(max(y, half), 256 - half)
-        return image.crop(tuple(int(v * unit) for v in (x - half, y - half, x + half, y + half)))
-
     OUT.mkdir(parents=True, exist_ok=True)
     for name in CUT:
         if name != "cowking":
-            round_(part(opened(name), name), name)
-    round_(opened("leg").rotate(-LEAN, resample=Image.BICUBIC), "leg")
-    king = opened("cowking")
-    round_(part(king, "cowking"), "king")
-    round_(part(king.rotate(NOD, resample=Image.BICUBIC, fillcolor=KING_BACK), "cowking"), "king2")
+            round_(part(opened(folder, name), CUT[name]), OUT / f"{name}.png")
+    round_(opened(folder, "leg").rotate(-LEAN, resample=Image.BICUBIC), OUT / "leg.png")
+    king = opened(folder, "cowking")
+    round_(part(king, CUT["cowking"]), OUT / "king.png")
+    nodding = king.rotate(NOD, resample=Image.BICUBIC, fillcolor=KING_BACK)
+    round_(part(nodding, CUT["cowking"]), OUT / "king2.png")
     # The cow's horns touch the edge, so it gets some more background.
-    cow = opened("cow")
+    cow = opened(folder, "cow")
     size, more = cow.width, int(cow.width * 0.07)
     wide = cow.filter(ImageFilter.GaussianBlur(30)).resize((size + 2 * more, size + 2 * more))
     mask = Image.new("L", cow.size)
     ImageDraw.Draw(mask).rectangle((25, 25, size - 25, size - 25), fill=255)
     wide.paste(cow, (more, more), mask.filter(ImageFilter.GaussianBlur(10)))
-    round_(wide, "cow")
-    round_(wide.rotate(NOD, resample=Image.BICUBIC, fillcolor=COW_BACK), "cow2")
-    opened("storyteller").resize((512, 512), Image.LANCZOS).save(OUT / "storyteller.jpg", quality=90)
-    for name, (light, top, bottom) in LIGHT.items():
-        stone = opened(name)
-        stone = stone.crop((0, int(stone.height * top), stone.width, int(stone.height * bottom)))
-        stone = stone.resize((640, round(640 * (bottom - top))), Image.LANCZOS)
-        # Left and right fit by themselves; mirrored, the top and bottom do too.
-        both = Image.new("RGB", (640, 2 * stone.height))
-        both.paste(stone, (0, 0))
-        both.paste(ImageOps.flip(stone), (0, stone.height))
-        both.point(lambda v: min(255, int(v * light))).save(OUT / f"{name}.jpg", quality=88)
+    round_(wide, OUT / "cow.png")
+    round_(wide.rotate(NOD, resample=Image.BICUBIC, fillcolor=COW_BACK), OUT / "cow2.png")
+    story = opened(folder, "storyteller").resize((512, 512), Image.LANCZOS)
+    story.save(OUT / "storyteller.jpg", quality=90)
+    for name, how in LIGHT.items():
+        tile(opened(folder, name), OUT / f"{name}.jpg", *how)
 
 
-if sys.argv[1] == "paint":
-    paint(pathlib.Path(sys.argv[2]), sys.argv[3:])
-else:
-    cut(pathlib.Path(sys.argv[2]))
+if __name__ == "__main__":
+    if sys.argv[1] == "paint":
+        paint(pathlib.Path(sys.argv[2]), sys.argv[3:], PORTRAITS, STONE)
+    else:
+        cut(pathlib.Path(sys.argv[2]))

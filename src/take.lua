@@ -5,11 +5,11 @@ local games = require("src.games")
 ---@param love table
 ---@param game DesktopGame
 ---@param wanted string of the game's list
----@param folder string with all of the game: the one that has Data in it
+---@param folder string with all of the game
 ---@param List fun(path: string): string[] the names in one of its folders
 ---@param Save fun(name: string, data: string)
 ---@return number? count nil when there is nothing to take
----@return number|string total or what is wrong
+---@return number|string total or what is wrong: "busy" when the game is still being downloaded
 return function(love, game, wanted, folder, List, Save)
     local function Read(path, offset, size)
         local file = io.open(folder .. "/" .. path, "rb")
@@ -28,7 +28,10 @@ return function(love, game, wanted, folder, List, Save)
     end
 
     local extract, problem
-    for _, product in ipairs(game.products) do
+    if game.program then
+        extract, problem = require("src.pck")(game.program, game.manifest, Read, List)
+    end
+    for _, product in ipairs(game.products or {}) do
         extract, problem = require("src.casc")(product, Read, List, Inflate, Md5)
         if extract then break end
     end

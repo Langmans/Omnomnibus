@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
+- A new theme, Age of Empires II: a monk with relics, among the soldiers of four players. Painted, and with the portraits,
+  sounds and music of your own Definitive Edition when you drag its folder onto the window.
+- The cow of Diablo II moos without the game too: a real one, recorded by JarredGibb.
+- A game that Steam is still downloading is not taken half.
 - The four hunters of World of Warcraft are always of four different races.
 
 ## 0.5.2

@@ -2,7 +2,9 @@
 
 ---@class DesktopGame
 ---@field title string
----@field products string[] what .build.info calls it; "" when it leaves that open
+---@field products string[]? of Blizzard's: what .build.info calls it; "" when it leaves that open
+---@field program string? of Steam's: a file that only this game has
+---@field manifest string? of Steam's: what Steam keeps of it, from the game's folder
 ---@field list string the file with what to take
 ---@field folder string where that is kept, next to the saved scores
 ---@field module string makes the theme
@@ -16,6 +18,14 @@ local games = {
         list = "diablo2.txt",
         folder = "diablo2",
         module = "src.diablo",
+    },
+    {
+        title = "Age of Empires II: DE",
+        program = "AoE2DE_s.exe",
+        manifest = "../../appmanifest_813780.acf",
+        list = "aoe2.txt",
+        folder = "aoe2",
+        module = "src.aoe2",
     },
 }
 
@@ -48,7 +58,7 @@ end
 
 ---What is made of a file of the game: it can be cut short, or be of another kind after an update.
 ---@param make function
----@param data string?
+---@param data any
 ---@return any made nil when nothing can be made of it, or there is no file
 local function Try(make, data)
     if not data then return end

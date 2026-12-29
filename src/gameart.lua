@@ -1,0 +1,181 @@
+-- What the themes of other games than World of Warcraft share: pictures painted for Murgulp, and the voices, sounds
+-- and music out of the player's own game, or a pack's sounds without that game. A theme answers what art.lua answers.
+
+local games = require("src.games")
+
+---@class DesktopTheme what differs per game
+---@field name string also of its folder in painted/
+---@field title string
+---@field credits table[]
+---@field heroes table<string, string[]> per kind of hunter, who it can be
+---@field foes table<string, string> per kind of hunter, who it is when the player wants creatures
+---@field hunter string who stands for the four on the welcome
+---@field colors table<string, number[]> in place of the addon's
+---@field kits table<number, string> what the addon's Voices calls a sound, by its kit there, and what it is here
+---@field standIn table<string, string> what a pack calls it; a hunter's death is any "-death" that is not here
+---@field made table<string, number> the sounds made for Murgulp, in painted/ too, and how many there are of each
+---@field Voice fun(who: string, what: string): string the sound of somebody
+---@field Playable fun(data: string): string, string a sound of the game as LÖVE reads it, and a name for it
+---@field unpack string? the thread that does the same for the next track, when it takes long
+
+---@param love table
+---@param list string of the files of that game
+---@param open fun(name: string): string? the data of a file
+---@param pack? table of packs.lua, whose sounds are used without the game's files
+---@param theme DesktopTheme
+---@return table art
+---@return table own what the theme builds on
+return function(love, list, open, pack, theme)
+    -- Of the list: a file per picture, and the files of each board, each sound and all music.
+    local own = { pictures = {}, boards = {}, sounds = {}, tracks = {} }
+    for kind, name, files in games.Lines(list) do
+        if kind == "picture" then own.pictures[name] = files[1] end
+        if kind == "board" then own.boards[name] = files end
+        if kind == "sound" then own.sounds[name] = files end
+        if kind == "music" then own.tracks = files end
+    end
+
+    local art = {
+        name = theme.name,
+        title = theme.title,
+        credits = theme.credits,
+        hunter = theme.hunter,
+        colors = theme.colors,
+        -- Who the addon's Voices draws from, in place of the races of World of Warcraft.
+        voices = { CLASSES = theme.heroes, RACES = {}, CREATURES = {} },
+    }
+
+    ---@param who string
+    local function Voice(who)
+        local voice = { name = who }
+        for _, what in ipairs({ "laugh", "chicken", "rude", "death" }) do
+            voice[what] = theme.Voice(who, what)
+        end
+        return voice
+    end
+    for kind, foe in pairs(theme.foes) do
+        art.voices.CREATURES[kind] = Voice(foe)
+    end
+    for _, heroes in pairs(theme.heroes) do
+        for _, hero in ipairs(heroes) do
+            -- The addon has a man and a woman of each; here they are the same.
+            local voice = Voice(hero)
+            art.voices.RACES[hero] = { voice, voice }
+        end
+    end
+
+    ---Who has this face: a hero has 1 or 2 behind it.
+    ---@param face string
+    ---@return string? name nil when it is nobody's
+    function own.Who(face)
+        local hero = face:match("^(%l+)[12]$")
+        if art.voices.RACES[hero] then return hero end
+        for _, foe in pairs(theme.foes) do
+            if foe == face then return foe end
+        end
+        return face == theme.hunter and face or nil
+    end
+
+    ---Whether the game's own files are there.
+    ---@return boolean
+    function art.Taken()
+        return open(own.sounds.coin[1]) ~= nil
+    end
+    art.Complete = art.Taken
+
+    ---@return boolean always, as the pictures come along
+    function art.Ready()
+        return true
+    end
+
+    local images, sources = {}, {}
+    local folder = "painted/" .. theme.name .. "/"
+
+    ---@param file string
+    ---@param wrap string
+    function own.Painted(file, wrap)
+        if not images[file] then
+            images[file] = love.graphics.newImage(folder .. file, { mipmaps = true })
+            images[file]:setWrap(wrap, wrap)
+        end
+        return images[file]
+    end
+
+    ---@param data string?
+    ---@param kind string "static" for a short one, "stream" for music
+    ---@param Playable (fun(data: string): string, string)?
+    ---@return table? source
+    local function Source(data, kind, Playable)
+        return games.Try(function(bytes)
+            return love.audio.newSource(love.filesystem.newFileData((Playable or theme.Playable)(bytes)), kind)
+        end, data)
+    end
+
+    ---Plays one of the files of a sound.
+    ---@param sound number|string a sound kit of World of Warcraft, or a name in the list
+    ---@param volume number?
+    ---@return table? source
+    function art.Play(sound, volume)
+        sound = theme.kits[sound] or sound
+        if own.Sound then sound = own.Sound(sound) end
+        -- Not every sound of the addon has one here.
+        if type(sound) ~= "string" then return end
+        local files = own.sounds[sound]
+        local file = files and files[math.random(#files)]
+        if file and sources[file] == nil then sources[file] = Source(open(file), "static") or false end
+        local source = file and sources[file]
+        if not source then
+            -- One that was made for Murgulp, or else the pack's.
+            local count = theme.made[sound]
+            local mine = count and ("%s%s-%d.ogg"):format(folder, sound, math.random(count))
+            if mine and not sources[mine] then sources[mine] = love.audio.newSource(mine, "static") end
+            source = mine and sources[mine]
+        end
+        if not source then
+            local event = theme.standIn[sound] or sound:find("-death$") and "slay"
+            if event and pack then pack.Event(event, volume) end
+            return
+        end
+        source:stop()
+        source:setVolume(volume or 1)
+        source:play()
+        return source
+    end
+
+    ---@param volume number
+    function art.Step(volume)
+        art.Play("step", volume)
+    end
+
+    ---Draws a track, never the same twice in a row.
+    ---@return string? data
+    local function Track()
+        -- The one that was played last waits at the end of the list.
+        local tracks = own.tracks
+        local file = table.remove(tracks, math.random(#tracks - 1))
+        tracks[#tracks + 1] = file
+        return open(file)
+    end
+
+    -- Where the track after this one comes when it is ready.
+    local ahead
+
+    ---The next track.
+    ---@return table? source
+    function art.Music()
+        local ready = ahead and ahead:pop()
+        local source = ready
+                and Source(ready, "stream", function(data)
+                    return data, "sound.wav"
+                end)
+            or Source(Track(), "stream")
+        local data = theme.unpack and source and Track()
+        if data then
+            ahead = love.thread.newChannel()
+            love.thread.newThread(theme.unpack):start(data, ahead)
+        end
+        return source or pack and pack.Music()
+    end
+
+    return art, own
+end
