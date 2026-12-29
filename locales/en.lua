@@ -1,7 +1,8 @@
 -- What the window says, in English; every other language has the same.
 -- stylua: ignore start
 return {
-    BAR = "Arrows, WASD swim  P pause  1 2 3 difficulty  Tab demo  L look  B board  F foes  T theme  M sound  N music  H help  F11 full screen  Esc quit",
+    -- The keys, each with what it does behind the line; two spaces between them.
+    BAR = "Arrows WASD|swim  P|pause  Tab|demo  1 2 3|difficulty  T|theme  H|help  F11|full screen  Esc|quit  L|look  B|board  F|foes  M|sound  N|music",
     WELCOME = "Mrglglgl! Welcome to Murgulp",
     STORY = "You are a murloc in a maze. Slurp up everything, and stay out of the hands of the four who hunt you.",
     COINS = "10 points each. Take them all for the next level.",

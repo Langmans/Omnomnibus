@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- The keys at the bottom look like keys, and only those that do something in the theme are there. Sound and music
+  are faint when they are off.
+
 ## 0.3.0
 
 - A welcome at the first start, and later on H: what the game is, and how to give it the art of World of Warcraft.

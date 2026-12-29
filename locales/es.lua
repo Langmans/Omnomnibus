@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "Flechas, WASD nadar  P pausa  1 2 3 dificultad  Tab demo  L aspecto  B tablero  F rivales  T tema  M sonido  N música  H ayuda  F11 pantalla completa  Esc salir",
+    BAR = "Flechas WASD|nadar  P|pausa  Tab|demo  1 2 3|dificultad  T|tema  H|ayuda  F11|pantalla completa  Esc|salir  L|aspecto  B|tablero  F|rivales  M|sonido  N|música",
     WELCOME = "¡Mrglglgl! Te damos la bienvenida a Murgulp",
     STORY = "Eres un múrloc en un laberinto. Sórbelo todo y no dejes que te atrapen los cuatro que te persiguen.",
     COINS = "10 puntos cada una. Con todas llega el siguiente nivel.",

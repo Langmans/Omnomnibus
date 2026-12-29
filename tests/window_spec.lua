@@ -46,6 +46,9 @@ local function FakeLove(files)
                 getWrap = function(_, text)
                     return 0, { text }
                 end,
+                getWidth = function(_, text)
+                    return 6 * #text
+                end,
                 setFallbacks = function() end,
             }
         end,
@@ -445,6 +448,7 @@ describe("the welcome", function()
             for key in pairs(english) do
                 assert.is_string(texts[key], code .. " lacks " .. key)
             end
+            assert.are.equal(select(2, english.BAR:gsub("|", "")), select(2, texts.BAR:gsub("|", "")), code)
         end
         -- The addon has no Dutch, so all the window says of it is here.
         local L, dutch = LoadAddon().L, dofile("locales/nl.lua")
@@ -468,6 +472,19 @@ describe("the welcome", function()
 end)
 
 describe("the window", function()
+    it("shows the keys as keys, but not those that do nothing in this theme", function()
+        local love = start()
+        run(love, 0.1)
+        for _, text in ipairs({ "WASD", "swim", "F11", "full screen", "board", "foes" }) do
+            assert.is_true(love.says(text), text)
+        end
+        assert.is_false(love.says("|"))
+        love = start({ ["packs/reef/theme.txt"] = "name Coral Reef" })
+        run(love, 0.1)
+        assert.is_true(love.says("full screen"))
+        assert.is_false(love.says("foes"))
+    end)
+
     it("fills the screen on F11 or Alt+Enter, and the next time too", function()
         local love = start()
         love.keypressed("f11")

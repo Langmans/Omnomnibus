@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "Pijltjes, WASD zwemmen  P pauze  1 2 3 moeilijkheid  Tab demo  L uiterlijk  B bord  F jagers  T thema  M geluid  N muziek  H uitleg  F11 volledig scherm  Esc stoppen",
+    BAR = "Pijltjes WASD|zwemmen  P|pauze  Tab|demo  1 2 3|moeilijkheid  T|thema  H|uitleg  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
     WELCOME = "Mrglglgl! Welkom bij Murgulp",
     STORY = "Je bent een murloc in een doolhof. Slurp alles op, en blijf uit de handen van de vier die op je jagen.",
     COINS = "10 punten per stuk. Heb je ze allemaal, dan begint het volgende level.",

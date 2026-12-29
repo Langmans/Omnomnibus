@@ -1,7 +1,12 @@
 -- A view of the game in a window of LÖVE (https://love2d.org), for outside the game client: the same
 -- interface as the addon's window (murgulp/UI/View.lua), its colours, and its icons when they are there.
 
-local MARGIN, TOP, BOTTOM = 14, 46, 26
+local MARGIN, TOP, BOTTOM = 14, 46, 54
+-- The keys at the bottom: their letters, the height of a line, and the room in a key and after its text.
+local KEY_SIZE, KEY_LINE, KEY_PAD, KEY_GAP = 8.5, 17, 4, 11
+-- What each key at the bottom switches off, and which do nothing without the art of World of Warcraft.
+local SWITCHES = { M = "sounds", N = "music" }
+local NEEDS_GAME = { B = true, F = true }
 -- A murloc with two pictures opens and shuts its mouth this many times a second.
 local BITES = 5
 -- Walls of lines: how far the line is from the edge of a cell, and how thick it is.
@@ -26,7 +31,7 @@ return function(Addon, love)
     -- letters LÖVE's own font lacks.
     local view = Addon.View.New({ art = nil, fonts = {} })
     local fonts = {}
-    local stones = {}
+    local stones, keys = {}, {}
     local murlocLooksLeft = true
 
     ---The letters are made for the size they are shown at, else they blur.
@@ -349,6 +354,60 @@ return function(Addon, love)
         end
     end
 
+    ---The keys that do something now, in lines of keys with their text, made again when that changes.
+    local function KeyLines(scale)
+        local own = view.art.own or false
+        if keys.bar == L.BAR and keys.scale == scale and keys.own == own then return keys.lines end
+        local font = Font(KEY_SIZE, scale)
+        local line = { width = 0 }
+        local lines = { line }
+        for item in (L.BAR .. "  "):gmatch("(.-)  ") do
+            local names, text = item:match("^(.-)|(.+)$")
+            if not (own and NEEDS_GAME[names]) then
+                local one = { text = text, caps = {}, switch = SWITCHES[names] }
+                local x = 0
+                for name in names:gmatch("%S+") do
+                    local cap = { name = name, x = x, width = font:getWidth(name) / scale + 2 * KEY_PAD }
+                    one.caps[#one.caps + 1] = cap
+                    x = x + cap.width + 2
+                end
+                one.textX, one.width = x + 2, x + 2 + font:getWidth(text) / scale + 1
+                if #line > 0 and line.width + KEY_GAP + one.width > width then
+                    line = { width = 0 }
+                    lines[#lines + 1] = line
+                end
+                one.x = #line > 0 and line.width + KEY_GAP or 0
+                line.width = one.x + one.width
+                line[#line + 1] = one
+            end
+        end
+        keys = { bar = L.BAR, scale = scale, own = own, lines = lines }
+        return lines
+    end
+
+    ---The keys at the bottom, as keys; faint for what is switched off.
+    local function DrawKeys(scale)
+        local y = TOP + height + 5
+        for _, line in ipairs(KeyLines(scale)) do
+            local left = MARGIN + (width - line.width) / 2
+            for _, one in ipairs(line) do
+                local alpha = one.switch and not Addon.db.profile[one.switch] and 0.35 or 1
+                for _, cap in ipairs(one.caps) do
+                    local x = left + one.x + cap.x
+                    g.setColor(0.35, 0.45, 0.5, alpha)
+                    g.rectangle("fill", x, y, cap.width, KEY_LINE - 3, 3)
+                    g.setColor(0.13, 0.19, 0.23, alpha)
+                    g.rectangle("fill", x + 0.7, y + 0.7, cap.width - 1.4, KEY_LINE - 5.6, 2.5)
+                    Color("big", alpha)
+                    Text(cap.name, KEY_SIZE, x, y + 1, cap.width, "center", scale)
+                end
+                Color("spirit", alpha)
+                Text(one.text, KEY_SIZE, left + one.x + one.textX, y + 1, one.width, "left", scale)
+            end
+            y = y + KEY_LINE
+        end
+    end
+
     ---The whole picture, as large as the window lets it be.
     function view:Paint()
         local game = self.game
@@ -371,8 +430,7 @@ return function(Addon, love)
         Text(L.LEVEL:format(game.level), 15, MARGIN + 3 * quarter, 14, quarter, "right", scale)
         Color("big")
         Text(self.Message(game), 22, MARGIN, TOP + height / 2 + CELL, width, "center", scale)
-        Color("spirit")
-        Text(L.BAR, 7, MARGIN, TOP + height + 7, width, "center", scale)
+        DrawKeys(scale)
         g.pop()
     end
 
