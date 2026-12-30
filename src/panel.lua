@@ -101,7 +101,8 @@ return function(love, view, Rows)
         g.push()
         g.translate(left, top)
         g.scale(scale)
-        g.setColor(0.02, 0.05, 0.08, 0.94)
+        -- Nothing of the board shines through: its words would run through these.
+        g.setColor(0.02, 0.05, 0.08, 1)
         g.rectangle("fill", x - 20, from, WIDTH + 40, bottom - from, 8)
         for _, row in ipairs(rows) do
             Draw(row, x, y, WIDTH, scale)

@@ -1,11 +1,6 @@
 # Changelog
 
-## Unreleased
-
-- The welcome no longer cuts the line with the score in half.
-- The pictures in the documentation show the key U, for the updates.
-
-## 1.0.0-beta.1
+## 1.0.0
 
 - An installer: a shortcut in the Start menu, nobody needs to be an administrator, and it goes away through the list of apps of Windows. The
   zip stays.
@@ -13,6 +8,9 @@
   U and 1 switches it off.
 - Betas, only for who asks for them: U and 2.
 - The program says that it is Omnomnibus, and which version, where Windows shows its details. It said LÖVE 11.5.
+- The welcome no longer cuts the line with the score in half.
+- The board no longer shines through the screens over it, so they are easier to read.
+- The pictures in the documentation show the key U, for the updates.
 
 ## 0.13.0
 

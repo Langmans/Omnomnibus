@@ -2,11 +2,15 @@ describe("a screen over the board", function()
     ---@param height number of its only row
     ---@return number top of the panel, in a picture 600 high
     ---@return number bottom
+    ---@return number solid how little of the board is seen through it: 1 is nothing
     local function paint(height)
-        local top, bottom
+        local top, bottom, solid, alpha
         local graphics = setmetatable({
+            setColor = function(_, _, _, a)
+                alpha = a
+            end,
             rectangle = function(_, _, y, _, tall)
-                top, bottom = y, y + tall
+                top, bottom, solid = y, y + tall, alpha
             end,
         }, {
             __index = function()
@@ -26,7 +30,7 @@ describe("a screen over the board", function()
             return { { text = "words", size = 13, color = {} } }
         end)
         panel.Paint()
-        return top, bottom
+        return top, bottom, solid
     end
 
     it("leaves the line with the score alone, or covers all of it", function()
@@ -34,5 +38,10 @@ describe("a screen over the board", function()
         assert.are.equal(0, (paint(480)))
         local _, bottom = paint(480)
         assert.is_true(bottom <= 600 - 52)
+    end)
+
+    it("lets no words of the board through", function()
+        local _, _, solid = paint(200)
+        assert.are.equal(1, solid)
     end)
 end)
