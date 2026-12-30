@@ -11,7 +11,7 @@ it down first and talk about it after. You do not need a lawyer or a formal lett
 
 - [Open an issue](https://github.com/Langmans/Omnomnibus/issues/new) and say what it is, where it is, and that it is yours or
   that you speak for who owns it. An issue can be read by everybody, so leave out what is private.
-- Rather not in public? GitHub has a [form for copyright claims](https://support.github.com/contact/dmca-takedown).
+- Rather not in public? GitHub takes [copyright claims](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy) too.
 
 That goes for a picture, a sound, a film, a font, a name and a whole theme. The same goes for a maker who is named wrongly or not at
 all: we put that right.
