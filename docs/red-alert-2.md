@@ -18,6 +18,11 @@ This is how it plays; click for the film, with sound:
 You gather ore. The big potion is a brain in a jar: as long as it works your thoughts are theirs. Who obeys wears your purple,
 and runs.
 
+The [powers](../README.md#powers) are out of the war too: a crate with a speed upgrade, a chrono freeze that stops them, a nuclear strike on who is near, the mirage
+of a tree that makes them lose sight of you, and the Iron Curtain, which takes a hit.
+
+![A crate with an arrow, a clock in a ring of light, an explosion, a tree with a barrel and a red dome](red-alert-2-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: a tesla trooper, a commando, a conscript and a soldier, or a brute, a terror drone, a dog and a squid |
@@ -53,4 +58,5 @@ Its sounds are squeezed to four bits: [IMA ADPCM](https://wiki.multimedia.cx/ind
 The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
 the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0, with a voice of its own:
-[tools/voices.py](../tools/voices.py). No picture or sound of the game went into them.
+[tools/voices.py](../tools/voices.py). The sounds of the powers are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the same
+license: [tools/power-sounds.json](../tools/power-sounds.json). No picture or sound of the game went into them.

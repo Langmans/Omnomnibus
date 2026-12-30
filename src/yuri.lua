@@ -14,6 +14,14 @@ local SOUNDS = {
     [888] = "extraLife",
     [120] = "coin",
 }
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Speed upgrade!",
+    freeze = "Chrono freeze!",
+    blast = "Nuclear strike!",
+    vanish = "Mirage!",
+    ward = "Iron Curtain!",
+}
 -- What he says himself: a line at a time, each to its end.
 local SAID =
     { level = true, mind = true, pleased = true, prime = true, damn = true, idle = true, chat = true, over = true }
@@ -86,6 +94,7 @@ local THEME = {
     Playable = require("src.oldsound"),
     unpack = "src/unpackold.lua",
 }
+require("src.style").Give(THEME, POWERS)
 
 ---@param who string
 ---@param what string
@@ -109,6 +118,7 @@ return function(love, list, open, Addon, pack)
         coin = "ore",
         boards = { blackfathom = "base", sunkentemple = "snow" },
         any = "base",
+        powers = POWERS,
         light = { base = { 0.9, 1.9 }, snow = { 1, 1.2 } },
         tint = PURPLE,
         seconds = 3,
@@ -179,7 +189,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "Your mind is open." end
         if text == "" and own.Part() then return "Yuri is master!" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---Purple rings that go out from where he is, over the whole board.

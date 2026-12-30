@@ -48,6 +48,13 @@ sound harvester-death Sounds.mix/EXPNEW05.AUD Sounds.mix/EXPNEW06.AUD
 sound control Sounds.mix/HEALER1.AUD
 sound coin Sounds.mix/CREDUP1.AUD  # credits
 sound thunder Sounds.mix/ION1.AUD
+# The powers; the last is a wall that falls.
+sound haste Sounds.mix/ORCAUP1.AUD
+sound freeze Sounds.mix/PLSECAN2.AUD
+sound blast Sounds.mix/ION1.AUD
+sound vanish Sounds.mix/CLOAK5.AUD
+sound ward Sounds.mix/FIRSTRM1.AUD
+sound broken Sounds.mix/FIREWEB1.AUD
 sound disc Sounds.mix/15-I020.AUD Sounds.mix/15-I046.AUD Sounds.mix/15-I050.AUD  # good as done
 sound disc-death Sounds.mix/DEDMAN1.AUD Sounds.mix/DEDMAN2.AUD
 sound jumpjet Sounds.mix/15-I022.AUD Sounds.mix/15-I026.AUD Sounds.mix/15-I044.AUD  # on my way

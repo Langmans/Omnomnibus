@@ -3139,73 +3139,104 @@ describe("the themes with an old game", function()
 
     describe("a power in the style of a game", function()
         local KINDS = { "haste", "freeze", "blast", "vanish", "ward" }
-        local STYLED = { { "keeper", "dk2.txt", "dk2" }, { "warcraft3", "warcraft3.txt", "warcraft3" } }
+        local SOUNDS = { "haste", "freeze", "blast", "vanish", "ward", "broken" }
+        -- What one is called there: the one with which they lose sight of you.
+        local STYLED = {
+            { name = "keeper", list = "dk2.txt", folder = "dk2", says = "Nobody here but us rocks." },
+            { name = "warcraft3", list = "warcraft3.txt", folder = "warcraft3", says = "Wind Walk!" },
+            {
+                name = "diablo2",
+                module = "diablo",
+                list = "diablo2.txt",
+                folder = "diablo2",
+                says = "Cloak of Shadows!",
+            },
+            { name = "yuri", list = "ra2.txt", folder = "ra2", says = "Mirage!" },
+            { name = "aoe2", list = "aoe2.txt", folder = "aoe2", says = "Garrisoned!" },
+            { name = "tibsun", list = "tibsun.txt", folder = "tibsun", says = "Stealth generator!" },
+            { name = "generals", list = "generals.txt", folder = "generals", says = "Camouflage!" },
+        }
 
-        it("is painted, and has a sound of its own without the game", function()
-            for _, one in ipairs(STYLED) do
-                local art = theme("src." .. one[1], one[2])
+        before_each(function()
+            package.loaded["src.playable"] = function(data)
+                return data, "sound.wav"
+            end
+            package.loaded["src.aoe2"] = nil
+        end)
+        after_each(function()
+            package.loaded["src.playable"], package.loaded["src.aoe2"] = nil, nil
+        end)
+
+        ---The game that is played tells of a power, the first or the second time that it is taken or used up.
+        ---@param files table
+        ---@param sound string
+        local function tell(files, sound)
+            love = start(files)
+            run(love, 0.1)
+            love.played = {}
+            for number, kind in ipairs(KINDS) do
+                if kind == sound then love.controller().game:Tell("take", number) end
+            end
+            if sound == "broken" then love.controller().game:Tell("ward", 1) end
+        end
+
+        for _, one in ipairs(STYLED) do
+            local ours = "painted/" .. one.name .. "/"
+            local module = "src." .. (one.module or one.name)
+
+            it("is painted, and has a sound of its own without the game: " .. one.name, function()
+                local art = theme(module, one.list)
                 for _, kind in ipairs(KINDS) do
-                    local folder = "painted/" .. one[1] .. "/" .. kind
-                    assert.are.equal(folder .. ".png", art.Icon(kind).data)
-                    love.played = {}
-                    assert.is_truthy(art.Play(kind))
-                    assert.are.same({ folder .. "-1.ogg" }, love.played)
+                    assert.are.equal(ours .. kind .. ".png", art.Icon(kind).data)
                 end
-                assert.is_truthy(art.Play("broken"))
-                for _, kind in ipairs({ "haste", "freeze", "blast", "vanish", "ward", "broken" }) do
-                    local file = io.open("painted/" .. one[1] .. "/" .. kind .. "-1.ogg", "rb")
-                    assert.is_truthy(file, one[1] .. " " .. kind)
+                for _, sound in ipairs(SOUNDS) do
+                    love.played = {}
+                    assert.is_truthy(art.Play(sound))
+                    assert.are.same({ ours .. sound .. "-1.ogg" }, love.played)
+                    local file = io.open(ours .. sound .. "-1.ogg", "rb")
+                    assert.is_truthy(file, one.name .. " " .. sound)
                     file:close()
                 end
-            end
-        end)
+            end)
 
-        it("sounds as in the game, and as nothing of ours, when it is there", function()
-            for _, one in ipairs(STYLED) do
-                love = start(taken(one[2], one[3], "theme " .. one[1]))
-                run(love, 0.1)
-                love.played = {}
-                love.controller().game:Tell("take", 1)
-                love.controller().game:Tell("ward", 1)
-                assert.are.equal(1, heard(one[2], "haste"), one[1])
-                assert.are.equal(1, heard(one[2], "broken"), one[1])
-                for _, played in ipairs(love.played) do
-                    assert.is_nil(played:find("painted/powers", 1, true))
-                end
-            end
-        end)
-
-        it("is ours for who took the game before the powers were asked of it", function()
-            for _, one in ipairs(STYLED) do
-                local files = taken(one[2], one[3], "theme " .. one[1])
-                for _, kind in ipairs({ "haste", "freeze", "blast", "vanish", "ward", "broken" }) do
-                    for line in LISTS[one[2]]:gmatch("[^\n]+") do
-                        local file = line:match("^%l+ " .. kind .. " (%S+)")
-                        if file then files[one[3] .. "/" .. file:gsub("/", "-")] = nil end
+            it("sounds as in the game when it is there: " .. one.name, function()
+                for _, sound in ipairs(SOUNDS) do
+                    tell(taken(one.list, one.folder, "theme " .. one.name), sound)
+                    if LISTS[one.list]:find("\nsound " .. sound .. " ") then
+                        assert.are.equal(1, heard(one.list, sound), sound)
+                        assert.are.equal(1, #love.played, sound)
+                    else
+                        assert.are.same({ ours .. sound .. "-1.ogg" }, love.played)
                     end
                 end
-                love = start(files)
-                run(love, 0.1)
-                love.played = {}
-                love.controller().game:Tell("take", 1)
-                assert.are.same({ "painted/" .. one[1] .. "/haste-1.ogg" }, love.played)
-                assert.are.equal("painted/" .. one[1] .. "/haste.png", love.controller().view.art.Icon("haste").data)
-            end
-        end)
+            end)
+
+            it("is ours for who took the game before the powers were asked of it: " .. one.name, function()
+                local files = taken(one.list, one.folder, "theme " .. one.name)
+                for _, sound in ipairs(SOUNDS) do
+                    for line in LISTS[one.list]:gmatch("[^\n]+") do
+                        for file in (line:match("^%l+ " .. sound .. " (.+)$") or ""):gmatch("%S+") do
+                            files[one.folder .. "/" .. file:gsub("/", "-")] = nil
+                        end
+                    end
+                end
+                tell(files, "haste")
+                assert.are.same({ ours .. "haste-1.ogg" }, love.played)
+                assert.are.equal(ours .. "haste.png", love.controller().view.art.Icon("haste").data)
+            end)
+
+            it("is called by its name there, and only while that is said: " .. one.name, function()
+                local art, addon = theme(module, one.list)
+                local taking = game("playing", { took = "vanish" })
+                assert.are.equal(one.says, art.Message(taking, addon.L.vanish))
+                assert.are.equal("PAUSED", art.Message(taking, "PAUSED"))
+            end)
+        end
 
         it("has the icon of the game in Warcraft III", function()
             local art = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
             for _, kind in ipairs(KINDS) do
                 assert.is_nil(tostring(art.Icon(kind).data):find("painted", 1, true), kind)
-            end
-        end)
-
-        it("is called by its name there, and only while that is said", function()
-            for i, says in ipairs({ "Nobody here but us rocks.", "Wind Walk!" }) do
-                local art, addon = theme("src." .. STYLED[i][1], STYLED[i][2])
-                local taking = game("playing", { took = "vanish" })
-                assert.are.equal(says, art.Message(taking, addon.L.vanish))
-                assert.are.equal("PAUSED", art.Message(taking, "PAUSED"))
             end
         end)
     end)

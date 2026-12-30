@@ -66,8 +66,7 @@ Now and then a power lies where the coins are gone. It is there for ten seconds,
 | Ghost | for 6 seconds they do not know where you are |
 | Shield | the next hit does nothing |
 
-World of Warcraft, [Warcraft III](docs/warcraft-3.md), [Dungeon Keeper 2](docs/dungeon-keeper-2.md) and [Duke Nukem 3D](docs/duke-nukem-3d.md)
-have pictures and sounds of their own for them.
+Every theme of a game has its own for them, such as a Frost Nova in Warcraft III and an Iron Curtain in Red Alert 2.
 
 The game is in English, Dutch, German, Spanish, French, Russian and Korean. At first it takes the language of
 Windows; the welcome has them all to choose from. The voices of your own games speak the language you have the game in.

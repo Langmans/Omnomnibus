@@ -19,6 +19,11 @@ This is how it plays; click for the film, with sound:
 GDI, Nod or the mutants are after you, another army every level. The big potion of the visceroid is a second one: the two melt
 together into a large one, and everybody runs. That of the harvester is a load of blue.
 
+The [powers](../README.md#powers) are of both sides: full thrust makes you faster, an EMP stops them, the ion cannon hits who is near, under a stealth generator they
+lose sight of you, and a firestorm wall takes a hit.
+
+![A jet flame, a dish with blue rings, a beam from the sky, the outline of a tank and a wall of fire](tiberian-sun-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: the armies; or for the visceroid the machines of both sides, and for the harvester what lives in the field |
@@ -54,4 +59,5 @@ The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Tu
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
 the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0: [tools/voices.py](../tools/voices.py). The
 visceroid has no words; what it does say, and the thunder, are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the same
-license: [tools/crystal-sounds.json](../tools/crystal-sounds.json). No picture or sound of the game went into them.
+license: [tools/crystal-sounds.json](../tools/crystal-sounds.json), and for the powers
+[tools/power-sounds.json](../tools/power-sounds.json). No picture or sound of the game went into them.

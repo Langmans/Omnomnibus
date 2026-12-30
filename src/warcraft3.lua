@@ -31,12 +31,6 @@ local SOUNDS = {
     [878] = "cleared",
     [888] = "extraLife",
     [120] = "coin",
-    [3339] = "haste",
-    [3076] = "freeze",
-    [3077] = "blast",
-    [3324] = "vanish",
-    [2562] = "ward",
-    [39] = "broken",
 }
 -- What a power is there, and what is said when it is taken.
 local POWERS = {
@@ -110,12 +104,9 @@ local THEME = {
         coin = "potion",
         ["wisp-death"] = "death",
     },
-    made = { ["wisp-chime"] = 3, sheep = 1, boom = 1, broken = 1 },
-    powers = POWERS,
+    made = { ["wisp-chime"] = 3, sheep = 1, boom = 1 },
 }
-for power in pairs(POWERS) do
-    THEME.made[power] = 1
-end
+require("src.style").Give(THEME, POWERS)
 for i, kind in ipairs(KINDS) do
     THEME.heroes[kind] = {}
     for _, race in ipairs(RACES) do

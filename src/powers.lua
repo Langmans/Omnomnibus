@@ -2,9 +2,7 @@
 -- painted/powers, made by tools/powers.py.
 
 local FOLDER = "painted/powers/"
--- What the addon's Voices calls their sounds, by its kit there; the last is the ward that takes a hit.
-local KITS =
-    { [3339] = "haste", [3076] = "freeze", [3077] = "blast", [3324] = "vanish", [2562] = "ward", [39] = "broken" }
+local KITS = require("src.style").KITS
 
 ---@param love table
 ---@param Addon table the addon's namespace

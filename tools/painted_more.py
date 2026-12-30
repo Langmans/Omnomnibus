@@ -1,4 +1,4 @@
-"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber, warcraft3, tibsun and generals, as painted.py does painted/diablo2.
+"""Makes painted/duke, the powers of painted/diablo2 and aoe2, robot, yuri, jungle, keeper, stars, elf, plumber, warcraft3, tibsun and generals, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
     python tools/painted_more.py cut <folder> <theme> [names]
@@ -49,6 +49,20 @@ HAZE = " Behind it, out of focus, a pale dusty sky. It fills the picture, bold c
 PIPES = "A painted game portrait in the style of a bright cheerful cartoon, bold brush strokes, thick dark outline: "
 
 THEMES = {
+    "diablo2": {
+        "haste": "An oil painting of one small round glass flask with glowing bright yellow liquid, a cork in its neck, golden streaks of speed behind it." + THING,
+        "freeze": "An oil painting of a ring of sharp pale blue ice spikes that shoots out to all sides from a bright white core, seen from above." + THING,
+        "blast": "An oil painting of an old skull that bursts apart in a bright orange red explosion, splinters of bone fly to all sides." + THING,
+        "vanish": "An oil painting of one big pointed violet hood seen from the front and very close, empty and black inside, bright glowing violet smoke all around it." + THING,
+        "ward": "An oil painting of one transparent ball of glowing light blue energy with small lightning on its surface, a white star of light in its middle." + THING,
+    },
+    "aoe2": {
+        "haste": "An oil painting of one old wooden medieval hand cart with two big spoked wheels, full of golden wheat, seen from the side." + THING,
+        "freeze": "An oil painting of one big old bronze church bell on a wooden beam, seen from the front, bright golden shine." + THING,
+        "blast": "An oil painting of two wooden powder barrels with iron hoops tied together with rope, a burning fuse with bright sparks on top." + THING,
+        "vanish": "An oil painting of one small round grey stone castle tower with battlements and a closed wooden door, a blue flag on its top." + THING,
+        "ward": "An oil painting of one shining steel breastplate of a knight with golden rims, seen from the front, nobody in it." + THING,
+    },
     "duke": {
         "hero": ACTION
         + "a tough action hero, a man with a black mullet, a thick black moustache, big golden aviator sunglasses and a "
@@ -122,6 +136,11 @@ THEMES = {
         "squid": WAR + "a giant squid with a big angry yellow eye and curling arms." + FACE + "dark blue.",
         "ore": "An oil painting of a small heap of glittering golden ore, rough crystals." + THING,
         "brain": "An oil painting of a glowing purple brain in a glass jar with a steel lid and foot." + THING,
+        "haste": "An oil painting of one wooden supply crate with a big bright yellow double arrow painted on its front that points up, yellow light around it." + THING,
+        "freeze": "An oil painting of one round brass clock without hands, its glass broken, in a bright pale blue glowing ring of energy, seen from the front." + THING,
+        "blast": "An oil painting of a tall orange mushroom cloud of an explosion, bright glowing at its foot." + THING,
+        "vanish": "An oil painting of one round green pine tree with a tank gun barrel sticking out of its leaves, a faint shimmer around it." + THING,
+        "ward": "An oil painting of a dome of dark red shining metal plates with a bright red glow in the seams, bolts of red electricity around it." + THING,
         "snow-wall": FLAT[0] + "a wall of dark red brick with bands of grey concrete, some snow on the ledges." + FLAT[1],
         "snow-floor": FLAT[0] + "trodden snow, pale blue white, with faint tracks and some frozen earth." + FLAT[1],
         "base-wall": FLAT[0] + "rows of sandbags, stacked neatly, olive and beige." + FLAT[1],
@@ -303,6 +322,11 @@ THEMES = {
         "floater": ALIVE + "a floating jellyfish with a pale yellow translucent dome and many long thin dark tentacles like roots, small sparks." + WASTE,
         "veinhole": ALIVE + "a living plant monster grown out of the ground, a wide round pit of wet orange and brown flesh with rings of small sharp teeth down its throat, seen from above, with many thick fleshy orange roots like veins that creep from it over the earth on all sides." + WASTE,
         "crystal": "An oil painting of one cluster of sharp glowing bright green crystals." + THING,
+        "haste": RENDER + "one single round jet engine nozzle seen from behind, a long bright blue and white flame shoots out of it." + BASE,
+        "freeze": RENDER + "one big steel dish antenna that sends out bright blue rings of electricity, small lightning bolts around it." + BASE,
+        "blast": RENDER + "one thick bright blue white beam of light comes straight down from the dark sky and hits the ground, a ring of fire around the place it hits." + BASE,
+        "vanish": "A hologram of one small angular tank seen from the side, drawn only in bright glowing green lines, transparent, bright green glow around it." + THING,
+        "ward": RENDER + "one high wall of bright glowing red orange energy between two steel posts, seen from the front." + BASE,
         "blue": "An oil painting of one large cluster of sharp glowing bright blue crystals, a white light in the middle." + THING,
         "field-wall": FLAT[0] + "big worn concrete blocks of a base with steel corners, thin cracks from which a faint green glow comes." + FLAT[1],
         "field-floor": FLAT[0] + "dry brown green wasteland earth with thin grass, small stones and a few tiny green crystals." + FLAT[1],
@@ -329,6 +353,11 @@ THEMES = {
         "tractor": NEWS + "an old green farm tractor with rusty steel plates welded on it, a tank with green liquid and a nozzle that sprays green mist, seen from the front corner." + HAZE,
         "supplies": "An oil painting of one small wooden crate with steel corners and a green canvas over it, a few green banknotes sticking out." + THING,
         "shoes": "An oil painting of a pair of brand new bright red running shoes with white laces, shining, next to each other." + THING,
+        "haste": NEWS + "one old red dirt motorcycle seen from the side, driving fast, a big cloud of dust behind its rear wheel, nobody on it." + HAZE,
+        "freeze": NEWS + "one grey steel cylinder grenade with holes in it, in the middle of a huge blinding white flash with sharp white rays." + HAZE,
+        "blast": NEWS + "a bundle of red sticks of dynamite tied together with black tape, a small alarm clock with wires on it." + HAZE,
+        "vanish": NEWS + "one round green army helmet covered with fresh green leaves and twigs, lying on the ground, seen from the front." + HAZE,
+        "ward": NEWS + "a round wall of stacked sandbags, three rows high, seen from the front." + HAZE,
         "desert-wall": FLAT[0] + "a wall of old sand coloured mud bricks, worn round by the wind." + FLAT[1],
         "desert-floor": FLAT[0] + "fine desert sand with soft ripples and a few small stones." + FLAT[1],
         "city-wall": FLAT[0] + "grey concrete slabs of a building with a few bullet holes and rust streaks." + FLAT[1],
@@ -370,6 +399,24 @@ CUT = {
     ("yuri", "spider"): (128, 128, 244),
     ("yuri", "dog"): (128, 110, 216),
     ("yuri", "squid"): (130, 124, 226),
+    ("diablo2", "haste"): (134, 134, 236),
+    ("diablo2", "blast"): (128, 118, 220),
+    ("diablo2", "ward"): (128, 128, 214),
+    ("aoe2", "blast"): (130, 146, 220),
+    ("aoe2", "vanish"): (128, 140, 222),
+    ("aoe2", "ward"): (128, 104, 196),
+    ("yuri", "haste"): (134, 134, 216),
+    ("yuri", "freeze"): (128, 126, 222),
+    ("yuri", "vanish"): (124, 122, 226),
+    ("yuri", "ward"): (124, 128, 226),
+    ("tibsun", "haste"): (140, 132, 200),
+    ("tibsun", "freeze"): (128, 110, 216),
+    ("tibsun", "blast"): (132, 156, 196),
+    ("tibsun", "ward"): (126, 128, 196),
+    ("generals", "haste"): (112, 156, 184),
+    ("generals", "freeze"): (128, 140, 216),
+    ("generals", "blast"): (124, 144, 216),
+    ("generals", "ward"): (128, 178, 156),
     ("yuri", "ore"): (128, 130, 226),
     ("yuri", "brain"): (128, 128, 250),
     ("jungle", "hero"): (128, 112, 216),

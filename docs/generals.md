@@ -19,6 +19,11 @@ This is how it plays; click for the film, with sound:
 Every level it is another army: the Americans, the Chinese or the GLA. The big potion is a pair of new shoes: as long as they
 last you are the one to run from.
 
+The [powers](../README.md#powers) are what lies around on such a field: a bike makes you faster, a flashbang stops them, TNT blows up who is near, under a helmet with
+leaves they lose sight of you, and sandbags take a hit.
+
+![A motorcycle, a flash grenade, dynamite, a helmet with leaves and sandbags](generals-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: the armies, or a tank, an armoured car, a helicopter and a tractor |
@@ -34,7 +39,7 @@ you see the game's own faces, and hear the worker himself:
 shortcut of the game on your desktop will do too.
 
 That takes a few seconds, and is needed once. The worker has something to say about the work, about being caught and about
-standing still, and each of the twelve soldiers and four machines has lines of its own as it comes near.
+standing still, and each of the twelve soldiers and four machines has lines of its own as it comes near. With a power you hear who has it there.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
 `%APPDATA%\Omnomnibus\generals`, about 65 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed. To be
@@ -49,5 +54,6 @@ used, and for what, is in [generals.txt](../generals.txt).
 
 The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
-the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0: [tools/voices.py](../tools/voices.py). No
+the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0: [tools/voices.py](../tools/voices.py). The sounds of the powers are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the same
+license: [tools/power-sounds.json](../tools/power-sounds.json). No
 picture or sound of the game went into them.

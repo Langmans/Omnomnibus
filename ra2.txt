@@ -25,6 +25,13 @@ sound cleared langmd.mix/audiomd.mix/ucheer  # a crowd
 sound extraLife langmd.mix/audiomd.mix/ubonus  # a bonus crate
 sound over Taunts/tauyu01.wav Taunts/tauyu02.wav Taunts/tauyu03.wav Taunts/tauyu04.wav Taunts/tauyu05.wav Taunts/tauyu06.wav Taunts/tauyu07.wav Taunts/tauyu08.wav
 sound coin langmd.mix/audiomd.mix/ucredup  # credits
+# The powers; the last is a curtain that falls.
+sound haste langmd.mix/audiomd.mix/gcraspee
+sound freeze langmd.mix/audiomd.mix/ichrkill
+sound blast langmd.mix/audiomd.mix/snukexpl
+sound vanish langmd.mix/audiomd.mix/vmirat2a
+sound ward langmd.mix/audiomd.mix/siroon
+sound broken langmd.mix/audiomd.mix/siroof
 sound tesla langmd.mix/audiomd.mix/itesata langmd.mix/audiomd.mix/itesatb langmd.mix/audiomd.mix/itesatc langmd.mix/audiomd.mix/itesatd langmd.mix/audiomd.mix/itesate langmd.mix/audiomd.mix/itesmoa langmd.mix/audiomd.mix/itesmob langmd.mix/audiomd.mix/itesmoc langmd.mix/audiomd.mix/itesmod langmd.mix/audiomd.mix/itesmoe langmd.mix/audiomd.mix/itesmof langmd.mix/audiomd.mix/itessea langmd.mix/audiomd.mix/itessec langmd.mix/audiomd.mix/itessed langmd.mix/audiomd.mix/itessee  # rubber shoes in motion
 sound tesla-death langmd.mix/audiomd.mix/itesdia langmd.mix/audiomd.mix/itesdib langmd.mix/audiomd.mix/itesdic
 sound commando langmd.mix/audiomd.mix/itanata langmd.mix/audiomd.mix/itanatb langmd.mix/audiomd.mix/itanatc langmd.mix/audiomd.mix/itanatd langmd.mix/audiomd.mix/itanmob langmd.mix/audiomd.mix/itanmoc langmd.mix/audiomd.mix/itanmod langmd.mix/audiomd.mix/itanmoe langmd.mix/audiomd.mix/itanmof langmd.mix/audiomd.mix/itansea langmd.mix/audiomd.mix/itanseb langmd.mix/audiomd.mix/itansec langmd.mix/audiomd.mix/itansed langmd.mix/audiomd.mix/itansee  # shake it, baby

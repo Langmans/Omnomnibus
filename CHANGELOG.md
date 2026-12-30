@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0-beta.2
+
+- Diablo II, Red Alert 2, Age of Empires II, Tiberian Sun and Generals have powers of their own too, each painted, with a sound and a line. With
+  the game they sound as there; drag it onto the window once more for that.
+
+## 1.1.0-beta.1
 
 - Warcraft III and Dungeon Keeper 2 have powers of their own: a Scroll of Speed, a Frost Nova, a Goblin Land Mine, Wind Walk and a Divine
   Shield in the first; burning feet, ice, a pot of fire, a faded imp and an iron shield in the second. They are painted, and have a sound

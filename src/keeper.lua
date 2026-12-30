@@ -21,12 +21,6 @@ local SOUNDS = {
     [878] = "cleared",
     [888] = "extraLife",
     [120] = "coin",
-    [3339] = "haste",
-    [3076] = "freeze",
-    [3077] = "blast",
-    [3324] = "vanish",
-    [2562] = "ward",
-    [39] = "broken",
 }
 -- What is said when a power is taken.
 local POWERS = {
@@ -64,11 +58,7 @@ local made = {
     chat = 3,
     over = 1,
     disco = 1,
-    broken = 1,
 }
-for power in pairs(POWERS) do
-    made[power] = 1
-end
 for _, cast in ipairs({ { FOES }, HEROES }) do
     for _, some in pairs(cast) do
         for _, who in pairs(some) do
@@ -116,7 +106,6 @@ local THEME = {
     kits = SOUNDS,
     standIn = { heart = "shield", coin = "potion", step = "step" },
     made = made,
-    powers = POWERS,
     Voice = function(who, what)
         return who .. "-" .. what
     end,
@@ -124,6 +113,7 @@ local THEME = {
         return data, "sound.mp3"
     end,
 }
+require("src.style").Give(THEME, POWERS)
 
 ---How bright a heart is that beats twice and rests.
 ---@param time number in beats

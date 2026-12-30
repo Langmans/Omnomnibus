@@ -13,6 +13,7 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/four.lua`, `src/treat.lua` | the surprises, which are not told here |
 | `src/checklist.lua` | the screen with the games: what is there of each list, and what the player's own copy lacked when it was taken |
 | `src/powers.lua`, `painted/powers/` | the pictures and sounds of the powers, for a theme that has none of its own |
+| `src/style.lua` | gives a theme powers of its own |
 | `src/rts.lua` | reads the taunts of Duke Nukem 3D |
 | `src/letters.lua`, `src/ink.lua`, `fonts/` | the letters of each theme, and the shadow, edge and colours they are drawn with |
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
@@ -42,6 +43,8 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/tales.py`, `tools/tale-sounds.json` | those of the stars, the elf and the plumber, and Duke's bombs |
 | `tools/warcraft-sounds.json` | the chimes, the bang and the powers of Warcraft III |
 | `tools/keeper-sounds.json` | the powers of Dungeon Keeper 2 |
+| `tools/power-sounds.json` | those of Diablo II, Red Alert 2, Age of Empires II, Tiberian Sun and Generals, by the name of the theme |
+| `tools/begin.py` | cuts the quiet start off the sounds of the powers, and puts each in the folder of its theme |
 | `tools/crystal-sounds.json` | the visceroid and the thunder of Tiberian Sun |
 | `tools/powers.py` | draws the powers, and makes their sounds |
 | `tools/film.py`, `tools/film.lua` | makes the [films](films.md) |

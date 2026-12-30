@@ -15,6 +15,14 @@ local SOUNDS = {
     [888] = "extraLife",
     [120] = "coin",
 }
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Hand Cart!",
+    freeze = "Stand ground!",
+    blast = "Petard!",
+    vanish = "Garrisoned!",
+    ward = "Plate armor!",
+}
 local SOLDIERS = {
     warrior = { "knight", "paladin" },
     rogue = { "scout", "cavalier" },
@@ -126,6 +134,7 @@ local THEME = {
     Playable = require("src.playable"),
     unpack = "src/unpack.lua",
 }
+require("src.style").Give(THEME, POWERS)
 
 ---@param who string
 ---@param what string
@@ -206,6 +215,7 @@ return function(love, list, open, Addon, pack)
     ---@param name string
     ---@return table? image
     function art.Icon(name)
+        if POWERS[name] then return own.Painted(name .. ".png", "clamp") end
         if name == "murloc" then return Someone("monk", false) end
         if name == "coin" then return Thing("gold") end
         if name == "big" then return Thing("relic") end
@@ -277,7 +287,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return AGES[math.min(game.level, #AGES)] end
         if text == "" and Drive() then return "How do you turn this on?" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---@param view table

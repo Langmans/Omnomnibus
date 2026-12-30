@@ -36,6 +36,13 @@ sound coin wwise/Base.pck/992893093
 sound laugh wwise/voice/Base.pck/205595507 wwise/voice/Base.pck/43608821
 sound taunt wwise/voice/Base.pck/1019708326 wwise/voice/Base.pck/1068321813 wwise/voice/Base.pck/1056374232 wwise/voice/Base.pck/880127192 wwise/voice/Base.pck/146694852
 sound rude wwise/voice/Base.pck/236638353 wwise/voice/Base.pck/977310907 wwise/voice/Base.pck/739851325 wwise/voice/Base.pck/1065180932
+# The powers: a technology is ready, the town bell, an explosion, who goes in, and a gate that closes and opens.
+sound haste wwise/Base.pck/266679195
+sound freeze wwise/Base.pck/594980362
+sound blast wwise/Base.pck/735293864
+sound vanish wwise/Base.pck/185693706
+sound ward wwise/Base.pck/780917339
+sound broken wwise/Base.pck/426455762
 sound engine wwise/Base.pck/140162062
 sound drive wwise/Base.pck/498967931 wwise/Base.pck/145227562 wwise/Base.pck/806577067
 sound horse wwise/Base.pck/110966479 wwise/Base.pck/602912719 wwise/Base.pck/192590430 wwise/Base.pck/482235433 wwise/Base.pck/320384256

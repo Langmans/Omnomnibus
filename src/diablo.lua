@@ -17,6 +17,14 @@ local SOUNDS = {
     [120] = "coin",
     [2550] = "step",
 }
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Burst of Speed!",
+    freeze = "Frost Nova!",
+    blast = "Corpse Explosion!",
+    vanish = "Cloak of Shadows!",
+    ward = "Energy Shield!",
+}
 local HEROES = {
     warrior = { "barbarian", "paladin" },
     rogue = { "assassin" },
@@ -145,6 +153,7 @@ local THEME = {
     Voice = Voice,
     Playable = Playable,
 }
+require("src.style").Give(THEME, POWERS)
 
 ---@param love table
 ---@param list string of diablo2.txt
@@ -219,6 +228,7 @@ return function(love, list, open, Addon, pack)
     ---@param name string
     ---@return table? image
     function art.Icon(name)
+        if POWERS[name] then return own.Painted(name .. ".png", "clamp") end
         if name == "coin" then return Picture("coin", COINS, 0) or Painted("coin.png", "clamp") end
         -- In the church a shrine does what the leg does in the field.
         if name == "big" and Board(Addon.db.profile.board) ~= "field" then return Painted("shrine.png", "clamp") end
@@ -292,7 +302,7 @@ return function(love, list, open, Addon, pack)
         if game.paused then return "" end
         if game:State() == "ready" then return "Moo moo, moo moo moo!" end
         if text == "" and Secret() then return "There is no cow level." end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---A pentagram of light around the pen, on the board; it burns brighter while the shrine works.

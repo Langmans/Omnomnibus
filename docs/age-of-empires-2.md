@@ -18,6 +18,11 @@ This is how it plays; click for the film, with sound:
 The big potion is a relic: *wololo*, and as long as it works everybody wants to be yours. They wear your colour, with who
 they were small beside them, and run; whoever you catch is converted. Every level is an age further.
 
+The [powers](../README.md#powers) are of the village: a hand cart makes you faster, at the bell they stand ground, a petard blows up who is near, garrisoned in a
+tower they lose sight of you, and plate armor takes a hit.
+
+![A hand cart, a bell, two barrels of powder, a tower and a suit of armour](age-of-empires-2-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: soldiers, or a boar, a wolf, a lion and a bear |
@@ -36,7 +41,7 @@ That takes a second, and is needed once. The portraits, the stone, the gold, the
 game's from then on. The voices speak the language you installed the game in, the
 riders bring their horses, and only then the monk sings his *wololo*.
 
-Those files are Microsoft's, so they are not in this repository or in a release, and may not be handed on. The 82 files,
+Those files are Microsoft's, so they are not in this repository or in a release, and may not be handed on. The 88 files,
 31 MB, are kept in `%APPDATA%\Omnomnibus\aoe2`. Nothing is downloaded and nothing in the game's folder is changed. To be rid
 of them, delete that folder; the painted theme stays.
 
@@ -47,4 +52,6 @@ of them, delete that folder; the painted theme stays.
 ## How it was made
 
 The pictures by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
-license, on our own computer; the words for each are in [tools/painted_aoe2.py](../tools/painted_aoe2.py). The horn is calculated by [tools/horn.py](../tools/horn.py). No picture or sound of the game went into them.
+license, on our own computer; the words for each are in [tools/painted_aoe2.py](../tools/painted_aoe2.py), and
+those for the powers in [tools/painted_more.py](../tools/painted_more.py). The sounds of the powers are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the same
+license: [tools/power-sounds.json](../tools/power-sounds.json). The horn is calculated by [tools/horn.py](../tools/horn.py). No picture or sound of the game went into them.

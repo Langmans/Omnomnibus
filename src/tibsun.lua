@@ -42,6 +42,14 @@ local SOUNDS = {
     [888] = "extraLife",
     [120] = "coin",
 }
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Full thrust!",
+    freeze = "EMP!",
+    blast = "Ion cannon!",
+    vanish = "Stealth generator!",
+    ward = "Firestorm!",
+}
 -- The lines: one at a time, each to its end.
 local SAID = {
     level = true,
@@ -119,6 +127,7 @@ local THEME = {
     Playable = require("src.oldsound"),
     unpack = "src/unpackold.lua",
 }
+require("src.style").Give(THEME, POWERS)
 for _, side in ipairs({ "gdi", "nod" }) do
     for sound, count in pairs({
         level = 2,
@@ -195,6 +204,7 @@ return function(love, list, open, Addon, pack)
         coin = "crystal",
         boards = { blackfathom = "field", sunkentemple = "snow" },
         any = "field",
+        powers = POWERS,
         light = { field = { 0.75, 1.1 }, snow = { 1.1, 0.8 } },
         tint = BLUE,
         seconds = SECONDS,
@@ -243,7 +253,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return hero.says end
         if text == "" and own.Part() then return "Ion storm!" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---A bolt from the top of the window, the same as long as it is there.

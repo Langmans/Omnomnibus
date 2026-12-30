@@ -61,6 +61,13 @@ sound shrine data/global/sfx/object/hellshrine1.flac data/global/sfx/object/hell
 sound shield data/global/sfx/object/portalopen.flac
 sound cleared data/global/sfx/cursor/questdone.flac
 sound extraLife data/global/sfx/cursor/levelup.flac
+# The powers; the last is a hit on the shield.
+sound haste data/global/sfx/skill/assassin/quickness.flac
+sound freeze data/global/sfx/skill/sorceress/novaice.flac
+sound blast data/global/sfx/skill/necromancer/corpse_explode_1.flac data/global/sfx/skill/necromancer/corpse_explode_2.flac data/global/sfx/skill/necromancer/corpse_explode_3.flac
+sound vanish data/global/sfx/skill/assassin/cloak.flac
+sound ward data/global/sfx/skill/sorceress/energyshield.flac
+sound broken data/global/sfx/skill/sorceress/energyshieldhit1.flac data/global/sfx/skill/sorceress/energyshieldhit2.flac data/global/sfx/skill/sorceress/energyshieldhit3.flac
 sound step data/global/sfx/ambient/footstep/heavydirt1.flac data/global/sfx/ambient/footstep/heavydirt2.flac data/global/sfx/ambient/footstep/heavydirt3.flac data/global/sfx/ambient/footstep/heavydirt4.flac
 sound cain data/local/sfx/common/cain/cain_stayandlisten.flac
 sound king data/global/sfx/monster/diablo/laugh1.flac data/global/sfx/monster/diablo/laugh2.flac data/global/sfx/monster/diablo/laugh3.flac

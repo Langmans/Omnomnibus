@@ -34,6 +34,12 @@ sound control Audio.big/gunitpra.wav
 sound cleared Audio.big/ucheergl.wav  # a crowd
 sound extraLife Audio.big/gsalvage.wav
 sound coin Audio.big/ucredupa.wav  # credits
+# The powers, by who has them: a worker on his way, a ranger, a tank hunter, a rebel, and a worker who digs in.
+sound haste AudioEnglish.big/iwormoa.wav AudioEnglish.big/iwormob.wav AudioEnglish.big/iwormoc.wav AudioEnglish.big/iwormoe.wav AudioEnglish.big/iwormof.wav
+sound freeze AudioEnglish.big/iranmfa.wav AudioEnglish.big/iranmfb.wav
+sound blast AudioEnglish.big/itana2a.wav AudioEnglish.big/itana2b.wav AudioEnglish.big/itana2c.wav AudioEnglish.big/itana2d.wav
+sound vanish AudioEnglish.big/irebu2.wav
+sound ward AudioEnglish.big/iworfoa.wav AudioEnglish.big/iworfob.wav AudioEnglish.big/iworfoc.wav AudioEnglish.big/iworfod.wav AudioEnglish.big/iworfoe.wav
 sound drop Audio.big/sparadra.wav  # a parachute
 sound ranger AudioEnglish.big/iranata.wav AudioEnglish.big/iranatb.wav AudioEnglish.big/iranatc.wav
 sound ranger-death AudioEnglish.big/irandia.wav AudioEnglish.big/irandib.wav AudioEnglish.big/irandic.wav

@@ -20,6 +20,14 @@ local SOUNDS = {
     [888] = "extraLife",
     [120] = "coin",
 }
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Who left this bike here?",
+    freeze = "Flashbang!",
+    blast = "TNT!",
+    vanish = "Camouflage!",
+    ward = "Dug in!",
+}
 -- What he says himself: a line at a time, each to its end.
 local SAID = {
     level = true,
@@ -77,6 +85,7 @@ local THEME = {
     standIn = { control = "shield", cleared = "cleared", extraLife = "extraLife", coin = "potion", drop = "shield" },
     made = { level = 3, shoes = 3, pleased = 2, damn = 2, idle = 3, chat = 3, thanks = 1, death = 2, over = 1 },
 }
+require("src.style").Give(THEME, POWERS)
 for i, kind in ipairs(KINDS) do
     THEME.heroes[kind] = {}
     for _, army in ipairs(ARMIES) do
@@ -124,6 +133,7 @@ return function(love, list, open, Addon, pack)
         coin = "supplies",
         boards = { blackfathom = "desert", sunkentemple = "city" },
         any = "desert",
+        powers = POWERS,
         light = { desert = { 0.95, 0.75 }, city = { 0.8, 0.75 } },
         tint = RED,
         seconds = SECONDS,
@@ -164,7 +174,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "New day. Old shoes." end
         if text == "" and own.Part() then return "Shoes for everybody!" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---Shoes that come down, each pair on a parachute.
