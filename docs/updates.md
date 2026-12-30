@@ -8,6 +8,8 @@ puts anything in place by itself: press **U**, and then Enter.
 - **With the installer** Enter downloads the new version, checks that it came in as GitHub has it, and puts it in place. The game stops for
   a moment and starts again. Your scores, choices and themes stay.
 - **With the zip** Enter opens the page of the new version, as the game does not know where you want it.
+- **On Mac and Linux** the game cannot ask by itself, as it does so through Windows: look at the
+  [releases](https://github.com/Langmans/Omnomnibus/releases).
 
 While it downloads you can go on playing: it waits until you press **U** and Enter again.
 

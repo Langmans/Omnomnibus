@@ -16,8 +16,9 @@ local STATUS, LENGTH = 0x20000013, 0x20000005
 local PATIENCE = { 5000, 5000, 5000, 10000 }
 local PIECE, MOST = 65536, 300 * 1024 * 1024
 
-local ffi = require("ffi")
-ffi.cdef([[
+-- There on Windows only.
+local ffi, http
+local FUNCTIONS = [[
     void *WinHttpOpen(const uint16_t *, uint32_t, const uint16_t *, const uint16_t *, uint32_t);
     int WinHttpSetTimeouts(void *, int, int, int, int);
     void *WinHttpConnect(void *, const uint16_t *, uint16_t, uint32_t);
@@ -27,7 +28,7 @@ ffi.cdef([[
     int WinHttpQueryHeaders(void *, uint32_t, const uint16_t *, void *, uint32_t *, uint32_t *);
     int WinHttpReadData(void *, void *, uint32_t, uint32_t *);
     int WinHttpCloseHandle(void *);
-]])
+]]
 
 ---Plain letters, as Windows wants them; an address has no others.
 ---@param text string
@@ -39,7 +40,6 @@ local function Wide(text)
     return out
 end
 
-local http = ffi.load("winhttp")
 -- What was opened, to close it in the other order.
 local handles = {}
 
@@ -63,6 +63,9 @@ end
 
 ---@return string? data nil when the game stops
 local function Get()
+    ffi = require("ffi")
+    ffi.cdef(FUNCTIONS)
+    http = ffi.load("winhttp")
     local host, path = url:match("^https://([^/]+)(/.*)$")
     local session = Open(http.WinHttpOpen(Wide(AGENT), AUTOMATIC, nil, nil, 0))
     Fine(http.WinHttpSetTimeouts(session, unpack(PATIENCE)))
