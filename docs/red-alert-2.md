@@ -2,6 +2,10 @@
 
 You are Yuri, with a taste for the minds of others. **T** has it in the list of [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film and the pictures show what comes along: [our own](films.md#why-some-show-our-own). Yuri's own voice, the sounds and the music are only there with your own Yuri's Revenge.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Red Alert 2: 24 seconds, with sound](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4)

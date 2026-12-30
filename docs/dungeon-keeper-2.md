@@ -2,6 +2,10 @@
 
 You are an imp in its own cellar, and the heroes have come for your gold. **T** has it in the list of [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film and the pictures show what comes along: [our own](films.md#why-some-show-our-own). The game's adviser, creatures and music are only there with your own Dungeon Keeper 2.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Dungeon Keeper 2: 24 seconds, with sound](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4)

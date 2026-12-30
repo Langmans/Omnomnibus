@@ -2,6 +2,10 @@
 
 You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film has the figures, voices and music of Duke Nukem 3D. Without the game you get our own painted ones.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Duke Nukem 3D: 24 seconds, with sound](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4)

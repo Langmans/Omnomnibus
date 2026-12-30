@@ -1,10 +1,16 @@
 # With the icons and sounds of World of Warcraft
 
+> [!WARNING]
+> **The theme of a game.** The film has the pictures, sounds and music of World of Warcraft. Without the game this theme is not in the list.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of World of Warcraft: 24 seconds, with sound](films/wow.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/wow.mp4)
 
-Those are Blizzard's, so they are not in this repository or in a release, and may not be handed on. With
+## With the game
+
+The icons and sounds are Blizzard's, so they are not in this repository or in a release, and may not be handed on. With
 any World of Warcraft on your computer, the game takes them out of your own installation:
 
 **Drag the folder `World of Warcraft` onto the window.** It is the one with `Data` in it, not the folder of one

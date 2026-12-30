@@ -5,20 +5,23 @@ the list is who made it, with links that open in your browser.
 
 ![Choosing a theme](choosing.jpg)
 
-| Theme | What you need |
-|---|---|
-| [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | nothing |
-| [World of Warcraft](#world-of-warcraft) | your own copy: Forever, Classic Era, TBC, Mists or Retail |
-| [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
-| [Warcraft III](#warcraft-iii) | nothing; your own Reforged adds portraits, ground, voices and music |
-| [Age of Empires II](#age-of-empires-ii) | nothing; your own Definitive Edition adds portraits, sounds and music |
-| [Duke Nukem 3D](#duke-nukem-3d) | nothing; your own copy adds Duke, his lines, the aliens and the music |
-| [Robot from the future](#robot-from-the-future) | nothing |
-| [Red Alert 2](#red-alert-2) | nothing; your own Yuri's Revenge adds voices, sounds and music |
-| [Dungeon Keeper 2](#dungeon-keeper-2) | nothing; your own copy adds the adviser, the creatures and the music |
-| [Gorilla in the jungle](#gorilla-in-the-jungle) | nothing |
-| [Knight of the stars](#knight-of-the-stars), [The elf and the lantern](#the-elf-and-the-lantern), [The plumber in the pipes](#the-plumber-in-the-pipes) | nothing |
-| [Your own](#your-own) | a folder with pictures and sounds |
+| Theme | | Film and pictures here | What your own copy of the game adds |
+|---|---|---|---|
+| [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | 🎨 | 🎨 | |
+| [Gorilla in the jungle](#gorilla-in-the-jungle), [Robot from the future](#robot-from-the-future) | 🎨 | 🎨 | |
+| [Knight of the stars](#knight-of-the-stars), [The elf and the lantern](#the-elf-and-the-lantern), [The plumber in the pipes](#the-plumber-in-the-pipes) | 🎨 | 🎨 | |
+| [World of Warcraft](#world-of-warcraft) | 🎮 | 🖼️ 🔊 | everything: this theme is only there with Forever, Classic Era, TBC, Mists or Retail |
+| [Warcraft III](#warcraft-iii) | 🎮 | 🖼️ 🔊 | portraits, ground, letters, voices and music, of Reforged |
+| [Duke Nukem 3D](#duke-nukem-3d) | 🎮 | 🖼️ 🔊 | Duke, his lines, the aliens and the music |
+| [Diablo II](#diablo-ii) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own portraits: the theme keeps them with the game too. The sounds are the game's.") 🔊 | voices, music, gold and letters, of Resurrected; the portraits stay ours |
+| [Age of Empires II](#age-of-empires-ii) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Microsoft does not allow showing what was taken out of its game files.") | portraits, stone, sounds and music, of the Definitive Edition |
+| [Red Alert 2](#red-alert-2) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | voices, sounds and music, of Yuri's Revenge |
+| [Dungeon Keeper 2](#dungeon-keeper-2) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | the adviser, the creatures and the music |
+| [Your own](#your-own) | | | a folder with your pictures and sounds |
+
+🎮 the theme of a game · 🎨 made for Omnomnibus, or free to use · 🖼️ the game's own pictures · 🔊 the game's own sounds and music
+
+All but World of Warcraft play without the game too.
 
 ## Letters
 

@@ -2,6 +2,10 @@
 
 You are a worker, and somebody has to get the gold. **T** has it in the list of [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film has the portraits, voices and music of Warcraft III: Reforged. Without the game you get our own painted ones.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Warcraft III: 24 seconds, with sound](films/warcraft3.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/warcraft3.mp4)

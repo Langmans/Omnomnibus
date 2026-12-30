@@ -3,6 +3,10 @@
 You are a cow in the church of the Chaos Sanctuary, and the heroes hunt you. **T** has it in the list of
 [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film has the voices, music, gold and letters of Diablo II: Resurrected; the portraits are ours. Without the game those sounds are not there.
+> [Drag your own copy onto the window](#with-the-sounds-of-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Diablo II: 24 seconds, with sound](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4)

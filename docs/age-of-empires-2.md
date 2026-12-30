@@ -2,6 +2,10 @@
 
 You are a monk, and the soldiers of four players hunt you. **T** has it in the list of [themes](themes.md).
 
+> [!WARNING]
+> **The theme of a game.** The film and the pictures show what comes along: [our own](films.md#why-some-show-our-own). The portraits, voices and music of the game are only there with your own Definitive Edition.
+> [Drag your own copy onto the window](#with-the-game), once, and it is all here.
+
 This is how it plays; click for the film, with sound:
 
 [![Film of Age of Empires II: 24 seconds, with sound](films/aoe2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/aoe2.mp4)
