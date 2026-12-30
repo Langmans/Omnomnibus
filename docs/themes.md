@@ -7,16 +7,16 @@ the list is who made it, with links that open in your browser.
 
 | Theme | | Film and pictures here | What your own copy of the game adds |
 |---|---|---|---|
-| [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | 🎨 | 🎨 | |
-| [Gorilla in the jungle](#gorilla-in-the-jungle), [Robot from the future](#robot-from-the-future) | 🎨 | 🎨 | |
-| [Knight of the stars](#knight-of-the-stars), [The elf and the lantern](#the-elf-and-the-lantern), [The plumber in the pipes](#the-plumber-in-the-pipes) | 🎨 | 🎨 | |
-| [World of Warcraft](#world-of-warcraft) | 🎮 | 🖼️ 🔊 | everything: this theme is only there with Forever, Classic Era, TBC, Mists or Retail |
-| [Warcraft III](#warcraft-iii) | 🎮 | 🖼️ 🔊 | portraits, ground, letters, voices and music, of Reforged |
-| [Duke Nukem 3D](#duke-nukem-3d) | 🎮 | 🖼️ 🔊 | Duke, his lines, the aliens and the music |
-| [Diablo II](#diablo-ii) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own portraits: the theme keeps them with the game too. The sounds are the game's.") 🔊 | voices, music, gold and letters, of Resurrected; the portraits stay ours |
-| [Age of Empires II](#age-of-empires-ii) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Microsoft does not allow showing what was taken out of its game files.") | portraits, stone, sounds and music, of the Definitive Edition |
-| [Red Alert 2](#red-alert-2) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | voices, sounds and music, of Yuri's Revenge |
-| [Dungeon Keeper 2](#dungeon-keeper-2) | 🎮 | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | the adviser, the creatures and the music |
+| [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | <span title="Made for Omnomnibus, or free to use">🎨</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> | |
+| [Gorilla in the jungle](#gorilla-in-the-jungle), [Robot from the future](#robot-from-the-future) | <span title="Made for Omnomnibus, or free to use">🎨</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> | |
+| [Knight of the stars](#knight-of-the-stars), [The elf and the lantern](#the-elf-and-the-lantern), [The plumber in the pipes](#the-plumber-in-the-pipes) | <span title="Made for Omnomnibus, or free to use">🎨</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> | |
+| [World of Warcraft](#world-of-warcraft) | <span title="The theme of a game">🎮</span> | <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> | everything: this theme is only there with Forever, Classic Era, TBC, Mists or Retail |
+| [Warcraft III](#warcraft-iii) | <span title="The theme of a game">🎮</span> | <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> | portraits, ground, letters, voices and music, of Reforged |
+| [Duke Nukem 3D](#duke-nukem-3d) | <span title="The theme of a game">🎮</span> | <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> | Duke, his lines, the aliens and the music |
+| [Diablo II](#diablo-ii) | <span title="The theme of a game">🎮</span> | [🎨](films.md#why-some-show-our-own "Our own portraits: the theme keeps them with the game too. The sounds are the game's.") <span title="The game's own sounds and music">🔊</span> | voices, music, gold and letters, of Resurrected; the portraits stay ours |
+| [Age of Empires II](#age-of-empires-ii) | <span title="The theme of a game">🎮</span> | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Microsoft does not allow showing what was taken out of its game files.") | portraits, stone, sounds and music, of the Definitive Edition |
+| [Red Alert 2](#red-alert-2) | <span title="The theme of a game">🎮</span> | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | voices, sounds and music, of Yuri's Revenge |
+| [Dungeon Keeper 2](#dungeon-keeper-2) | <span title="The theme of a game">🎮</span> | [🎨](films.md#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | the adviser, the creatures and the music |
 | [Your own](#your-own) | | | a folder with your pictures and sounds |
 
 🎮 the theme of a game · 🎨 made for Omnomnibus, or free to use · 🖼️ the game's own pictures · 🔊 the game's own sounds and music

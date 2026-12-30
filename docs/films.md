@@ -5,23 +5,23 @@ as well, fifteen in all. They are not in here: you have to find them yourself.
 
 🎮 the theme of a game · 🎨 made for Omnomnibus, or free to use · 🖼️ the game's own pictures · 🔊 the game's own sounds and music
 
-| [Arcade](themes.md#arcade)<br>🎨 | [Dungeon Crawl](themes.md#dungeon-crawl)<br>🎨 | [Kenney's Animals](themes.md#kenneys-animals)<br>🎨 |
+| [Arcade](themes.md#arcade)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [Dungeon Crawl](themes.md#dungeon-crawl)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [Kenney's Animals](themes.md#kenneys-animals)<br><span title="Made for Omnomnibus, or free to use">🎨</span> |
 |---|---|---|
 | [![Arcade](films/arcade.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/arcade.mp4) | [![Dungeon Crawl](films/dungeoncrawl.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/dungeoncrawl.mp4) | [![Kenney's Animals](films/kenney.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/kenney.mp4) |
 
-| [Gorilla in the jungle](jungle.md)<br>🎨 | [Robot from the future](robot.md)<br>🎨 | [Knight of the stars](own-tales.md)<br>🎨 |
+| [Gorilla in the jungle](jungle.md)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [Robot from the future](robot.md)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [Knight of the stars](own-tales.md)<br><span title="Made for Omnomnibus, or free to use">🎨</span> |
 |---|---|---|
 | [![Gorilla in the jungle](films/jungle.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/jungle.mp4) | [![Robot from the future](films/robot.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/robot.mp4) | [![Knight of the stars](films/stars.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/stars.mp4) |
 
-| [The elf and the lantern](own-tales.md)<br>🎨 | [The plumber in the pipes](own-tales.md)<br>🎨 | [World of Warcraft](world-of-warcraft.md)<br>🎮 🖼️ 🔊 |
+| [The elf and the lantern](own-tales.md)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [The plumber in the pipes](own-tales.md)<br><span title="Made for Omnomnibus, or free to use">🎨</span> | [World of Warcraft](world-of-warcraft.md)<br><span title="The theme of a game">🎮</span> <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> |
 |---|---|---|
 | [![The elf and the lantern](films/elf.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/elf.mp4) | [![The plumber in the pipes](films/plumber.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/plumber.mp4) | [![World of Warcraft](films/wow.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/wow.mp4) |
 
-| [Diablo II](diablo-2.md)<br>🎮 [🎨](#why-some-show-our-own "Our own portraits: the theme keeps them with the game too. The sounds are the game's.") 🔊 | [Age of Empires II](age-of-empires-2.md)<br>🎮 [🎨](#why-some-show-our-own "Our own art and sounds: Microsoft does not allow showing what was taken out of its game files.") | [Duke Nukem 3D](duke-nukem-3d.md)<br>🎮 🖼️ 🔊 |
+| [Diablo II](diablo-2.md)<br><span title="The theme of a game">🎮</span> [🎨](#why-some-show-our-own "Our own portraits: the theme keeps them with the game too. The sounds are the game's.") <span title="The game's own sounds and music">🔊</span> | [Age of Empires II](age-of-empires-2.md)<br><span title="The theme of a game">🎮</span> [🎨](#why-some-show-our-own "Our own art and sounds: Microsoft does not allow showing what was taken out of its game files.") | [Duke Nukem 3D](duke-nukem-3d.md)<br><span title="The theme of a game">🎮</span> <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> |
 |---|---|---|
 | [![Diablo II](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4) | [![Age of Empires II](films/aoe2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/aoe2.mp4) | [![Duke Nukem 3D](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4) |
 
-| [Red Alert 2](red-alert-2.md)<br>🎮 [🎨](#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | [Dungeon Keeper 2](dungeon-keeper-2.md)<br>🎮 [🎨](#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | [Warcraft III](warcraft-3.md)<br>🎮 🖼️ 🔊 |
+| [Red Alert 2](red-alert-2.md)<br><span title="The theme of a game">🎮</span> [🎨](#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | [Dungeon Keeper 2](dungeon-keeper-2.md)<br><span title="The theme of a game">🎮</span> [🎨](#why-some-show-our-own "Our own art and sounds: Electronic Arts does not allow showing what was taken out of its game files.") | [Warcraft III](warcraft-3.md)<br><span title="The theme of a game">🎮</span> <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> |
 |---|---|---|
 | [![Red Alert 2](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4) | [![Dungeon Keeper 2](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4) | [![Warcraft III](films/warcraft3.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/warcraft3.mp4) |
 
