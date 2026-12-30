@@ -283,7 +283,7 @@ THEMES = {
         "commando": RENDER + "a mutated man who is half machine: a human face with pale scarred greyish skin, small bright green crystals grow out of his cheek and his forehead and glowing green veins run over his neck, one eye is a red lens, he wears heavy white and dark red armour, and one of his arms ends in a big round cannon." + CLOSE + BASE,
         "ghost": RENDER + "a hard strong man with long dark hair and a brown cloak over his shoulders, a few green crystals grown into his upper arm." + CLOSE + CAVE,
         "hijacker": RENDER + "a mutated thief: a lean man with a human face and pale grey green sickly skin, small bright green crystals grow out of his cheek, his temple and his shoulder, glowing green veins on his neck, short white hair, eyes that glow orange, a torn dark brown sleeveless shirt, he looks aside with a sly smile." + CLOSE + CAVE,
-        "sniper": RENDER + "a proud young mutant woman with long dark brown hair in thin braids, a row of small flat dark green crystals grows in her skin above her right eyebrow and over her temple and cheekbone, a worn black leather jacket, a long rifle over her shoulder, a thin red light falls on her face from the side." + CLOSE + CAVE,
+        "sniper": RENDER + "a proud young mutant woman with long dark brown hair in thin braids, she has no eyebrow above her right eye: in its place a curved row of flat dark green crystal scales grows out of the skin, on to her temple and cheekbone, her other eyebrow is normal, a worn black leather jacket, a long rifle over her shoulder, a thin red light falls on her face from the side." + CLOSE + CAVE,
         "elder": RENDER + "a wise old man with a wrinkled face, a long grey beard, closed eyes and a brown hooded robe, a few green crystals grown into his brow." + CLOSE + CAVE,
         "mammoth": RENDER + "a giant walking war machine on four thick steel legs, golden bronze steel plates and two long rail guns next to its small cockpit, seen from the front corner." + WASTE,
         "buggy": RENDER + "a light open attack car with fat tires, a frame of black steel tubes, dark red plates and a machine gun on top, seen from the front corner." + WASTE,
@@ -302,7 +302,7 @@ THEMES = {
     "generals": {
         "hero": NEWS + "a kind hard working man with a red head cloth, a white shirt, a dark vest and a short beard, a wooden pickaxe over his shoulder, looking up with hope." + CLOSE + HAZE,
         "ranger": NEWS + "an American soldier with blue eyes, a helmet and vest in desert camouflage, goggles on his helmet, a rifle before his chest." + CLOSE + HAZE,
-        "burton": NEWS + "a gigantic commando with the body of a champion bodybuilder: a neck as wide as his head, enormous round shoulders, huge bulging arms with veins and a massive chest, very short blond hair, a torn olive green shirt without sleeves, one long belt of big brass bullets that hangs from his left shoulder diagonally across his chest to his hip, clenching his teeth." + CLOSE + HAZE,
+        "burton": NEWS + "a gigantic commando with the body of a champion bodybuilder: a neck as wide as his head, enormous round shoulders, huge bulging arms with veins and a massive chest, a completely bald shaved head, a torn olive green shirt without sleeves, one long belt of big brass bullets that hangs from his left shoulder diagonally across his chest to his hip, clenching his teeth." + CLOSE + HAZE,
         "pathfinder": NEWS + "a sharpshooter hidden under a net of leaves and grass, his face painted green and brown, one eye behind the scope of a rifle." + CLOSE + HAZE,
         "defender": NEWS + "a soldier in desert camouflage with a helmet and dark goggles, a thick rocket launcher on his shoulder." + CLOSE + HAZE,
         "redguard": NEWS + "a proud young Chinese soldier with a plain olive green cap and an olive uniform with red collar tabs, looking to the side." + CLOSE + HAZE,
@@ -453,7 +453,7 @@ CUT = {
     ("tibsun", "rocket"): (130, 96, 200),
     ("tibsun", "ghost"): (124, 92, 190),
     ("tibsun", "hijacker"): (112, 96, 190),
-    ("tibsun", "sniper"): (114, 92, 190),
+    ("tibsun", "sniper"): (142, 104, 190),
     ("tibsun", "medic"): (126, 92, 190),
     ("tibsun", "jumpjet"): (130, 92, 196),
     ("generals", "hero"): (134, 92, 190),
@@ -490,7 +490,7 @@ def is_stone(name):
 
 
 # Of which another try came out best.
-SEEDS = {("tibsun", "harvester"): 2, ("generals", "overlord"): 2}
+SEEDS = {("tibsun", "harvester"): 2, ("tibsun", "sniper"): 3, ("generals", "overlord"): 2}
 
 
 def main():
