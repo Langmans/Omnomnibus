@@ -23,4 +23,5 @@ jobs:
         with:
           submodules: true
       - run: python3 tools/build.py "${TAG#v}"
-      - run: gh release create "$TAG" build/Omnomnibus-*.zip build/Omnomnibus-*.love --title "Omnomnibus ${TAG#v}" --notes-file tools/release-notes.md
+      - run: python3 tools/release_notes.py "${TAG#v}" > build/notes.md
+      - run: gh release create "$TAG" build/Omnomnibus-*.zip build/Omnomnibus-*.love --title "Omnomnibus ${TAG#v}" --notes-file build/notes.md
