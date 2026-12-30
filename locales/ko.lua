@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "화살표 W A S D|이동  P|일시 정지  Tab|시범  1 2 3 4|난이도  T|테마  G|게임  H|도움말  F11|전체 화면  Esc|종료  L|모습  B|판  F|상대  M|소리  N|음악",
+    BAR = "화살표 W A S D|이동  P|일시 정지  Tab|시범  1 2 3 4|난이도  T|테마  G|게임  H|도움말  U|업데이트  F11|전체 화면  Esc|종료  L|모습  B|판  F|상대  M|소리  N|음악",
     WELCOME = "냠냠! Omnomnibus에 오신 것을 환영합니다",
     GO = "준비!",
     STORY = "당신은 미로 속에 있고 배가 고픕니다. 모두 삼키고, 쫓아오는 넷에게 잡히지 마세요.",
@@ -25,5 +25,19 @@ return {
     THEME = "테마",
     THEME_HELP = "위아래로 고르고 Enter로 계속합니다. 링크는 브라우저에서 열립니다.",
     AGAIN = "T: 다른 테마    H: 다시 읽기",
+    UPDATES = "업데이트",
+    UPDATE_THIS = "지금 버전은 Omnomnibus %s입니다.",
+    UPDATE_SOURCE = "소스에서 실행 중입니다. 업데이트는 git으로 받습니다.",
+    UPDATE_NONE = "최신 버전입니다.",
+    UPDATE_SHORT = "%s 나왔습니다",
+    UPDATE_NEW = "새 버전이 있습니다: %s.",
+    UPDATE_FAILED = "GitHub에서 올바른 답을 받지 못했습니다. 나중에 다시 해 보세요.",
+    UPDATE_LOADING = "%d%% 받음: %s",
+    UPDATE_PUT = "Enter: 설치합니다. 게임이 잠시 멈췄다가 저절로 다시 시작됩니다.",
+    UPDATE_PAGE = "Enter: 내려받을 수 있는 페이지를 엽니다.",
+    UPDATE_LOOK = "Enter: 지금 새 버전이 있는지 확인합니다.",
+    UPDATE_AT_START = "게임을 시작할 때 새 버전이 있는지 확인",
+    UPDATE_BETAS = "베타도 받기: 완성되기 전의 다음 버전을 먼저 해 보고 싶은 분께",
+    UPDATE_HELP = "어떤 버전이 있는지 GitHub에 묻기만 합니다. 당신이나 당신의 게임에 대한 것은 보내지 않습니다. U 또는 Esc로 계속합니다.",
     START = "Enter로 시작",
 }

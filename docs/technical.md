@@ -50,6 +50,8 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
 | `tools/icon.svg`, `tools/icon.py` | the hungry bus, and the icons that are made of it |
 | `tools/build.py` | makes the program, with `tools/omnomnibus.ico` in the place of LÖVE's icon, and our name and version in that of LÖVE's |
+| `tools/setup.nsi` | the installer, which `build.py` has [NSIS](https://nsis.sourceforge.io) make |
+| `tests/install.ps1` | installs, updates and removes the game, on GitHub's Windows |
 
 ## From the source
 
@@ -69,6 +71,11 @@ own computer, into `build/`:
 ```powershell
 python tools/build.py 1.0.0
 ```
+
+With `--setup` after it there is an installer too; NSIS has to be on the path for that, or its `makensis` in the variable `MAKENSIS`.
+
+A tag such as `v1.0.0-beta.1` becomes a pre-release, which the game [offers](updates.md#betas) only to who asked for betas. Its text is what
+stands under *Unreleased* in the changelog. From 1.0.0 on every version is a beta first.
 
 Its text there is made from the [changelog](../CHANGELOG.md): what is new in this version, how to install it, and folded away what
 the versions before it brought. To see it first:

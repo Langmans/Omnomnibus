@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "Flechas W A S D|mover  P|pausa  Tab|demo  1 2 3 4|dificultad  T|tema  G|juegos  H|ayuda  F11|pantalla completa  Esc|salir  L|aspecto  B|tablero  F|rivales  M|sonido  N|música",
+    BAR = "Flechas W A S D|mover  P|pausa  Tab|demo  1 2 3 4|dificultad  T|tema  G|juegos  H|ayuda  U|novedades  F11|pantalla completa  Esc|salir  L|aspecto  B|tablero  F|rivales  M|sonido  N|música",
     WELCOME = "¡Ñam ñam! Te damos la bienvenida a Omnomnibus",
     GO = "¡Listos!",
     STORY = "Estás en un laberinto y tienes hambre. Sórbelo todo y no dejes que te atrapen los cuatro que te persiguen.",
@@ -25,5 +25,19 @@ return {
     THEME = "Tema",
     THEME_HELP = "Arriba y abajo para elegir, Intro para seguir jugando. Los enlaces se abren en tu navegador.",
     AGAIN = "T: otro tema    H: leer esto otra vez",
+    UPDATES = "Novedades",
+    UPDATE_THIS = "Esto es Omnomnibus %s.",
+    UPDATE_SOURCE = "Este se ejecuta desde el código fuente: las novedades llegan con git.",
+    UPDATE_NONE = "Esta es la versión más reciente.",
+    UPDATE_SHORT = "%s ya está aquí",
+    UPDATE_NEW = "Hay una versión nueva: %s.",
+    UPDATE_FAILED = "GitHub no dio una respuesta válida. Inténtalo más tarde.",
+    UPDATE_LOADING = "Ha llegado el %d%% de %s.",
+    UPDATE_PUT = "Enter: instalarla. El juego se detiene un momento y vuelve a empezar solo.",
+    UPDATE_PAGE = "Enter: abrir la página donde puedes descargarla.",
+    UPDATE_LOOK = "Enter: buscar ahora una versión más reciente.",
+    UPDATE_AT_START = "Buscar una versión más reciente al iniciar el juego",
+    UPDATE_BETAS = "También betas: la próxima versión antes de estar terminada, para quien quiera probarla",
+    UPDATE_HELP = "Esto solo pregunta a GitHub qué versiones hay. No se envía nada sobre ti ni tus juegos. U o Esc para seguir jugando.",
     START = "Intro para empezar",
 }

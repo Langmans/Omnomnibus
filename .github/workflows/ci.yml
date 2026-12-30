@@ -1,4 +1,4 @@
-# The specs and the layout of the Lua files, on every push and before a release (release.yml).
+# The specs, the layout of the Lua files and the installer, on every push and before a release (release.yml).
 name: CI
 
 on:
@@ -28,3 +28,29 @@ jobs:
           version: v2.6.0
           args: --check .
       - run: busted
+
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: python3 tools/build.py 0.0.1-beta.1 --setup
+      - uses: actions/upload-artifact@v7
+        with:
+          name: setup
+          path: build/*-setup.exe
+          retention-days: 1
+
+  # On a Windows that never had the game.
+  install:
+    needs: setup
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: setup
+          path: build
+      - run: ./tests/install.ps1 (Get-Item build/*-setup.exe) 0.0.1-beta.1

@@ -14,6 +14,7 @@ informatie" en "Toch uitvoeren". De broncode: https://github.com/Langmans/Omnomn
   T                     het thema, en wie het heeft gemaakt
   Tab                   het spel speelt zichzelf, en terug
   M  N                  geluid, muziek
+  U                     updates
   H                     de uitleg van het begin, en de taal
   F11                   volledig scherm
   Esc                   stoppen
@@ -22,4 +23,5 @@ Heb je WoW: Forever, Diablo II: Resurrected, Warcraft III: Reforged, Age of Empi
 Duke Nukem 3D, Red Alert 2: Yuri's Revenge, Tiberian Sun, Generals: Zero Hour of Dungeon Keeper 2? Sleep de map van
 dat spel, of de snelkoppeling, op het venster, en de stemmen, geluiden en muziek ervan doen hier ook mee.
 
-De beste scores staan in %APPDATA%\Omnomnibus. Wil je het spel kwijt, verwijder dan deze map en die.
+De beste scores staan in %APPDATA%\Omnomnibus. Wil je het spel kwijt, verwijder het dan in de
+lijst met apps van Windows, of verwijder deze map als je die zelf hebt uitgepakt.

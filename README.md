@@ -22,10 +22,14 @@ There are seventeen easter eggs too, one in every theme. Which, and how, is for 
 
 ## Install
 
-**Windows:** take the `-windows.zip` of the [newest release](https://github.com/Langmans/Omnomnibus/releases/latest),
-unpack it and start `Omnomnibus.exe`. Windows does not know the program and may stop it: choose *More info*, then
-*Run anyway*. See the [code signing policy](docs/code-signing.md). To be rid of it, delete the folder; your scores and
+**Windows:** take the `-setup.exe` of the [newest release](https://github.com/Langmans/Omnomnibus/releases/latest) and start it. It
+installs the game for you alone, so you need not be an administrator, and you remove it in the list of apps of Windows. Windows does not
+know the program and may stop it: choose *More info*, then *Run anyway*. See the [code signing policy](docs/code-signing.md).
+
+**Without installing:** unpack the `-windows.zip` and start `Omnomnibus.exe`. To be rid of it, delete the folder; your scores and
 choices are in `%APPDATA%\Omnomnibus`, which can go too.
+
+The game says when there is a [newer version](docs/updates.md), and puts it in place when you say so. That can be switched off.
 
 **Mac and Linux:** install [LÖVE 11.5](https://love2d.org) and open the `.love` of the release with it. Only
 Windows has been tried.
@@ -43,6 +47,7 @@ Windows has been tried.
 | M | sounds off and on |
 | N | music off and on |
 | L | figures or plain discs |
+| U | [updates](docs/updates.md): what is new, and whether it looks for that |
 | H | the welcome of the first start again, and the language |
 | F11 or Alt+Enter | full screen |
 | Esc | stop |
@@ -118,12 +123,13 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [Knight of the stars, the elf and the lantern, and the plumber in the pipes](docs/own-tales.md): all our own.
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
+- [Updates and betas](docs/updates.md): how they come, and how to switch them off.
 - [How it is made](docs/technical.md), from the source to a release.
 
 ## Code signing policy
 
 Releases are not signed yet. We want SignPath Foundation to do that: [how, by whom, and what the game does with your
-data](docs/code-signing.md), which is nothing.
+data](docs/code-signing.md).
 
 ## License
 

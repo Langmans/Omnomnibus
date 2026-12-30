@@ -1,7 +1,7 @@
 -- What the window says.
 -- stylua: ignore start
 return {
-    BAR = "Pijltjes W A S D|bewegen  P|pauze  Tab|demo  1 2 3 4|moeilijkheid  T|thema  G|games  H|uitleg  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
+    BAR = "Pijltjes W A S D|bewegen  P|pauze  Tab|demo  1 2 3 4|moeilijkheid  T|thema  G|games  H|uitleg  U|updates  F11|volledig scherm  Esc|stoppen  L|uiterlijk  B|bord  F|jagers  M|geluid  N|muziek",
     WELCOME = "Njam njam! Welkom bij Omnomnibus",
     GO = "Klaar?",
     STORY = "Je zit in een doolhof en je hebt honger. Slurp alles op, en blijf uit de handen van de vier die op je jagen.",
@@ -25,6 +25,20 @@ return {
     THEME = "Thema",
     THEME_HELP = "Omhoog en omlaag om te kiezen, Enter om verder te spelen. Links openen in je browser.",
     AGAIN = "T: ander thema    H: dit nog eens lezen",
+    UPDATES = "Updates",
+    UPDATE_THIS = "Dit is Omnomnibus %s.",
+    UPDATE_SOURCE = "Deze draait vanuit de broncode: updates komen via git.",
+    UPDATE_NONE = "Dit is de nieuwste versie.",
+    UPDATE_SHORT = "%s is er",
+    UPDATE_NEW = "Er is een nieuwe versie: %s.",
+    UPDATE_FAILED = "GitHub gaf geen goed antwoord. Probeer het later nog eens.",
+    UPDATE_LOADING = "%d%% van %s is binnen.",
+    UPDATE_PUT = "Enter: zet hem erop. Het spel stopt even, en start vanzelf weer.",
+    UPDATE_PAGE = "Enter: open de pagina waar je hem kunt downloaden.",
+    UPDATE_LOOK = "Enter: kijk nu of er een nieuwere versie is.",
+    UPDATE_AT_START = "Kijk of er een nieuwere versie is als het spel start",
+    UPDATE_BETAS = "Ook beta's: de volgende versie voordat die af is, voor wie die graag uitprobeert",
+    UPDATE_HELP = "Dit vraagt alleen aan GitHub welke versies er zijn. Er wordt niets over jou of je games verstuurd. U of Esc om verder te spelen.",
     START = "Enter om te beginnen",
     -- And what the game says: the addon has no Dutch, as the game client has none.
     easy = "Makkelijk",

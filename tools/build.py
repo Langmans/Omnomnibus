@@ -2,15 +2,20 @@
 
     python tools/build.py 1.0.0      from the repository's root; the files come in build/. A beta is 1.0.0-beta.1
 
+With --setup there is an installer too, for which NSIS has to be here: https://nsis.sourceforge.io. It is on the path, or its
+makensis is in the variable MAKENSIS.
+
 LÖVE is downloaded once, and checked. A .love is a zip with the game; behind love.exe it is a program:
 https://love2d.org/wiki/Game_Distribution
 """
 
 import hashlib
+import os
 import pathlib
 import struct
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import zipfile
 
@@ -21,6 +26,14 @@ LOVE_SHA256 = "ba6e56be2685e53c817749c4a5007f51137136fe5a3ab64920508babc2e74369"
 OURS = ("main.lua", "conf.lua", "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "warcraft3.txt", "tibsun.txt", "generals.txt", "vorbis/", "src/", "locales/", "packs/", "painted/", "fonts/", "LICENSE")
 ADDON = ("Game/", "Locales/", "UI/", "tools/load.lua", "LICENSE")
 BUILD = pathlib.Path("build")
+# Ours next to the program, by the name they have there.
+TEXTS = {
+    "LICENSE.txt": "LICENSE",
+    "LICENSE-ww2ogg.txt": "vorbis/LICENSE",
+    "README.txt": "tools/player.txt",
+    "LEESMIJ.txt": "tools/speler.txt",
+}
+NSIS = os.environ.get("MAKENSIS", "makensis")
 ICON = pathlib.Path("tools/omnomnibus.ico")
 # In a program: the kinds of the parts we change, and what is added to a place to say that it is a list.
 ICONS, DETAILS, FOLDER = 3, 16, 0x80000000
@@ -83,6 +96,11 @@ def block(key, value=b"", length=0, isText=0, inside=()):
     return struct.pack("<HHH", len(out), length, isText) + out[6:]
 
 
+def numbered(version):
+    """The three numbers of a version, without what follows a -."""
+    return [int(part) for part in version.split("-")[0].split(".")]
+
+
 def with_details(program, version):
     """The program with our name and version over LÖVE's. Whatever follows a - is only in the texts: 1.0.0-beta.1."""
     words = {
@@ -95,7 +113,7 @@ def with_details(program, version):
         "ProductVersion": version,
     }
     texts = [block(key, (word + "\0").encode("utf-16-le"), len(word) + 1, 1) for key, word in words.items()]
-    major, minor, patch = (int(part) for part in version.split("-")[0].split("."))
+    major, minor, patch = numbered(version)
     numbers = (major << 16 | minor, patch << 16) * 2
     fixed = struct.pack("<13I", 0xFEEF04BD, 0x10000, *numbers, 0x3F, 0, 0x40004, 1, 0, 0, 0)
     # American English in Unicode, as LÖVE's own.
@@ -110,7 +128,7 @@ def with_details(program, version):
     return program[:place] + ours.ljust(size, b"\0") + program[place + size :]
 
 
-def main(version):
+def main(version, setup):
     BUILD.mkdir(exist_ok=True)
     love = BUILD / f"love-{VERSION}-win64.zip"
     if not love.exists():
@@ -127,27 +145,54 @@ def main(version):
             out.write(name)
         for name in files("murgulp", ADDON):
             out.write(f"murgulp/{name}")
+        # For src/updates.lua.
+        out.writestr("version.txt", version)
 
-    folder = f"Omnomnibus-{version}/"
-    program = BUILD / f"Omnomnibus-{version}-windows.zip"
-    with zipfile.ZipFile(love) as parts, zipfile.ZipFile(program, "w", zipfile.ZIP_DEFLATED) as out:
-        for name in parts.namelist():
+    # What a player gets, by its name in the folder of the game.
+    parts = {}
+    with zipfile.ZipFile(love) as theirs:
+        for name in theirs.namelist():
             base = name.rsplit("/", 1)[-1]
             if base == "love.exe":
-                own = with_details(with_icon(parts.read(name), ICON.read_bytes()), version)
-                out.writestr(folder + "Omnomnibus.exe", own + game.read_bytes())
+                own = with_details(with_icon(theirs.read(name), ICON.read_bytes()), version)
+                parts["Omnomnibus.exe"] = own + game.read_bytes()
             elif base.endswith(".dll"):
-                out.writestr(folder + base, parts.read(name))
+                parts[base] = theirs.read(name)
             elif base == "license.txt":
-                out.writestr(folder + "LICENSE-LOVE.txt", parts.read(name))
-        out.write("LICENSE", folder + "LICENSE.txt")
-        out.write("vorbis/LICENSE", folder + "LICENSE-ww2ogg.txt")
-        out.write("tools/player.txt", folder + "README.txt")
-        out.write("tools/speler.txt", folder + "LEESMIJ.txt")
-        for name in files(".", "packs/"):
-            if name.endswith("theme.txt"):
-                out.write(name, f"{folder}credits/{name.split('/')[1]}.txt")
+                parts["LICENSE-LOVE.txt"] = theirs.read(name)
+    for name, file in TEXTS.items():
+        parts[name] = pathlib.Path(file).read_bytes()
+    for name in files(".", "packs/"):
+        if name.endswith("theme.txt"):
+            parts[f"credits/{name.split('/')[1]}.txt"] = pathlib.Path(name).read_bytes()
+
+    program = BUILD / f"Omnomnibus-{version}-windows.zip"
+    with zipfile.ZipFile(program, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in parts.items():
+            out.writestr(f"Omnomnibus-{version}/{name}", data)
     print(game, program, sep="\n")
+    if setup:
+        print(installer(version, parts))
 
 
-main(sys.argv[1])
+def installer(version, parts):
+    """An installer with the same in it, made by NSIS: tools/setup.nsi."""
+    out = (BUILD / f"Omnomnibus-{version}-setup.exe").resolve()
+    with tempfile.TemporaryDirectory() as folder:
+        folder = pathlib.Path(folder)
+        remove, inside = folder / "remove.nsh", folder / "game"
+        for name, data in parts.items():
+            (inside / name).parent.mkdir(parents=True, exist_ok=True)
+            (inside / name).write_bytes(data)
+        lines = ['Delete "$INSTDIR\\' + name.replace("/", "\\") + '"' for name in parts]
+        lines += ['RMDir "$INSTDIR\\' + name + '"' for name in sorted({name.split("/")[0] for name in parts if "/" in name})]
+        remove.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        numbers = ".".join(map(str, numbered(version))) + ".0"
+        given = {"VERSION": version, "NUMBERS": numbers, "FOLDER": inside, "REMOVE": remove, "OUT": out}
+        words = [f"-D{name}={value}" for name, value in given.items()]
+        # Warnings are errors, and it speaks UTF-8.
+        subprocess.run([NSIS, "-V2", "-WX", "-INPUTCHARSET", "UTF8", *words, "tools/setup.nsi"], check=True)
+    return out
+
+
+main(sys.argv[1], "--setup" in sys.argv)

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- An installer: a shortcut in the Start menu, nobody needs to be an administrator, and it goes away through the list of apps of Windows. The
+  zip stays.
+- The game says when there is a newer version, and puts it in place when you press U and Enter. It asks GitHub for that when it starts;
+  U and 1 switches it off.
+- Betas, only for who asks for them: U and 2.
 - The program says that it is Omnomnibus, and which version, where Windows shows its details. It said LÖVE 11.5.
 
 ## 0.13.0

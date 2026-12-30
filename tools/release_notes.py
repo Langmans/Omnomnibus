@@ -1,6 +1,8 @@
 """The text of a release, for release.yml: how to install it, what is new in it, and folded away what was new before.
 
 python3 tools/release_notes.py 0.13.0
+
+A beta without a part of its own in CHANGELOG.md has what is under Unreleased.
 """
 
 import pathlib
@@ -19,6 +21,9 @@ def notes(install, changelog, version):
     parts = re.split(r"^## (\S+)\n", changelog, flags=re.M)[1:]
     changes = dict(zip(parts[::2], map(unwrapped, parts[1::2])))
     versions = list(changes)
+    if version not in changes and "-" in version and "Unreleased" in changes:
+        changes = {version if name == "Unreleased" else name: text for name, text in changes.items()}
+        versions = list(changes)
     if version not in changes:
         raise SystemExit(f"CHANGELOG.md has nothing about {version}")
     before = versions[versions.index(version) + 1 :]

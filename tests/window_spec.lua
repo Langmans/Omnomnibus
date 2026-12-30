@@ -27,6 +27,13 @@ local windows = {
 function windows.Language()
     return windows.id
 end
+function windows.IsFile(path)
+    return windows.isInstalled and path == "C:/Games/uninstall.exe"
+end
+function windows.Run(path, words)
+    windows.ran = path .. " " .. words
+    return not windows.refuses
+end
 package.loaded["src.windows"] = windows
 
 local function LoadAddon()
@@ -288,6 +295,11 @@ local function FakeLove(files)
         newThread = function(file)
             return {
                 start = function(_, ...)
+                    -- No spec asks the internet something.
+                    if file == "src/fetch.lua" then
+                        love.asked = { ... }
+                        return
+                    end
                     love.threads = (love.threads or 0) + 1
                     loadfile(file)(...)
                 end,
@@ -310,6 +322,15 @@ local function FakeLove(files)
         end,
         load = loadfile,
         createDirectory = function() end,
+        getSourceBaseDirectory = function()
+            return "C:/Games"
+        end,
+        getSaveDirectory = function()
+            return "C:/Saved"
+        end,
+        remove = function(name)
+            love.files[name] = nil
+        end,
         getInfo = function(name)
             return love.files[name] and {} or nil
         end,
@@ -330,7 +351,7 @@ local function FakeLove(files)
         getDirectoryItems = function(folder)
             local names, seen = {}, {}
             for path in pairs(love.files) do
-                local name = path:match("^" .. folder .. "/([^/]+)/")
+                local name = path:match("^" .. folder .. "/([^/]+)")
                 if name and not seen[name] then
                     seen[name] = true
                     names[#names + 1] = name
@@ -682,6 +703,181 @@ describe("the window", function()
     end)
 end)
 
+describe("the updates", function()
+    local HASH = ("ab"):rep(32)
+    local RELEASES = "https://github.com/Langmans/Omnomnibus/releases/"
+
+    ---What GitHub answers: a release per version.
+    local function releases(...)
+        local all = {}
+        for i, version in ipairs({ ... }) do
+            local setup = "Omnomnibus-" .. version .. "-setup.exe"
+            all[i] = ('{"tag_name":"v%s","html_url":"%stag/v%s","assets":[{"name":"%s","digest":"sha256:%s",'):format(
+                version,
+                RELEASES,
+                version,
+                setup,
+                HASH
+            ) .. ('"browser_download_url":"%sdownload/v%s/%s"}]}'):format(RELEASES, version, setup)
+        end
+        return { text = "[" .. table.concat(all, ",") .. "]" }
+    end
+
+    local function begin(settings, ...)
+        local love = start({ ["version.txt"] = "1.0.0", ["settings.txt"] = settings }, nil, ...)
+        run(love, 0.1)
+        return love
+    end
+
+    local function answer(love, what)
+        love.asked[4]:push(what)
+        love.asked = nil
+        run(love, 0.1)
+    end
+
+    local function press(love, key)
+        love.keypressed(key)
+        run(love, 0.1)
+    end
+
+    before_each(function()
+        windows.isInstalled, windows.ran, windows.refuses = true, nil, nil
+    end)
+
+    it("are asked for at the start, and a newer version shows at its key", function()
+        local love = begin()
+        assert.are.equal("https://api.github.com/repos/Langmans/Omnomnibus/releases?per_page=30", love.asked[1])
+        assert.is_true(love.says("updates"))
+        answer(love, releases("1.0.1", "1.1.0-beta.1", "1.0.0"))
+        assert.is_true(love.says("1.0.1 is here"))
+        assert.is_false(love.says("updates"))
+        assert.is_false(love.says("beta"))
+    end)
+
+    it("say nothing at the start when there is none, or no answer", function()
+        for _, what in ipairs({ releases("1.0.0"), { problem = true }, { text = "<html>" } }) do
+            local love = begin()
+            answer(love, what)
+            assert.is_true(love.says("updates"))
+        end
+    end)
+
+    it("are not asked for when they are switched off, until somebody does", function()
+        local love = begin("updates false")
+        assert.is_nil(love.asked)
+        press(love, "u")
+        assert.is_true(love.says("This is Omnomnibus 1.0.0"))
+        assert.is_nil(love.asked)
+        press(love, "return")
+        assert.is_true(love.says("One moment"))
+        answer(love, releases("1.0.0"))
+        assert.is_true(love.says("the newest"))
+    end)
+
+    it("can be switched off, and betas on, which stays so", function()
+        local love = begin()
+        answer(love, releases("1.1.0-beta.1", "1.0.0"))
+        press(love, "u")
+        assert.is_true(love.says("the newest"))
+        press(love, "2")
+        assert.is_true(love.says("1.1.0-beta.1 is here"))
+        -- What is no longer wanted is no longer there.
+        press(love, "2")
+        assert.is_false(love.says("1.1.0-beta.1 is here"))
+        press(love, "2")
+        press(love, "1")
+        local again = start(love.files)
+        assert.is_nil(again.asked)
+        press(again, "u")
+        press(again, "return")
+        answer(again, releases("1.1.0-beta.1"))
+        assert.is_true(again.says("1.1.0-beta.1 is here"))
+    end)
+
+    it("are downloaded and put in place on Enter, and the game stops for that", function()
+        local love = begin()
+        answer(love, releases("1.0.1"))
+        press(love, "u")
+        press(love, "return")
+        assert.are.equal(RELEASES .. "download/v1.0.1/Omnomnibus-1.0.1-setup.exe", love.asked[1])
+        assert.are.equal("update/Omnomnibus-1.0.1-setup.exe", love.asked[2])
+        assert.are.equal(HASH, love.asked[3])
+        love.asked[4]:push({ part = 0.42 })
+        run(love, 0.1)
+        assert.is_true(love.says("42%"))
+        -- Not twice.
+        local first = love.asked
+        press(love, "return")
+        assert.are.equal(first, love.asked)
+        assert.are.equal(0, love.quits)
+        answer(love, { saved = true })
+        assert.are.equal("C:/Saved/update/Omnomnibus-1.0.1-setup.exe /S /START", windows.ran)
+        assert.are.equal(1, love.quits)
+    end)
+
+    it("wait when the player went on playing meanwhile", function()
+        local love = begin()
+        answer(love, releases("1.0.1"))
+        press(love, "u")
+        press(love, "return")
+        press(love, "escape")
+        answer(love, { saved = true })
+        assert.is_nil(windows.ran)
+        assert.is_true(love.says("1.0.1 is here"))
+        press(love, "u")
+        press(love, "return")
+        assert.is_truthy(windows.ran)
+        assert.are.equal(1, love.quits)
+    end)
+
+    it("leave the game on when they do not come, or do not start", function()
+        local love = begin()
+        answer(love, releases("1.0.1"))
+        press(love, "u")
+        press(love, "return")
+        answer(love, { problem = true })
+        assert.is_true(love.says("no good answer"))
+        press(love, "return")
+        windows.refuses = true
+        answer(love, releases("1.0.1"))
+        press(love, "return")
+        answer(love, { saved = true })
+        assert.are.equal(0, love.quits)
+        assert.is_true(love.says("no good answer"))
+    end)
+
+    it("open their page for who has the zip", function()
+        windows.isInstalled = false
+        local love = begin()
+        answer(love, releases("1.0.1"))
+        press(love, "u")
+        press(love, "return")
+        assert.are.equal(RELEASES .. "tag/v1.0.1", love.opened)
+        assert.is_nil(love.asked)
+    end)
+
+    it("are for a release: from the source there is nothing to ask", function()
+        local love = start()
+        run(love, 0.1)
+        assert.is_nil(love.asked)
+        press(love, "u")
+        assert.is_true(love.says("source"))
+        press(love, "return")
+        assert.is_nil(love.asked)
+    end)
+
+    it("clean up after themselves at the next start", function()
+        local love = start({ ["version.txt"] = "1.0.1", ["update/Omnomnibus-1.0.1-setup.exe"] = "program" })
+        assert.is_nil(love.files["update/Omnomnibus-1.0.1-setup.exe"])
+    end)
+
+    it("stop asking when the game stops", function()
+        local love = begin()
+        love.quit()
+        assert.is_true(love.asked[5]:pop())
+    end)
+end)
+
 ---Every file of files.txt: the icons a picture, the sounds their number.
 local function WowFiles()
     local all = {}
@@ -826,7 +1022,7 @@ describe("the desktop game with the game's own files", function()
         end
         love.quit()
         assert.are.equal(
-            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false\nfullscreen false\nwelcomed true\nasked 0\nlanguage en",
+            "look classes\nboard sunkentemple\nfoes creatures\nsounds false\nmusic false\nfullscreen false\nwelcomed true\nupdates true\nbetas false\nasked 0\nlanguage en",
             love.files["settings.txt"]
         )
         local again = start(love.files, art())
@@ -839,7 +1035,7 @@ describe("the desktop game with the game's own files", function()
         local odd = start({ ["settings.txt"] = "look upside\nboard moon\nsounds perhaps\nrubbish" }, art())
         odd.quit()
         assert.are.equal(
-            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true\nfullscreen false\nwelcomed true\nasked 0\nlanguage en",
+            "look races\nboard blackfathom\nfoes adventurers\nsounds true\nmusic true\nfullscreen false\nwelcomed true\nupdates true\nbetas false\nasked 0\nlanguage en",
             odd.files["settings.txt"]
         )
     end)

@@ -2,7 +2,7 @@
 -- stylua: ignore start
 return {
     -- The keys, each with what it does behind the line; two spaces between them.
-    BAR = "Arrows W A S D|move  P|pause  Tab|demo  1 2 3 4|difficulty  T|theme  G|games  H|help  F11|full screen  Esc|quit  L|look  B|board  F|foes  M|sound  N|music",
+    BAR = "Arrows W A S D|move  P|pause  Tab|demo  1 2 3 4|difficulty  T|theme  G|games  H|help  U|updates  F11|full screen  Esc|quit  L|look  B|board  F|foes  M|sound  N|music",
     WELCOME = "Om nom nom! Welcome to Omnomnibus",
     GO = "Ready!",
     STORY = "You are in a maze, and you are hungry. Slurp up everything, and stay out of the hands of the four who hunt you.",
@@ -27,5 +27,20 @@ return {
     THEME = "Theme",
     THEME_HELP = "Up and down to choose, Enter to play on. Links open in your browser.",
     AGAIN = "T: another theme    H: read this again",
+    -- %s: a version, such as 1.0.1; %d%%: how much of it is in.
+    UPDATES = "Updates",
+    UPDATE_THIS = "This is Omnomnibus %s.",
+    UPDATE_SOURCE = "This one runs from the source: git brings its updates.",
+    UPDATE_NONE = "This is the newest version.",
+    UPDATE_SHORT = "%s is here",
+    UPDATE_NEW = "A new version is here: %s.",
+    UPDATE_FAILED = "GitHub gave no good answer. Try again later.",
+    UPDATE_LOADING = "%d%% of %s is in.",
+    UPDATE_PUT = "Enter: put it in place. The game stops for a moment, and starts again by itself.",
+    UPDATE_PAGE = "Enter: open the page where you can download it.",
+    UPDATE_LOOK = "Enter: look for a newer version now.",
+    UPDATE_AT_START = "Look for a newer version when the game starts",
+    UPDATE_BETAS = "Betas too: the next version before it is finished, for who likes to try it",
+    UPDATE_HELP = "This only asks GitHub which versions there are. Nothing about you or your games is sent. U or Esc to play on.",
     START = "Enter to start",
 }

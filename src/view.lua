@@ -529,7 +529,9 @@ return function(Addon, love)
     ---The keys that do something now, in lines of keys with their text, made again when that changes.
     local function KeyLines(scale)
         local art = view.art
-        if keys.bar == L.BAR and keys.scale == scale and keys.art == art then return keys.lines end
+        if keys.bar == L.BAR and keys.scale == scale and keys.art == art and keys.news == view.news then
+            return keys.lines
+        end
         local without = art.own and NOT_IN_PACK or {}
         local font = Font(KEY_SIZE, scale)
         local line = { width = 0 }
@@ -537,7 +539,9 @@ return function(Addon, love)
         for item in (L.BAR .. "  "):gmatch("(.-)  ") do
             local names, text = item:match("^(.-)|(.+)$")
             if not without[names] then
-                local one = { text = text, caps = {}, switch = SWITCHES[names] }
+                local isNews = names == "U" and view.news ~= nil
+                if isNews then text = L.UPDATE_SHORT:format(view.news) end
+                local one = { text = text, caps = {}, switch = SWITCHES[names], isNews = isNews }
                 local x = 0
                 for name in names:gmatch("%S+") do
                     local cap = { name = name, x = x, width = font:getWidth(name) / scale + 2 * KEY_PAD }
@@ -554,7 +558,7 @@ return function(Addon, love)
                 line[#line + 1] = one
             end
         end
-        keys = { bar = L.BAR, scale = scale, art = art, lines = lines }
+        keys = { bar = L.BAR, scale = scale, art = art, news = view.news, lines = lines }
         return lines
     end
 
@@ -574,7 +578,7 @@ return function(Addon, love)
                     Color("big", alpha)
                     Text(cap.name, KEY_SIZE, x, y + 1, cap.width, "center", scale)
                 end
-                Color("spirit", alpha)
+                Color(one.isNews and "big" or "spirit", alpha)
                 Text(one.text, KEY_SIZE, left + one.x + one.textX, y + 1, one.width, "left", scale)
             end
             y = y + KEY_LINE

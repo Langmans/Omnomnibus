@@ -14,6 +14,8 @@ Addon.db = {
         music = true,
         fullscreen = false,
         welcomed = false,
+        updates = true,
+        betas = false,
     },
 }
 
@@ -238,8 +240,10 @@ local CHOICES = {
     fullscreen = ON_OFF,
     -- Whether the welcome has been read.
     welcomed = ON_OFF,
+    updates = ON_OFF,
+    betas = ON_OFF,
 }
-local SETTING_ORDER = { "look", "board", "foes", "sounds", "music", "fullscreen", "welcomed" }
+local SETTING_ORDER = { "look", "board", "foes", "sounds", "music", "fullscreen", "welcomed", "updates", "betas" }
 
 local function SaveSettings()
     local lines = {}
@@ -250,6 +254,13 @@ local function SaveSettings()
     lines[#lines + 1] = "asked " .. (Addon.db.profile.asked or 0)
     lines[#lines + 1] = "language " .. language.current.code
     love.filesystem.write(SETTINGS, table.concat(lines, "\n"))
+end
+
+local updates = require("src.updates")(love, view, Addon.L, Addon.db.profile, windows, SaveSettings)
+
+---@return boolean whether a screen is over the board, while the game waits
+local function IsCovered()
+    return themes.shown or welcome.shown or checklist.shown or updates.shown
 end
 
 local function LoadSettings()
@@ -290,6 +301,7 @@ function love.load(words)
     local again = checklist.Again()
     checklist.shown = not demo and not welcome.shown and again > (Addon.db.profile.asked or 0)
     Addon.db.profile.asked = again
+    updates.Begin()
     if demo then
         controller:StartDemo()
     else
@@ -319,7 +331,7 @@ function love.directorydropped(folder)
     -- Whoever drags it on has read what it is for.
     Addon.db.profile.welcomed = true
     dropped = { folder = folder }
-    welcome.shown, checklist.shown = false, false
+    welcome.shown, checklist.shown, updates.shown = false, false, false
     themes.shown, themes.message = true, Addon.L.MOMENT
 end
 
@@ -328,7 +340,8 @@ function love.update(elapsed)
         Take(dropped.folder)
         dropped = nil
     end
-    if themes.shown or welcome.shown or checklist.shown then
+    updates.Update()
+    if IsCovered() then
         if view.art.Stop then view.art.Stop() end
         view:PlayMusic(Addon.db.profile.music)
     else
@@ -340,10 +353,11 @@ function love.update(elapsed)
 end
 
 function love.draw()
-    view:Paint(themes.shown or welcome.shown or checklist.shown)
+    view:Paint(IsCovered())
     if themes.shown then themes.Paint() end
     if welcome.shown then welcome.Paint() end
     if checklist.shown then checklist.Paint() end
+    if updates.shown then updates.Paint() end
     if dropped then dropped.said = true end
 end
 
@@ -360,6 +374,8 @@ function love.mousepressed(x, y)
     elseif welcome.shown then
         welcome.Click(x, y)
         AfterWelcome()
+    elseif updates.shown then
+        updates.Click(x, y)
     elseif not checklist.shown and view.art.Click then
         view.art.Click()
     end
@@ -379,6 +395,9 @@ function love.keypressed(key)
     elseif checklist.shown then
         checklist.Key(key)
         if not checklist.shown then controller.game.paused = false end
+    elseif updates.shown then
+        updates.Key(key)
+        if not updates.shown then controller.game.paused = false end
     elseif themes.shown and key ~= "g" then
         themes.Key(key)
         if not themes.shown then controller.game.paused = false end
@@ -403,6 +422,8 @@ function love.keypressed(key)
         themes.shown, themes.message, checklist.shown = false, nil, true
     elseif key == "h" then
         welcome.shown = true
+    elseif key == "u" then
+        updates.shown = true
     elseif key == "f" then
         profile.foes = NEXT_FOES[profile.foes]
         view.Cast()
@@ -427,6 +448,7 @@ function love.focus(focused)
 end
 
 function love.quit()
+    updates.End()
     controller:KeepBest()
     Save()
     SaveSettings()

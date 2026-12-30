@@ -14,6 +14,7 @@ Windows does not know this program and may say "Windows protected your PC". Then
   T                   the theme, and who made it
   Tab                 the game plays by itself, and back
   M  N                sounds, music
+  U                   updates
   H                   the welcome again, and the language
   F11                 full screen
   Esc                 stop
@@ -22,4 +23,5 @@ Do you have WoW: Forever, Diablo II: Resurrected, Warcraft III: Reforged, Age of
 Duke Nukem 3D, Red Alert 2: Yuri's Revenge, Tiberian Sun, Generals: Zero Hour or Dungeon Keeper 2? Drag the folder of
 that game, or its shortcut, onto the window, and its voices, sounds and music are in here too.
 
-The best scores are kept in %APPDATA%\Omnomnibus. To be rid of the game, delete this folder and that one.
+The best scores are kept in %APPDATA%\Omnomnibus. To be rid of the game, remove it in
+the list of apps of Windows, or delete this folder when you unpacked it yourself.
