@@ -1,15 +1,10 @@
 # Changelog
 
-## 1.1.0-beta.2
+## 1.1.0
 
-- Diablo II, Red Alert 2, Age of Empires II, Tiberian Sun and Generals have powers of their own too, each painted, with a sound and a line. With
-  the game they sound as there; drag it onto the window once more for that.
-
-## 1.1.0-beta.1
-
-- Warcraft III and Dungeon Keeper 2 have powers of their own: a Scroll of Speed, a Frost Nova, a Goblin Land Mine, Wind Walk and a Divine
-  Shield in the first; burning feet, ice, a pot of fire, a faded imp and an iron shield in the second. They are painted, and have a sound
-  each.
+- Every theme of a game has powers of its own, each painted, with a sound and a line. New are those of seven: Diablo II, Warcraft III,
+  Age of Empires II, Red Alert 2, Tiberian Sun, Generals and Dungeon Keeper 2. A Frost Nova in the first, an Iron Curtain in Red Alert 2,
+  a petard, an ion cannon, and burning feet for the imp.
 - With the game they sound as there, and in Warcraft III they have its icons. Drag the game onto the window once more for that.
 
 ## 1.0.0
