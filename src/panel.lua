@@ -6,6 +6,8 @@ local BOX, BOX_ROOM = 12, 24
 local TICKED, HALF, EMPTY = { 0.45, 0.85, 0.45 }, { 1, 0.85, 0.3 }, { 0.45, 0.52, 0.55 }
 -- Round the rows: above them and below. What it leaves free at the bottom, for the keys, and least at the top.
 local ABOVE, BELOW, KEYS, TOP = 16, 10, 52, 4
+-- Where the line with the score ends.
+local STATS = 40
 
 ---@class PanelRow
 ---@field text? string
@@ -92,12 +94,15 @@ return function(love, view, Rows)
         local x, y = (fullWidth - WIDTH) / 2, (fullHeight - height) / 2
         -- In the middle, or higher when it would lie over the keys.
         y = math.max(math.min(y, fullHeight - KEYS - BELOW - height), TOP + ABOVE)
+        -- The line with the score is seen whole, or not at all.
+        local from, bottom = y - ABOVE, y + height + BELOW
+        if from < STATS then from = 0 end
         places = {}
         g.push()
         g.translate(left, top)
         g.scale(scale)
         g.setColor(0.02, 0.05, 0.08, 0.94)
-        g.rectangle("fill", x - 20, y - ABOVE, WIDTH + 40, height + ABOVE + BELOW, 8)
+        g.rectangle("fill", x - 20, from, WIDTH + 40, bottom - from, 8)
         for _, row in ipairs(rows) do
             Draw(row, x, y, WIDTH, scale)
             y = y + Height(row, scale)

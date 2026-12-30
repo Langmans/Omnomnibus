@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The welcome no longer cuts the line with the score in half.
+- The pictures in the documentation show the key U, for the updates.
+
+## 1.0.0-beta.1
+
 - An installer: a shortcut in the Start menu, nobody needs to be an administrator, and it goes away through the list of apps of Windows. The
   zip stays.
 - The game says when there is a newer version, and puts it in place when you press U and Enter. It asks GitHub for that when it starts;

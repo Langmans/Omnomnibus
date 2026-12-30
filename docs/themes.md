@@ -38,7 +38,7 @@ The shortcut of a game on your desktop will do in place of its folder, also one 
 **G** shows which games are here, what is missing of them, and which folder to drag onto the window. When a new version of
 Omnomnibus needs more of a game than you dragged before, this screen comes by itself, once.
 
-![Your games: some are here, two miss a few files, and others are not here yet](games.jpg)
+![Your games: some are here, three miss a file or two, and one is not here yet](games.jpg)
 
 The voices of a game speak the language you have it in, as they are taken out of your own copy. For another one, change the
 language of the game in Steam (right-click, *Properties*, *Language*) or in Battle.net, and drag its folder onto the window
