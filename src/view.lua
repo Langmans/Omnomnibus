@@ -295,7 +295,10 @@ return function(Addon, love)
     end
 
     function view:OnEvent(event, which)
-        if event == "level" then Cast() end
+        if event == "level" then
+            if self.art.NextLevel then self.art.NextLevel() end
+            Cast()
+        end
         if self.art.OnEvent then self.art.OnEvent(event, which) end
         if not self.art.own then
             Addon.Voices.Play(event, which)

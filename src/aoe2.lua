@@ -149,20 +149,6 @@ return function(love, list, open, Addon, pack)
     local art, own = require("src.gameart")(love, list, open, pack, THEME)
     local images = {}
 
-    ---A picture cut round, each pixel changed.
-    ---@param pixels table
-    ---@param Change fun(r: number, g: number, b: number, a: number): number, number, number
-    ---@return table image
-    local function Round(pixels, Change)
-        local middle = pixels:getWidth() / 2
-        pixels:mapPixel(function(x, y, r, green, b, a)
-            local away = math.sqrt((x + 0.5 - middle) ^ 2 + (y + 0.5 - middle) ^ 2)
-            r, green, b = Change(r, green, b, a)
-            return r, green, b, math.max(0, math.min(1, middle - away))
-        end)
-        return g.newImage(pixels, { mipmaps = true })
-    end
-
     ---Somebody of the game in the colour of a player.
     ---@param who string
     ---@param color number[]
@@ -174,7 +160,7 @@ return function(love, list, open, Addon, pack)
             local left, top, size = unpack(PARTS[who])
             local part = love.image.newImageData(size, size)
             part:paste(whole, 0, 0, left, top, size, size)
-            return Round(part, function(r, green, b, a)
+            return own.Round(part, function(r, green, b, a)
                 local behind = math.max(0, 1 - 10 * math.max(r, green, b)) * BEHIND
                 local function Mix(value, colour)
                     return math.min(1, LIGHTER * value * (a + (1 - a) * colour) + behind * colour)

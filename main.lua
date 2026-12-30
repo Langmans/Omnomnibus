@@ -360,6 +360,8 @@ function love.mousepressed(x, y)
     elseif welcome.shown then
         welcome.Click(x, y)
         AfterWelcome()
+    elseif not checklist.shown and view.art.Click then
+        view.art.Click()
     end
 end
 

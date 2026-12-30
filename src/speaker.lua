@@ -31,15 +31,16 @@ return function(love, art, own, Addon, speaker)
     local PlayAny = art.Play
     ---@param sound number|string
     ---@param volume number?
+    ---@param which number?
     ---@return table? source
-    function art.Play(sound, volume)
+    function art.Play(sound, volume, which)
         local name = own.Named(sound)
         if speaker.foe and type(name) == "string" and name:find(speaker.foe) then
             if line then line:stop() end
-            theirs = PlayAny(sound, volume)
+            theirs = PlayAny(sound, volume, which)
             return theirs
         end
-        if not speaker.said[name] then return PlayAny(sound, volume) end
+        if not speaker.said[name] then return PlayAny(sound, volume, which) end
         if name == speaker.joke and own.Part() then return end
         if line and line:isPlaying() then
             if speaker.patient then

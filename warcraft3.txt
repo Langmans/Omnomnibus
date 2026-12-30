@@ -1,0 +1,140 @@
+# What the theme Warcraft III takes out of the game on this computer, by the names its own list has for the files.
+# A sound ends with when it is heard there: ready, what when he is chosen, yes when he is sent, yesattack and warcry when he goes
+# to fight, pissed when he is clicked on again and again.
+# Those of poke come in this order. The lurker is the murloc, a name that is taken here.
+# picture <name> <file>
+# board <name> <wall> <floor>
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+# font title <file>
+picture peon webui/abilityicons/sd/opeo.png
+picture peasant webui/abilityicons/sd/hpea.png
+picture acolyte webui/abilityicons/sd/uaco.png
+picture wisp webui/abilityicons/sd/ewsp.png
+picture rage webui/abilityicons/sd/ablo.png
+picture footman webui/abilityicons/sd/hfoo.png
+picture knight webui/abilityicons/sd/hkni.png
+picture rifleman webui/abilityicons/sd/hrif.png
+picture sorceress webui/abilityicons/sd/hsor.png
+picture grunt webui/abilityicons/sd/ogru.png
+picture raider webui/abilityicons/sd/orai.png
+picture headhunter webui/abilityicons/sd/ohun.png
+picture shaman webui/abilityicons/sd/oshm.png
+picture huntress webui/abilityicons/sd/esen.png
+picture archer webui/abilityicons/sd/earc.png
+picture druid webui/abilityicons/sd/edoc.png
+picture dryad webui/abilityicons/sd/edry.png
+picture abomination webui/abilityicons/sd/uabo.png
+picture ghoul webui/abilityicons/sd/ugho.png
+picture cryptfiend webui/abilityicons/sd/ucry.png
+picture necromancer webui/abilityicons/sd/unec.png
+picture ogre webui/abilityicons/sd/nogr.png
+picture lurker webui/abilityicons/sd/nmrl.png
+picture gnoll webui/abilityicons/sd/ngna.png
+picture kobold webui/abilityicons/sd/nkob.png
+picture sheep replaceabletextures/commandbuttons/btnflyingsheep.dds
+picture coin textures/goldcoin.dds
+board keep terrainart/cityscape/city_bricktiles_diffuse.dds terrainart/lordaeronsummer/lords_grass_diffuse.dds
+board mine terrainart/barrens/barrens_rock_diffuse.dds terrainart/barrens/barrens_dirt_diffuse.dds
+board ice terrainart/icecrown/ice_tiledbricks_diffuse.dds terrainart/icecrown/ice_snow_diffuse.dds
+font title fonts/frizqt__.ttf
+sound peon-level units/orc/peon/peonready1.ogg units/orc/peon/peonwhat1.ogg units/orc/peon/peonwhat2.ogg units/orc/peon/peonwhat3.ogg units/orc/peon/peonwhat4.ogg  # something need doing?
+sound peon-rage units/orc/peon/peonwarcry1.ogg units/orc/peon/peonyesattack1.ogg units/orc/peon/peonyesattack2.ogg units/orc/peon/peonyesattack3.ogg  # get 'em!
+sound peon-pleased units/orc/peon/peonyes1.ogg units/orc/peon/peonyes2.ogg units/orc/peon/peonyes3.ogg units/orc/peon/peonyes4.ogg
+sound peon-chat units/orc/peon/peonyes1.ogg units/orc/peon/peonyes2.ogg units/orc/peon/peonyes3.ogg units/orc/peon/peonyes4.ogg  # work, work
+sound peon-what units/orc/peon/peonwhat1.ogg units/orc/peon/peonwhat2.ogg units/orc/peon/peonwhat3.ogg units/orc/peon/peonwhat4.ogg
+sound peon-damn units/orc/peon/peonpissed1.ogg units/orc/peon/peonpissed2.ogg  # me busy, leave me alone
+sound peon-death units/orc/peon/peondeath.ogg
+sound peon-poke units/orc/peon/peonpissed1.ogg units/orc/peon/peonpissed2.ogg units/orc/peon/peonpissed3.ogg units/orc/peon/peonpissed4.ogg
+sound peasant-level units/human/peasant/peasantready1.ogg units/human/peasant/peasantwhat1.ogg units/human/peasant/peasantwhat2.ogg units/human/peasant/peasantwhat3.ogg units/human/peasant/peasantwhat4.ogg
+sound peasant-rage units/human/peasant/peasantwarcry1.ogg units/human/peasant/peasantyesattack1.ogg units/human/peasant/peasantyesattack2.ogg units/human/peasant/peasantyesattack3.ogg units/human/peasant/peasantyesattack4.ogg
+sound peasant-pleased units/human/peasant/peasantyes1.ogg units/human/peasant/peasantyes2.ogg units/human/peasant/peasantyes3.ogg units/human/peasant/peasantyes4.ogg
+sound peasant-chat units/human/peasant/peasantyes1.ogg units/human/peasant/peasantyes2.ogg units/human/peasant/peasantyes3.ogg units/human/peasant/peasantyes4.ogg
+sound peasant-what units/human/peasant/peasantwhat1.ogg units/human/peasant/peasantwhat2.ogg units/human/peasant/peasantwhat3.ogg units/human/peasant/peasantwhat4.ogg
+sound peasant-damn units/human/peasant/peasantpissed1.ogg units/human/peasant/peasantpissed2.ogg
+sound peasant-death units/human/peasant/peasantdeath.ogg
+sound peasant-poke units/human/peasant/peasantpissed1.ogg units/human/peasant/peasantpissed2.ogg units/human/peasant/peasantpissed3.ogg units/human/peasant/peasantpissed4.ogg units/human/peasant/peasantpissed5.ogg
+sound acolyte-level units/undead/acolyte/acolyteready1.ogg units/undead/acolyte/acolytewhat1.ogg units/undead/acolyte/acolytewhat2.ogg units/undead/acolyte/acolytewhat3.ogg units/undead/acolyte/acolytewhat4.ogg units/undead/acolyte/acolytewhat5.ogg
+sound acolyte-rage units/undead/acolyte/acolytewarcry1.ogg units/undead/acolyte/acolyteyesattack1.ogg units/undead/acolyte/acolyteyesattack2.ogg units/undead/acolyte/acolyteyesattack3.ogg
+sound acolyte-pleased units/undead/acolyte/acolyteyes1.ogg units/undead/acolyte/acolyteyes2.ogg units/undead/acolyte/acolyteyes3.ogg units/undead/acolyte/acolyteyes4.ogg
+sound acolyte-chat units/undead/acolyte/acolyteyes1.ogg units/undead/acolyte/acolyteyes2.ogg units/undead/acolyte/acolyteyes3.ogg units/undead/acolyte/acolyteyes4.ogg
+sound acolyte-what units/undead/acolyte/acolytewhat1.ogg units/undead/acolyte/acolytewhat2.ogg units/undead/acolyte/acolytewhat3.ogg units/undead/acolyte/acolytewhat4.ogg units/undead/acolyte/acolytewhat5.ogg
+sound acolyte-damn units/undead/acolyte/acolytepissed1.ogg units/undead/acolyte/acolytepissed2.ogg
+sound acolyte-death units/undead/acolyte/acolytedeath1.ogg
+sound acolyte-poke units/undead/acolyte/acolytepissed1.ogg units/undead/acolyte/acolytepissed2.ogg units/undead/acolyte/acolytepissed3.ogg units/undead/acolyte/acolytepissed4.ogg units/undead/acolyte/acolytepissed5.ogg units/undead/acolyte/acolytepissed6.ogg units/undead/acolyte/acolytepissed7.ogg units/undead/acolyte/acolytepissed8.ogg
+sound wisp-level units/nightelf/wisp/wispready1.ogg units/nightelf/wisp/wispwhat1.ogg units/nightelf/wisp/wispwhat2.ogg units/nightelf/wisp/wispwhat3.ogg
+sound wisp-rage units/nightelf/wisp/wispyes1.ogg units/nightelf/wisp/wispyes2.ogg units/nightelf/wisp/wispyes3.ogg
+sound wisp-pleased units/nightelf/wisp/wispyes1.ogg units/nightelf/wisp/wispyes2.ogg units/nightelf/wisp/wispyes3.ogg
+sound wisp-chat units/nightelf/wisp/wispyes1.ogg units/nightelf/wisp/wispyes2.ogg units/nightelf/wisp/wispyes3.ogg
+sound wisp-what units/nightelf/wisp/wispwhat1.ogg units/nightelf/wisp/wispwhat2.ogg units/nightelf/wisp/wispwhat3.ogg
+sound wisp-damn units/nightelf/wisp/wisppissed1.ogg units/nightelf/wisp/wisppissed2.ogg
+sound wisp-death units/nightelf/wisp/wispdeath1.ogg
+sound wisp-poke units/nightelf/wisp/wisppissed1.ogg units/nightelf/wisp/wisppissed2.ogg units/nightelf/wisp/wisppissed3.ogg
+sound footman units/human/footman/footmanwarcry1.ogg units/human/footman/footmanyesattack1.ogg units/human/footman/footmanyesattack2.ogg units/human/footman/footmanyesattack3.ogg
+sound footman-rude units/human/footman/footmanpissed1.ogg units/human/footman/footmanpissed2.ogg units/human/footman/footmanpissed3.ogg units/human/footman/footmanpissed4.ogg  # it's only a flesh wound
+sound footman-death units/human/footman/footmandeath.ogg
+sound knight units/human/knight/knightwarcry1.ogg units/human/knight/knightyesattack1.ogg units/human/knight/knightyesattack2.ogg units/human/knight/knightyesattack3.ogg
+sound knight-rude units/human/knight/knightpissed1.ogg units/human/knight/knightpissed2.ogg units/human/knight/knightpissed3.ogg units/human/knight/knightpissed4.ogg units/human/knight/knightpissed5.ogg units/human/knight/knightpissed6.ogg
+sound knight-death units/human/knight/knightdeath.ogg
+sound rifleman units/human/rifleman/riflemanwarcry1.ogg units/human/rifleman/riflemanyesattack1.ogg units/human/rifleman/riflemanyesattack2.ogg units/human/rifleman/riflemanyesattack3.ogg units/human/rifleman/riflemanyesattack4.ogg
+sound rifleman-rude units/human/rifleman/riflemanpissed1.ogg units/human/rifleman/riflemanpissed2.ogg units/human/rifleman/riflemanpissed3.ogg units/human/rifleman/riflemanpissed4.ogg units/human/rifleman/riflemanpissed5.ogg units/human/rifleman/riflemanpissed6.ogg units/human/rifleman/riflemanpissed7.ogg units/human/rifleman/riflemanpissed8.ogg
+sound rifleman-death units/human/rifleman/riflemandeath.ogg
+sound sorceress units/human/sorceress/sorceresswarcry1.ogg units/human/sorceress/sorceressyesattack1.ogg units/human/sorceress/sorceressyesattack2.ogg units/human/sorceress/sorceressyesattack3.ogg
+sound sorceress-rude units/human/sorceress/sorceresspissed1.ogg units/human/sorceress/sorceresspissed2.ogg units/human/sorceress/sorceresspissed3.ogg units/human/sorceress/sorceresspissed4.ogg units/human/sorceress/sorceresspissed5.ogg units/human/sorceress/sorceresspissed6.ogg
+sound sorceress-death units/human/sorceress/sorceressdeath.ogg
+sound grunt units/orc/grunt/gruntwarcry1.ogg units/orc/grunt/gruntyesattack1.ogg units/orc/grunt/gruntyesattack2.ogg units/orc/grunt/gruntyesattack3.ogg
+sound grunt-rude units/orc/grunt/gruntpissed1.ogg units/orc/grunt/gruntpissed2.ogg units/orc/grunt/gruntpissed3.ogg units/orc/grunt/gruntpissed4.ogg units/orc/grunt/gruntpissed5.ogg units/orc/grunt/gruntpissed6.ogg units/orc/grunt/gruntpissed7.ogg
+sound grunt-death units/orc/grunt/gruntdeath.ogg
+sound raider units/orc/wolfrider/wolfriderwarcry1.ogg units/orc/wolfrider/wolfrideryesattack1.ogg units/orc/wolfrider/wolfrideryesattack2.ogg units/orc/wolfrider/wolfrideryesattack3.ogg
+sound raider-rude units/orc/wolfrider/wolfriderpissed1.ogg units/orc/wolfrider/wolfriderpissed2.ogg units/orc/wolfrider/wolfriderpissed3.ogg units/orc/wolfrider/wolfriderpissed4.ogg
+sound raider-death units/orc/wolfrider/raiderdeath.ogg
+sound headhunter units/orc/headhunter/headhunterwarcry1.ogg units/orc/headhunter/headhunteryesattack1.ogg units/orc/headhunter/headhunteryesattack2.ogg units/orc/headhunter/headhunteryesattack3.ogg
+sound headhunter-rude units/orc/headhunter/headhunterpissed1.ogg units/orc/headhunter/headhunterpissed2.ogg units/orc/headhunter/headhunterpissed3.ogg units/orc/headhunter/headhunterpissed4.ogg units/orc/headhunter/headhunterpissed5.ogg
+sound headhunter-death units/orc/headhunter/headhunterdeath.ogg
+sound shaman units/orc/shaman/shamanwarcry1.ogg units/orc/shaman/shamanyesattack1.ogg units/orc/shaman/shamanyesattack2.ogg units/orc/shaman/shamanyesattack3.ogg units/orc/shaman/shamanyesattack4.ogg
+sound shaman-rude units/orc/shaman/shamanpissed1.ogg units/orc/shaman/shamanpissed2.ogg units/orc/shaman/shamanpissed3.ogg units/orc/shaman/shamanpissed4.ogg units/orc/shaman/shamanpissed5.ogg units/orc/shaman/shamanpissed6.ogg units/orc/shaman/shamanpissed7.ogg
+sound shaman-death units/orc/shaman/shamandeath.ogg
+sound huntress units/nightelf/huntress/huntresswarcry1.ogg units/nightelf/huntress/huntressyesattack1.ogg units/nightelf/huntress/huntressyesattack2.ogg units/nightelf/huntress/huntressyesattack3.ogg units/nightelf/huntress/huntressyesattack4.ogg units/nightelf/huntress/huntressyesattack5.ogg
+sound huntress-rude units/nightelf/huntress/huntresspissed1.ogg units/nightelf/huntress/huntresspissed2.ogg units/nightelf/huntress/huntresspissed3.ogg units/nightelf/huntress/huntresspissed4.ogg units/nightelf/huntress/huntresspissed5.ogg units/nightelf/huntress/huntresspissed6.ogg units/nightelf/huntress/huntresspissed7.ogg units/nightelf/huntress/huntresspissed8.ogg
+sound huntress-death units/nightelf/huntress/sentineldeath1.ogg
+sound archer units/nightelf/archer/archerwarcry1.ogg units/nightelf/archer/archeryesattack1.ogg units/nightelf/archer/archeryesattack2.ogg units/nightelf/archer/archeryesattack3.ogg units/nightelf/archer/archeryesattack4.ogg
+sound archer-rude units/nightelf/archer/archerpissed1.ogg units/nightelf/archer/archerpissed2.ogg units/nightelf/archer/archerpissed3.ogg units/nightelf/archer/archerpissed4.ogg units/nightelf/archer/archerpissed5.ogg units/nightelf/archer/archerpissed6.ogg units/nightelf/archer/archerpissed7.ogg units/nightelf/archer/archerpissed8.ogg
+sound archer-death units/nightelf/archer/archerdeath1.ogg
+sound druid units/nightelf/druidoftheclaw/druidoftheclawwarcry1.ogg units/nightelf/druidoftheclaw/druidoftheclawyesattack1.ogg units/nightelf/druidoftheclaw/druidoftheclawyesattack2.ogg units/nightelf/druidoftheclaw/druidoftheclawyesattack3.ogg
+sound druid-rude units/nightelf/druidoftheclaw/druidoftheclawpissed1.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed2.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed3.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed4.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed5.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed6.ogg units/nightelf/druidoftheclaw/druidoftheclawpissed7.ogg
+sound druid-death units/nightelf/druidoftheclaw/druidoftheclawdeath1.ogg
+sound dryad units/nightelf/dryad/dryadwarcry1.ogg units/nightelf/dryad/dryadyesattack2.ogg units/nightelf/dryad/dryadyesattack3.ogg units/nightelf/dryad/dryadyesattack4.ogg
+sound dryad-rude units/nightelf/dryad/dryadpissed1.ogg units/nightelf/dryad/dryadpissed2.ogg units/nightelf/dryad/dryadpissed3.ogg units/nightelf/dryad/dryadpissed4.ogg units/nightelf/dryad/dryadpissed5.ogg units/nightelf/dryad/dryadpissed6.ogg units/nightelf/dryad/dryadpissed7.ogg units/nightelf/dryad/dryadpissed8.ogg units/nightelf/dryad/dryadpissed9.ogg
+sound dryad-death units/nightelf/dryad/dryaddeath1.ogg
+sound abomination units/undead/abomination/abominationwarcry1.ogg units/undead/abomination/abominationyesattack1.ogg units/undead/abomination/abominationyesattack2.ogg units/undead/abomination/abominationyesattack3.ogg units/undead/abomination/abominationyesattack4.ogg
+sound abomination-rude units/undead/abomination/abominationpissed1.ogg units/undead/abomination/abominationpissed2.ogg units/undead/abomination/abominationpissed3.ogg units/undead/abomination/abominationpissed4.ogg units/undead/abomination/abominationpissed5.ogg units/undead/abomination/abominationpissed6.ogg
+sound abomination-death units/undead/abomination/abominationdeath1.ogg
+sound ghoul units/undead/ghoul/ghoulwarcry1.ogg units/undead/ghoul/ghoulyesattack1.ogg units/undead/ghoul/ghoulyesattack2.ogg units/undead/ghoul/ghoulyesattack3.ogg units/undead/ghoul/ghoulyesattack4.ogg
+sound ghoul-rude units/undead/ghoul/ghoulpissed1.ogg units/undead/ghoul/ghoulpissed2.ogg units/undead/ghoul/ghoulpissed3.ogg units/undead/ghoul/ghoulpissed4.ogg  # we eat dead people
+sound ghoul-death units/undead/ghoul/ghouldeath.ogg
+sound cryptfiend units/undead/cryptfiend/cryptfiendwarcry1.ogg units/undead/cryptfiend/cryptfiendyesattack1.ogg units/undead/cryptfiend/cryptfiendyesattack2.ogg units/undead/cryptfiend/cryptfiendyesattack3.ogg
+sound cryptfiend-rude units/undead/cryptfiend/cryptfiendpissed1.ogg units/undead/cryptfiend/cryptfiendpissed2.ogg units/undead/cryptfiend/cryptfiendpissed3.ogg units/undead/cryptfiend/cryptfiendpissed4.ogg units/undead/cryptfiend/cryptfiendpissed5.ogg units/undead/cryptfiend/cryptfiendpissed6.ogg units/undead/cryptfiend/cryptfiendpissed7.ogg
+sound cryptfiend-death units/undead/cryptfiend/pitfienddeath1.ogg
+sound necromancer units/undead/necromancer/necromancerwarcry1.ogg units/undead/necromancer/necromanceryesattack1.ogg units/undead/necromancer/necromanceryesattack2.ogg units/undead/necromancer/necromanceryesattack3.ogg
+sound necromancer-rude units/undead/necromancer/necromancerpissed1.ogg units/undead/necromancer/necromancerpissed2.ogg units/undead/necromancer/necromancerpissed3.ogg units/undead/necromancer/necromancerpissed4.ogg units/undead/necromancer/necromancerpissed5.ogg
+sound necromancer-death units/undead/necromancer/necromancerdeath.ogg
+sound ogre units/creeps/ogre/ogrewarcry1.ogg units/creeps/ogre/ogreyesattack1.ogg units/creeps/ogre/ogreyesattack2.ogg units/creeps/ogre/ogreyesattack3.ogg
+sound ogre-rude units/creeps/ogre/ogrepissed1.ogg units/creeps/ogre/ogrepissed2.ogg units/creeps/ogre/ogrepissed3.ogg units/creeps/ogre/ogrepissed4.ogg units/creeps/ogre/ogrepissed5.ogg
+sound ogre-death units/creeps/ogre/ogredeath1.ogg
+sound lurker units/creeps/murloc/murlocyesattack1.ogg units/creeps/murloc/murlocyesattack2.ogg units/creeps/murloc/murlocyesattack3.ogg
+sound lurker-rude units/creeps/murloc/murlocpissed1.ogg units/creeps/murloc/murlocpissed2.ogg units/creeps/murloc/murlocpissed3.ogg
+sound lurker-death units/creeps/murloc/murlocdeath.ogg
+sound gnoll units/creeps/gnoll/gnollyesattack1.ogg units/creeps/gnoll/gnollyesattack2.ogg units/creeps/gnoll/gnollyesattack3.ogg
+sound gnoll-rude units/creeps/gnoll/gnollpissed1.ogg units/creeps/gnoll/gnollpissed2.ogg units/creeps/gnoll/gnollpissed3.ogg units/creeps/gnoll/gnollpissed4.ogg
+sound gnoll-death units/creeps/gnoll/gnolldeath.ogg
+sound kobold units/creeps/kobold/koboldyesattack1.ogg units/creeps/kobold/koboldyesattack2.ogg units/creeps/kobold/koboldyesattack3.ogg
+sound kobold-rude units/creeps/kobold/koboldpissed1.ogg units/creeps/kobold/koboldpissed2.ogg units/creeps/kobold/koboldpissed3.ogg units/creeps/kobold/koboldpissed4.ogg
+sound kobold-death units/creeps/kobold/kobolddeath.ogg
+sound control abilities/spells/orc/bloodlust/bloodlusttarget.ogg
+sound coin abilities/spells/items/resourceitems/receivegold.ogg
+sound cleared sound/buildings/orc/peonjobdone.ogg
+sound extraLife sound/interface/secretfound.ogg
+sound over sound/interface/questfailed.ogg
+sound sheep units/critters/sheep/sheepwhat1.ogg units/critters/sheep/sheepwhat2.ogg
+sound boom units/creeps/goblinsapper/sapperblowsup.ogg
+music all sound/music/mp3music/orc1.mp3 sound/music/mp3music/orc2.mp3 sound/music/mp3music/human1.mp3 sound/music/mp3music/human2.mp3 sound/music/mp3music/undead1.mp3 sound/music/mp3music/nightelf1.mp3

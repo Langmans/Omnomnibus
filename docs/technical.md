@@ -18,10 +18,10 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/robot.lua` | the themes of other games, and one of our own, on what they share: `src/gameart.lua`; the last four also `src/painted.lua` |
+| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/warcraft3.lua`, `src/robot.lua` | the themes of other games, and one of our own, on what they share: `src/gameart.lua`; the last five also `src/painted.lua` |
 | `src/jungle.lua`, `src/stars.lua`, `src/elf.lua`, `src/plumber.lua` | themes of our own, on `src/original.lua` |
 | `src/speaker.lua`, `src/party.lua` | what some of those have: somebody who has something to say about everything; and rain and lights |
-| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt` |
+| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt`, `warcraft3.txt` |
 | `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's, of World of Warcraft out of every version that is there |
 | `src/db2.lua` | reads a table of World of Warcraft, for who can be what |
 | `src/shortcut.lua` | the folder a shortcut leads to, for who drags that onto the window: one of [Windows](https://learn.microsoft.com/openspecs/windows_protocols/ms-shllink) or of Steam |
@@ -38,8 +38,10 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/night.py`, `tools/robot-sounds.json` | the music and the sounds of the robot |
 | `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and a tune |
 | `tools/tales.py`, `tools/tale-sounds.json` | those of the stars, the elf and the plumber, and Duke's bombs |
+| `tools/warcraft-sounds.json` | the chimes and the bang of Warcraft III |
 | `tools/powers.py` | draws the powers, and makes their sounds |
 | `tools/film.py`, `tools/film.lua` | makes the [films](films.md) |
+| `tools/hidden.py` | runs the game on a desktop nobody sees, so that its window leaves the keyboard alone |
 | `tools/posters.py` | makes the stills of those films, and the moving picture of the README |
 | `tools/horn.py` | makes a horn |
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
@@ -75,7 +77,7 @@ To follow the addon's rules: `git submodule update --remote murgulp`, and commit
 How the files of the games are put together:
 
 - the storage of an installed game: [CASC](https://wowdev.wiki/CASC) on wowdev.wiki;
-- the names in the storage of Diablo II: Resurrected: [TVFS](https://wowdev.wiki/TVFS) on wowdev.wiki. How its
+- the names in the storage of Diablo II: Resurrected and Warcraft III: Reforged: [TVFS](https://wowdev.wiki/TVFS) on wowdev.wiki. How its
   `.sprite` and `.texture` files are made was found by looking at them; the latter go to LÖVE as
   [DDS](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header);
 - the pictures of World of Warcraft: [BLP](https://wowdev.wiki/BLP) on wowdev.wiki, and Microsoft's

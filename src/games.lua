@@ -48,6 +48,14 @@ local games = {
         module = "src.diablo",
     },
     {
+        title = "Warcraft III",
+        drop = "Warcraft III",
+        products = { "w3" },
+        list = "warcraft3.txt",
+        folder = "warcraft3",
+        module = "src.warcraft3",
+    },
+    {
         title = "Age of Empires II: DE",
         drop = "AoE2DE",
         program = "AoE2DE_s.exe",

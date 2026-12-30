@@ -1,4 +1,4 @@
-"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf and plumber, as painted.py does painted/diablo2.
+"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber and warcraft3, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
     python tools/painted_more.py cut <folder> <theme> [names]
@@ -31,6 +31,7 @@ DEEP = "A painted game portrait in the style of dark humorous fantasy, oil paint
 
 SPACE = "A painted game portrait in the style of the cover of an old science fiction novel, oil paint, strong warm light: "
 TALE = "A painted game portrait in the style of a warm fairy tale book, soft brush strokes, golden light: "
+REALM = "A painted game portrait in the style of a colourful heroic fantasy strategy game, bold brush strokes, strong light from above: "
 PIPES = "A painted game portrait in the style of a bright cheerful cartoon, bold brush strokes, thick dark outline: "
 
 THEMES = {
@@ -221,6 +222,39 @@ THEMES = {
         "bath-wall": FLAT[0] + "glossy turquoise square bathroom tiles with white joints." + FLAT[1],
         "bath-floor": FLAT[0] + "small dark navy blue hexagonal floor tiles, a few of them lighter." + FLAT[1],
     },
+    "warcraft3": {
+        "peon": REALM + "a tired orc miner, dark olive green skin, a heavy brow, a flat nose, two thick white tusks that stand up from his lower jaw, long pointed ears that hang down, a topknot of black hair and a rope over his bare shoulder." + FACE + "dark red.",
+        "peasant": REALM + "a tired human farm worker with a big dark moustache, a brown cloth hood and a small axe over his shoulder." + FACE + "dark blue.",
+        "acolyte": REALM + "a hunched cultist whose face is hidden in the shadow of a purple hood, with two glowing green eyes and a bone clasp." + FACE + "dark purple.",
+        "wisp": REALM + "a round floating ball of pale green light with soft swirling wisps around it and no face." + THING,
+        "footman": REALM + "a foot soldier whose face is completely covered by a closed steel helmet with a narrow eye slit and golden rims, a blue collar and the rim of a round shield." + FACE + "dark blue.",
+        "knight": REALM + "a proud knight with long black hair, a full black beard and silver plate armour." + FACE + "dark blue.",
+        "rifleman": REALM + "a sturdy dwarf with a white beard and a blue hood, a long gun barrel over his shoulder." + FACE + "dark blue.",
+        "sorceress": REALM + "a stern sorceress with red hair, a golden headband and a high white collar closed at the neck." + FACE + "dark blue.",
+        "grunt": REALM + "a fierce orc warrior with green skin, long tusks, a fur cap and a shouting mouth." + FACE + "dark red.",
+        "raider": REALM + "an orc rider with green skin, an iron helmet with two horns and a black beard." + FACE + "dark red.",
+        "headhunter": REALM + "a wiry troll with blue skin, very long curved tusks and a tall red mohawk." + FACE + "dark red.",
+        "shaman": REALM + "the wrinkled green face of an old orc with tusks and a white beard, large in the middle, under a fur hood made of a white wolf pelt whose snout and ears lie on top of his head." + FACE + "dark red.",
+        "abomination": REALM + "a grotesque bloated undead giant, a bald lumpy head on a very fat neck, his swollen face sewn together from patches of sallow, grey green and bruised purple skin, coarse black stitches across the brow and both cheeks, raw flesh wounds between the seams, one big bulging milky eye and one tiny sunken eye, a wide drooling lopsided mouth with a few crooked brown teeth." + FACE + "dark green.",
+        "ghoul": REALM + "a starved grey ghoul with a wide open mouth full of sharp teeth and white eyes, no blood." + FACE + "dark green.",
+        "cryptfiend": REALM + "the huge head of a giant undead spider seen from close by, six violet glowing eyes, long hanging curved grey mandibles, bony plates like a skull, two spiked front legs beside it." + FACE + "dark green.",
+        "necromancer": REALM + "a necromancer with a long grey beard, glowing violet eyes and a hood with ram horns." + FACE + "dark green.",
+        "huntress": REALM + "an elf huntress with violet skin, long pointed ears and a silver mask over her brow." + FACE + "dark teal.",
+        "archer": REALM + "a proud adult elf woman, an archer, with violet skin, long pointed ears, dark blue hair in a long braid, green leaf shoulder armour closed at the neck and a longbow." + FACE + "dark teal.",
+        "druid": REALM + "an old elf druid with violet skin, a wild grey mane, a long beard and amber eyes." + FACE + "dark teal.",
+        "dryad": REALM + "a beautiful adult woman of the night elves, a wild forest spirit with pale lilac skin, very long pointed elf ears, soft cheeks, silver eyes, long flowing moss green hair with leaves and small white flowers in it, and a high collar of leaves up to her neck." + FACE + "dark teal.",
+        "ogre": REALM + "a dumb ogre with two heads next to each other on one body, yellowish skin and one small horn each." + FACE + "dark ochre.",
+        "lurker": REALM + "a swamp creature that is half frog and half fish, a wide flat yellow head with red stripes, one huge glassy blue eye on each side, a very wide mouth full of small needle teeth, a crest of long red spines, a hunched slimy body with thin arms." + FACE + "dark ochre.",
+        "gnoll": REALM + "a snarling hyena man with a spotted mane, a torn ear and a leather collar." + FACE + "dark ochre.",
+        "kobold": REALM + "a grumpy rat man with a grey beard and a burning candle on top of his head." + FACE + "dark ochre.",
+        "sheep": REALM + "the head and shoulders of a fluffy white sheep with a dull look, chewing a tuft of grass, two small white feathered wings on its back." + FACE + "dark green.",
+        "coin": "An oil painting of one big round golden coin with a small pickaxe stamped in it, seen straight from the front." + THING,
+        "rage": "An oil painting of a red wooden war mask with angry eyes, two tusks and golden rims, seen from the front." + THING,
+        "keep-wall": FLAT[0] + "courses of big grey castle stones with thin joints and a little moss." + FLAT[1],
+        "keep-floor": FLAT[0] + "short bright green grass with small tufts and a few tiny yellow flowers." + FLAT[1],
+        "mine-wall": FLAT[0] + "rough reddish brown rock with cracks, and thin veins of gold in it." + FLAT[1],
+        "mine-floor": FLAT[0] + "dry orange brown trodden earth with small pebbles." + FLAT[1],
+    },
 }
 # The middle of what is shown and how much around it, of 256; the rest is shown whole.
 # Without what is behind them.
@@ -317,6 +351,33 @@ CUT = {
     ("plumber", "crab"): (128, 128, 250),
     ("plumber", "eel"): (134, 96, 170),
     ("plumber", "clog"): (128, 124, 236),
+    ("warcraft3", "peon"): (128, 96, 186),
+    ("warcraft3", "peasant"): (140, 100, 190),
+    ("warcraft3", "acolyte"): (126, 94, 186),
+    ("warcraft3", "wisp"): (128, 128, 222),
+    ("warcraft3", "footman"): (136, 84, 166),
+    ("warcraft3", "knight"): (128, 92, 184),
+    ("warcraft3", "rifleman"): (134, 108, 196),
+    ("warcraft3", "sorceress"): (126, 104, 200),
+    ("warcraft3", "grunt"): (126, 104, 204),
+    ("warcraft3", "raider"): (126, 104, 204),
+    ("warcraft3", "headhunter"): (124, 100, 200),
+    ("warcraft3", "shaman"): (130, 100, 196),
+    ("warcraft3", "abomination"): (132, 96, 200),
+    ("warcraft3", "ghoul"): (122, 104, 204),
+    ("warcraft3", "cryptfiend"): (136, 136, 190),
+    ("warcraft3", "necromancer"): (126, 100, 200),
+    ("warcraft3", "huntress"): (126, 96, 190),
+    ("warcraft3", "archer"): (114, 92, 150),
+    ("warcraft3", "druid"): (134, 96, 190),
+    ("warcraft3", "dryad"): (126, 112, 210),
+    ("warcraft3", "ogre"): (128, 108, 214),
+    ("warcraft3", "lurker"): (132, 108, 206),
+    ("warcraft3", "gnoll"): (134, 104, 200),
+    ("warcraft3", "kobold"): (136, 116, 214),
+    ("warcraft3", "sheep"): (134, 112, 208),
+    ("warcraft3", "coin"): (128, 128, 234),
+    ("warcraft3", "rage"): (128, 130, 236),
 }
 
 

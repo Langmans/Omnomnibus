@@ -7,16 +7,16 @@ potion they flee, and you hunt them.
 > **Inspiration:** [Murgulp](https://github.com/Langmans/Murgulp), my maze game with a hungry murloc inside World of Warcraft.
 > It had to be playable outside of that as well, and then every old game I love wanted to be a theme.
 
-What it looks and sounds like is up to you. It begins with lines of neon, and there are thirteen more
+What it looks and sounds like is up to you. It begins with lines of neon, and there are fourteen more
 [themes](docs/themes.md): a gorilla in the jungle, a knight of the stars, a plumber among what lives in a drain. World of Warcraft,
-Diablo II, Age of Empires II, Duke Nukem 3D, Red Alert 2 and Dungeon Keeper 2 are themes too, with the pictures and voices of
+Diablo II, Warcraft III, Age of Empires II, Duke Nukem 3D, Red Alert 2 and Dungeon Keeper 2 are themes too, with the pictures and voices of
 the game itself for whoever has it.
 
 ![Six themes, one after the other, as the game plays by itself](docs/omnomnibus.webp)
 
-**[See and hear all fourteen](docs/films.md)**
+**[See and hear all fifteen](docs/films.md)**
 
-There are fourteen easter eggs too, one in every theme. Which, and how, is for you to find out.
+There are fifteen easter eggs too, one in every theme. Which, and how, is for you to find out.
 
 ![Three themes: Arcade, Dungeon Crawl and Kenney's Animals](docs/themes.jpg)
 
@@ -67,6 +67,8 @@ Windows; the welcome has them all to choose from. The voices of your own games s
 
 ![The theme Diablo II](docs/diablo2.jpg)
 
+![The theme Warcraft III](docs/warcraft3.jpg)
+
 ![The theme World of Warcraft](docs/worldofwarcraft.jpg)
 
 ![The theme Age of Empires II](docs/aoe2.jpg)
@@ -92,6 +94,8 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [Themes](docs/themes.md): those that come along, with their makers, and how to make one of your own.
 - [Diablo II](docs/diablo-2.md): a painted theme with a cow, and the heroes who hunt it. Whoever has the game
   drags its folder onto the window for the sounds.
+- [Warcraft III](docs/warcraft-3.md): a worker of another race every level, and somebody else's army. Painted, and with the
+  game's own portraits, ground, voices and music for whoever has it.
 - [Age of Empires II](docs/age-of-empires-2.md): a monk who sings his enemies over to his side. Painted, and with the
   game's own portraits and sounds for whoever drags its folder onto the window.
 - [Duke Nukem 3D](docs/duke-nukem-3d.md): aliens in the city and in their nest, pipe bombs, and a hero who swears about all of

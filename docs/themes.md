@@ -10,6 +10,7 @@ the list is who made it, with links that open in your browser.
 | [Arcade](#arcade), [Dungeon Crawl](#dungeon-crawl), [Kenney's Animals](#kenneys-animals) | nothing |
 | [World of Warcraft](#world-of-warcraft) | your own copy: Forever, Classic Era, TBC, Mists or Retail |
 | [Diablo II](#diablo-ii) | nothing; your own Diablo II: Resurrected adds the sounds |
+| [Warcraft III](#warcraft-iii) | nothing; your own Reforged adds portraits, ground, voices and music |
 | [Age of Empires II](#age-of-empires-ii) | nothing; your own Definitive Edition adds portraits, sounds and music |
 | [Duke Nukem 3D](#duke-nukem-3d) | nothing; your own copy adds Duke, his lines, the aliens and the music |
 | [Robot from the future](#robot-from-the-future) | nothing |
@@ -32,14 +33,14 @@ The shortcut of a game on your desktop will do in place of its folder, also one 
 **G** shows which games are here, what is missing of them, and which folder to drag onto the window. When a new version of
 Omnomnibus needs more of a game than you dragged before, this screen comes by itself, once.
 
-![Your games: one that misses some files, and others that are not here yet](games.jpg)
+![Your games: some are here, two miss a few files, and others are not here yet](games.jpg)
 
 The voices of a game speak the language you have it in, as they are taken out of your own copy. For another one, change the
 language of the game in Steam (right-click, *Properties*, *Language*) or in Battle.net, and drag its folder onto the window
 once more.
 
-With the game on your computer, World of Warcraft, Diablo II and Duke Nukem 3D have the font of the game itself. The others,
-and those three without it, have a free one. All of these come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl)
+With the game on your computer, World of Warcraft, Diablo II, Warcraft III and Duke Nukem 3D have the font of the game itself. The others,
+and those four without it, have a free one. All of these come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl)
 and are under the [SIL Open Font License](https://openfontlicense.org), which is next to each of them in
 [fonts/](https://github.com/Langmans/Omnomnibus/tree/main/fonts).
 
@@ -48,7 +49,7 @@ and are under the [SIL Open Font License](https://openfontlicense.org), which is
 | Arcade, Dungeon Crawl | VT323 |
 | Kenney's Animals, The plumber in the pipes | Fredoka |
 | Diablo II, The elf and the lantern | Cinzel Decorative |
-| Age of Empires II | MedievalSharp |
+| Age of Empires II, Warcraft III | MedievalSharp |
 | Duke Nukem 3D | Black Ops One |
 | Red Alert 2, Knight of the stars | Russo One |
 | Dungeon Keeper 2 | New Rocker |
@@ -116,6 +117,13 @@ A cow in a gothic church, or in a field, hunted by eight heroes. Painted for Omn
 your own Diablo II: Resurrected adds its voices, sounds and music: [how that goes](diablo-2.md).
 
 ![Diablo II](diablo2.jpg)
+
+## Warcraft III
+
+A peon, a peasant, an acolyte and a wisp, one per level, with the army of another race behind them. Painted for Omnomnibus by
+Langmans; your own Warcraft III: Reforged adds its portraits, ground, voices, sounds and music: [how that goes](warcraft-3.md).
+
+![Warcraft III](warcraft3.jpg)
 
 ## Age of Empires II
 

@@ -1,7 +1,7 @@
 -- The game in its window, on a stand-in for LÖVE.
 
 local LISTS = {}
-for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt" }) do
+for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "warcraft3.txt" }) do
     local file = assert(io.open(name))
     LISTS[name] = file:read("*a")
     file:close()
@@ -132,7 +132,13 @@ local function FakeLove(files)
             return {
                 data = "canvas",
                 newImageData = function()
-                    return { data = "item" }
+                    return {
+                        data = "item",
+                        getWidth = function()
+                            return 64
+                        end,
+                        mapPixel = function() end,
+                    }
                 end,
             }
         end,
@@ -1852,6 +1858,7 @@ describe("the letters of a theme", function()
         end
         for _, module in ipairs({
             "diablo",
+            "warcraft3",
             "aoe2",
             "duke",
             "yuri",
@@ -1872,7 +1879,7 @@ describe("the letters of a theme", function()
             local license = "fonts/" .. file:match("^%w+"):lower() .. "-OFL.txt"
             assert.is_truthy(assert(io.open(license), license):read("*a"):find("SIL OPEN FONT LICENSE", 1, true))
         end
-        assert.are.equal(13, count)
+        assert.are.equal(14, count)
     end)
 end)
 
@@ -2211,12 +2218,15 @@ describe("the themes with an old game", function()
         return require(module)(love, addon), addon
     end
 
-    local OF_GAMES = { duke = "duke3d.txt", yuri = "ra2.txt", keeper = "dk2.txt" }
+    local OF_GAMES = { duke = "duke3d.txt", yuri = "ra2.txt", keeper = "dk2.txt", warcraft3 = "warcraft3.txt" }
+    -- Who begins, for who has no hero.
+    local FIRST = { warcraft3 = "peon" }
     for name, says in pairs({
         duke = "Come get some!",
         yuri = "Your mind is open.",
         robot = "UNIT 01 ONLINE",
         keeper = "The cellar is open.",
+        warcraft3 = "Me dig.",
         jungle = "Ook ook!",
         stars = "To the stars!",
         elf = "The road is yours.",
@@ -2226,8 +2236,14 @@ describe("the themes with an old game", function()
             love = start({ ["settings.txt"] = "theme " .. name })
             run(love, 0.1)
             assert.is_true(love.says(says))
-            assert.is_true(drew("painted/" .. name .. "/hero"))
-            assert.is_truthy(love.played[1]:find("painted/" .. name .. "/level-", 1, true))
+            assert.is_true(drew("painted/" .. name .. "/" .. (FIRST[name] or "hero")))
+            assert.is_truthy(
+                love.played[1]:find(
+                    "painted/" .. name .. "/" .. (FIRST[name] and FIRST[name] .. "-" or "") .. "level-",
+                    1,
+                    true
+                )
+            )
         end)
 
         it("have every picture and sound that was made for them: " .. name, function()
@@ -2248,6 +2264,7 @@ describe("the themes with an old game", function()
                 end
                 art.OnEvent("over")
                 catch(art, 4)
+                if art.NextLevel then art.NextLevel() end
                 for _, cast in ipairs({ art.voices.RACES, art.voices.CREATURES }) do
                     for _, voice in pairs(cast) do
                         voice = voice[1] or voice
@@ -2282,6 +2299,150 @@ describe("the themes with an old game", function()
             end
         end)
     end
+
+    describe("Warcraft III", function()
+        local WORKERS = { "peon", "peasant", "acolyte", "wisp" }
+        local ARMIES = {
+            human = { "footman", "knight", "rifleman", "sorceress" },
+            orc = { "grunt", "raider", "headhunter", "shaman" },
+            nightElf = { "druid", "huntress", "archer", "dryad" },
+            undead = { "abomination", "ghoul", "cryptfiend", "necromancer" },
+        }
+        local OWN = { peon = "orc", peasant = "human", acolyte = "undead", wisp = "nightElf" }
+
+        it("has another worker every level, and the army of another race behind it", function()
+            local art = theme("src.warcraft3", "warcraft3.txt")
+            for level = 1, 8 do
+                art.NextLevel()
+                local worker = WORKERS[(level - 1) % 4 + 1]
+                assert.are.equal("painted/warcraft3/" .. worker .. ".png", art.Icon("murloc").data)
+                local hunts = art.voices.CLASSES.warrior[1]
+                local race
+                for name, army in pairs(ARMIES) do
+                    if army[1] == hunts then race = name end
+                end
+                assert.is_truthy(race)
+                assert.are_not.equal(OWN[worker], race)
+                for i, kind in ipairs({ "warrior", "rogue", "hunter", "mage" }) do
+                    assert.are.same({ ARMIES[race][i] }, art.voices.CLASSES[kind])
+                end
+            end
+        end)
+
+        it("has the worker of the board and those who hunt it from one draw", function()
+            love = start({ ["settings.txt"] = "theme warcraft3" })
+            run(love, 0.1)
+            local army = love.controller().view.art.voices.CLASSES
+            for _, kind in ipairs({ "warrior", "rogue", "hunter", "mage" }) do
+                assert.is_true(drew("painted/warcraft3/" .. army[kind][1]))
+            end
+        end)
+
+        it("shows nobody among those who hunt with the face of the worker", function()
+            local art = theme("src.warcraft3", "warcraft3.txt")
+            for _, creature in pairs(art.voices.CREATURES) do
+                assert.are.equal("painted/warcraft3/" .. creature.name .. ".png", art.Icon(creature.name).data)
+            end
+        end)
+
+        it("has the game's faces, ground, voices and music", function()
+            love = start(taken("warcraft3.txt", "warcraft3", "theme warcraft3"))
+            run(love, 0.1)
+            assert.is_true(drew("portrait"))
+            assert.is_false(drew("painted/warcraft3/"))
+            assert.are.equal(1, heard("warcraft3.txt", "peon%-level"))
+            assert.is_truthy(love.music.data:find("mp3music", 1, true))
+        end)
+
+        it("answers a click, and gets annoyed when it goes on, until there is nothing left to say", function()
+            local art, addon = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
+            art.NextLevel()
+            local function click()
+                for _, source in pairs(love.sources) do
+                    source.stop()
+                end
+                art.Click()
+                return love.played[#love.played]
+            end
+            for _ = 1, 3 do
+                assert.is_truthy(click():find("peonwhat", 1, true))
+            end
+            for i = 1, 4 do
+                assert.is_truthy(click():find("peonpissed" .. i, 1, true))
+            end
+            local count = #love.played
+            click()
+            assert.is_truthy(love.played[#love.played]:find("sheepwhat", 1, true))
+            assert.are.equal(count + 1, #love.played)
+            -- Without sounds there is nothing to answer.
+            addon.db.profile.sounds = false
+            count = #love.played
+            click()
+            assert.are.equal(count, #love.played)
+        end)
+
+        it("does not count a click while it talks, and forgets the clicks of a while ago", function()
+            local art = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
+            art.NextLevel()
+            art.Click()
+            for _ = 1, 9 do
+                art.Click()
+            end
+            assert.are.equal(1, #love.played)
+            for _ = 1, 2 do
+                love.audio.stop()
+                art.Click()
+            end
+            love.audio.stop()
+            love.time = 60
+            art.Click()
+            assert.is_truthy(love.played[4]:find("peonwhat", 1, true))
+        end)
+
+        it("answers wherever the mouse is, and to the key that is on no list", function()
+            love = start(taken("warcraft3.txt", "warcraft3", "theme warcraft3"))
+            run(love, 0.1)
+            for _, press in ipairs({
+                function()
+                    love.mousepressed(3, 3)
+                end,
+                function()
+                    love.keypressed("c")
+                end,
+            }) do
+                love.controller().game.State = function()
+                    return "playing"
+                end
+                love.audio.stop()
+                local count = #love.played
+                press()
+                assert.are.equal(count + 1, #love.played)
+            end
+        end)
+
+        it("sends a sheep over for who takes all four, and it goes off", function()
+            local art = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
+            art.NextLevel()
+            catch(art, 3)
+            assert.are.equal(0, heard("warcraft3.txt", "sheep"))
+            catch(art, 4)
+            assert.are.equal(1, heard("warcraft3.txt", "sheep"))
+            art.PaintOver(screen)
+            local count = #love.images
+            assert.are.equal("item", love.images[count])
+            assert.are.equal(0, heard("warcraft3.txt", "boom"))
+            love.time = 3.4
+            art.Watch(game("playing"))
+            art.Watch(game("playing"))
+            assert.are.equal(1, heard("warcraft3.txt", "boom"))
+            art.PaintOver(screen)
+            assert.are.equal(count, #love.images)
+            love.time = 10
+            local circles = love.circles
+            art.PaintOver(screen)
+            assert.are.equal(circles, love.circles)
+        end)
+    end)
 
     describe("Duke Nukem 3D", function()
         it("has the game's figures, stone, sounds and music", function()

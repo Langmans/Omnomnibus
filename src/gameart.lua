@@ -108,6 +108,20 @@ return function(love, list, open, pack, theme)
         return images[file]
     end
 
+    ---A picture cut round, each pixel changed.
+    ---@param pixels table
+    ---@param Change fun(r: number, g: number, b: number, a: number): number, number, number
+    ---@return table image
+    function own.Round(pixels, Change)
+        local middle = pixels:getWidth() / 2
+        pixels:mapPixel(function(x, y, r, green, b, a)
+            local away = math.sqrt((x + 0.5 - middle) ^ 2 + (y + 0.5 - middle) ^ 2)
+            r, green, b = Change(r, green, b, a)
+            return r, green, b, math.max(0, math.min(1, middle - away))
+        end)
+        return love.graphics.newImage(pixels, { mipmaps = true })
+    end
+
     ---A colour with another over it, as light as it was.
     ---@param color number[]
     ---@param share number how much of it, from 0 to 1
@@ -155,20 +169,21 @@ return function(love, list, open, pack, theme)
     ---Plays one of the files of a sound.
     ---@param sound number|string a sound kit of World of Warcraft, or a name in the list
     ---@param volume number?
+    ---@param which number? of its files; without it any
     ---@return table? source
-    function art.Play(sound, volume)
+    function art.Play(sound, volume, which)
         sound = own.Named(sound)
         if own.Sound then sound = own.Sound(sound) end
         -- Not every sound of the addon has one here.
         if type(sound) ~= "string" then return end
         local files = own.sounds[sound]
-        local file = files and files[math.random(#files)]
+        local file = files and files[which or math.random(#files)]
         if file and sources[file] == nil then sources[file] = Source(open(file), "static") or false end
         local source = file and sources[file]
         if not source then
             -- One that was made for Omnomnibus, or else the pack's.
             local count = theme.made[sound]
-            local mine = count and ("%s%s-%d.ogg"):format(folder, sound, math.random(count))
+            local mine = count and ("%s%s-%d.ogg"):format(folder, sound, which or math.random(count))
             if mine and not sources[mine] then sources[mine] = love.audio.newSource(mine, "static") end
             source = mine and sources[mine]
         end

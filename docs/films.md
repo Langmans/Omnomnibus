@@ -1,7 +1,7 @@
 # Films
 
 Every theme for 24 seconds, with its sound. The game plays by itself, as it does after **Tab**. Each theme has an easter egg
-as well, fourteen in all. They are not in here: you have to find them yourself.
+as well, fifteen in all. They are not in here: you have to find them yourself.
 
 | [Arcade](themes.md#arcade) | [Dungeon Crawl](themes.md#dungeon-crawl) | [Kenney's Animals](themes.md#kenneys-animals) |
 |---|---|---|
@@ -19,11 +19,11 @@ as well, fourteen in all. They are not in here: you have to find them yourself.
 |---|---|---|
 | [![Diablo II](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4) | [![Age of Empires II](films/aoe2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/aoe2.mp4) | [![Duke Nukem 3D](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4) |
 
-| [Red Alert 2](red-alert-2.md) | [Dungeon Keeper 2](dungeon-keeper-2.md) |  |
+| [Red Alert 2](red-alert-2.md) | [Dungeon Keeper 2](dungeon-keeper-2.md) | [Warcraft III](warcraft-3.md) |
 |---|---|---|
-| [![Red Alert 2](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4) | [![Dungeon Keeper 2](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4) |  |
+| [![Red Alert 2](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4) | [![Dungeon Keeper 2](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4) | [![Warcraft III](films/warcraft3.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/warcraft3.mp4) |
 
-World of Warcraft, Diablo II and Duke Nukem 3D have the pictures, sounds and music of the game itself. For the first two that is what
+World of Warcraft, Diablo II, Warcraft III and Duke Nukem 3D have the pictures, sounds and music of the game itself. For the first three that is what
 [Blizzard's video policy](https://www.blizzard.com/en-us/legal/dd76b654-f2c4-4aaa-ba49-ca3122de2376/blizzard-video-policy)
 allows for films that are not for money. The other three themes of a game are shown as they are without it: what you see and hear was made for
 Omnomnibus. With your own copy they have the voices and the music of the game.

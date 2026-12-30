@@ -1,0 +1,12 @@
+{
+    "seconds": 2.0,
+    "tries": 1,
+    "end": "Fantasy game sound effect, one single short sound, clean and dry, starts at once, no music, no voice.",
+    "sounds": {
+        "chime": { "prompt": "Three tiny glass bells ring quickly after each other, bright and magical." },
+        "chime2": { "prompt": "One small crystal wind chime is touched, a short bright shimmer." },
+        "chime3": { "prompt": "Two high soft bell tones, the second one higher, like a question." },
+        "sheep": { "prompt": "One sheep bleats loudly, a surprised baa." },
+        "boom": { "prompt": "A cartoon bomb explodes, one deep short blast with debris that falls down." }
+    }
+}

@@ -2,6 +2,10 @@
 
 ## 0.12.0
 
+- Another theme: Warcraft III. Every level another worker gets the gold: a peon, a peasant, an acolyte or a wisp, with the
+  army of another race behind it. It is painted, and has its portraits, ground, voices and music from your own Warcraft III:
+  Reforged when you drag its shortcut or folder onto the window.
+- It has an easter egg as well, which makes fifteen.
 - Another theme no longer talks through the last words of the one before it.
 - The films no longer begin with the tune of Arcade under that of the theme.
 

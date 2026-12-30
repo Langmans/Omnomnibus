@@ -1,4 +1,4 @@
-"""Makes the spoken lines in painted/duke, painted/keeper, painted/robot and painted/yuri, for who does not have the game.
+"""Makes the spoken lines in painted/duke, painted/keeper, painted/robot, painted/warcraft3 and painted/yuri, for who does not have the game.
 
     <python of the model> tools/voices.py <folder of the model> [themes]
 
@@ -20,6 +20,9 @@ MIND = ("bm_george", 0.84)
 MACHINE = ("am_onyx", 0.74)
 CELLAR = ("bm_lewis", 0.76)
 DEVIL = ("am_fenrir", 0.6)
+PEON = ("am_fenrir", 0.7)
+PEASANT = ("bm_lewis", 1)
+ACOLYTE = ("bm_fable", 0.76)
 LINES = {
     "duke": {
         "level": (DUKE, "Time to chew some gum. All of it.", "Four ugly aliens, and only one of me. Bad luck for them.",
@@ -92,6 +95,33 @@ LINES = {
         "warlock-chicken": (("bm_fable", 0.78), "Quiet! I am trying to read."),
         "warlock-rude": (("bm_fable", 0.78), "You are overdue, little imp."),
         "warlock-death": (("bm_fable", 0.78), "My books! Save my books!"),
+    },
+    "warcraft3": {
+        "peon-level": (PEON, "Me dig.", "New hole? Good hole."),
+        "peon-rage": (PEON, "Now me angry!", "Raaah! Run, little men!"),
+        "peon-pleased": (PEON, "Ha! Flat.", "Me did that?"),
+        "peon-damn": (PEON, "Ow. That was my good head."),
+        "peon-what": (PEON, "Huh?", "Boss?"),
+        "peon-chat": (PEON, "Shiny. Shiny. Shiny."),
+        "peon-poke": (PEON, "Stop that.", "Finger not nice.", "Me tell the shaman.", "Me go lie down now."),
+        "peon-death": (PEON, "Oof!"),
+        "peasant-level": (PEASANT, "Gold, gold and more gold.", "Another day underground."),
+        "peasant-rage": (PEASANT, "That's it! I've had enough!", "Come here, the lot of you!"),
+        "peasant-pleased": (PEASANT, "And I'm not even paid for that.", "One less at the inn."),
+        "peasant-damn": (PEASANT, "I should have been a baker."),
+        "peasant-what": (PEASANT, "What is it now?", "Your grace?"),
+        "peasant-chat": (PEASANT, "My back. My poor back."),
+        "peasant-poke": (PEASANT, "Do you mind?", "I have a wife for that.", "Next time you carry the bags.", "Right. I'm calling the guild."),
+        "peasant-death": (PEASANT, "Tell the cow I loved her!"),
+        "acolyte-level": (ACOLYTE, "The dark has a price.", "The dead need coin too."),
+        "acolyte-rage": (ACOLYTE, "Feel the hunger!", "The shadows are with me!"),
+        "acolyte-pleased": (ACOLYTE, "Get up. You work for us now.", "How delightfully cold."),
+        "acolyte-damn": (ACOLYTE, "Dying. How very tiresome."),
+        "acolyte-what": (ACOLYTE, "You called?", "Speak, mortal."),
+        "acolyte-chat": (ACOLYTE, "I do miss the crypt."),
+        "acolyte-poke": (ACOLYTE, "Do not touch the robe.", "It took me years to get this pale.", "I know where you will be buried.",
+                         "I am going to whisper about you. All night."),
+        "acolyte-death": (ACOLYTE, "Finally."),
     },
     "yuri": {
         "level": (MIND, "Your thoughts are very loud.", "Come closer. Do not be afraid.", "I already know what you will do."),
@@ -174,6 +204,8 @@ def main():
                     sound = machine(sound)
                 if theme == "keeper" and (voice, lower) in (CELLAR, DEVIL):
                     sound = echo(sound, 0.11, 0.3, 4)
+                if theme == "warcraft3" and (voice, lower) == ACOLYTE:
+                    sound = echo(sound, 0.13, 0.3, 3)
                 if theme == "yuri":
                     sound = echo(sound, 0.17, 0.33, 3)
                 file = out / f"{name}-{number}.ogg"
