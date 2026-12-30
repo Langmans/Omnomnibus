@@ -2,6 +2,8 @@
 
 You are Yuri, with a taste for the minds of others. **T** has it in the list of [themes](themes.md).
 
+[![Film of Red Alert 2: 24 seconds, with sound](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4)
+
 ![The base, those who obey, and the snow](yuri.jpg)
 
 You gather ore. The big potion is a brain in a jar: as long as it works your thoughts are theirs. Who obeys wears your purple,

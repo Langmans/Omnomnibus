@@ -8,6 +8,8 @@ Three themes of which there is no game: everything was made for Omnomnibus and c
 You are a knight of the stars and gather crystals, out of the hands of an empire. The big potion is a small white sun. The floor
 of the station is so well polished that the stars drift in it, and over the desert stand two suns.
 
+[![Film of the knight of the stars: 24 seconds, with sound](films/stars.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/stars.mp4)
+
 ![The station, who runs from the sun, and the desert](stars.jpg)
 
 **F** changes who hunts you: a tyrant, a smuggler, a bounty hunter and an oracle, or a soldier, a toad, a snow beast and a probe.
@@ -17,6 +19,8 @@ of the station is so well polished that the stars drift in it, and over the dese
 You are a young elf and gather rubies, in a meadow with fireflies or in an old temple with torches. The big potion is a fairy in
 a lantern.
 
+[![Film of the elf and the lantern: 24 seconds, with sound](films/elf.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/elf.mp4)
+
 ![The meadow, who runs from the fairy, and the temple](elf.jpg)
 
 **F** changes who hunts you: a goblin in a pumpkin, a scarecrow, a stag and a moth witch, or a beetle, a chest, an owl and a ghost.
@@ -25,6 +29,8 @@ a lantern.
 
 You are a plumber and gather brass nuts, in a cellar where it drips or in a bathroom full of bubbles. The big potion is a golden
 wrench.
+
+[![Film of the plumber in the pipes: 24 seconds, with sound](films/plumber.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/plumber.mp4)
 
 ![The cellar, who runs from the wrench, and the bathroom](plumber.jpg)
 

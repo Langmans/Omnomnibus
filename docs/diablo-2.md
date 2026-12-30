@@ -3,6 +3,8 @@
 You are a cow in the church of the Chaos Sanctuary, and the heroes hunt you. **T** has it in the list of
 [themes](themes.md).
 
+[![Film of Diablo II: 24 seconds, with sound](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4)
+
 ![The church with the heroes, those who guard it, and the field](diablo2.jpg)
 
 The big potion is a shrine, and in the field Wirt's Leg. As long as it works you are the king of the cows, and whoever hunts you is a chicken.

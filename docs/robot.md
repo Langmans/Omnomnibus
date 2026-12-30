@@ -3,6 +3,8 @@
 You are a machine of steel from the future, in a city at night, and the last people hunt you. **T** has it in the list of
 [themes](themes.md). There is no game of it: everything was made for Omnomnibus and comes along.
 
+[![Film of the robot from the future: 24 seconds, with sound](films/robot.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/robot.mp4)
+
 ![The ruins, the maze as the machine sees it, and the factory](robot.jpg)
 
 You pick up nuts. The big potion is a power cell: as long as it works you see the maze as a machine does, red, with numbers in

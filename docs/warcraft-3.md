@@ -2,6 +2,8 @@
 
 You are a worker, and somebody has to get the gold. **T** has it in the list of [themes](themes.md).
 
+[![Film of Warcraft III: 24 seconds, with sound](films/warcraft3.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/warcraft3.mp4)
+
 ![A peon and the night elves on the grass of the keep, the same ones on the run, and the creatures in the mine](warcraft3.jpg)
 
 Every level it is another one's turn: a peon of the orcs, a peasant of the humans, an acolyte of the undead and a wisp of the night

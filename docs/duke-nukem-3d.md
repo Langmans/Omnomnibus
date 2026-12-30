@@ -2,6 +2,8 @@
 
 You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
 
+[![Film of Duke Nukem 3D: 24 seconds, with sound](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4)
+
 ![The city with the game's own figures, and the nest of the aliens](duke.jpg)
 
 You eat bubble gum. The big potion is an atom, and as long as it works the aliens run. Duke has something to say about all
