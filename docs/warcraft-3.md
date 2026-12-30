@@ -22,6 +22,10 @@ computer you see and hear the game itself:
 **Drag its shortcut on your desktop onto the window,** or its folder. In Battle.net: the cogwheel next to *Play*, *Show in
 Explorer*.
 
+![The same three moments with the game's own portraits, ground, letters and coins](warcraft3-game.jpg)
+
+*Above it is painted, here with the game. The pictures in this one are © Blizzard Entertainment, shown for a game that is not for money.*
+
 That takes a few seconds, and is needed once. From then on the portraits, the ground, the letters, the music and the voices are the
 game's: each worker has its own lines for when a level begins, for when it is angry, was caught or stands still. So have the sixteen of the
 armies and the four creatures. The voices speak the language you have the game in.

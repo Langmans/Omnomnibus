@@ -28,7 +28,13 @@ Duke only swears when it is done.
 ## With the game
 
 The portraits, the street and the nest were made for Omnomnibus and come along, and so do lines of our own, by another voice.
-The hero there is a tough guy, but not Duke. With **Duke Nukem 3D** on your computer you are Duke himself:
+The hero there is a tough guy, but not Duke:
+
+![The same three moments as they come along: painted, without the game](duke-painted.jpg)
+
+*The picture at the top is with the game; its figures and stone are © their owner, Gearbox. Shown for a game that is not for money.*
+
+With **Duke Nukem 3D** on your computer you are Duke himself:
 
 **Drag the folder `Duke Nukem 3D` onto the window.** In Steam: right-click the game, *Manage*, *Browse local files*, and
 then go up until you see that folder.
