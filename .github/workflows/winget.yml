@@ -1,0 +1,33 @@
+# Started by hand, for a release that is out: makes the files for winget, and has winget use them on a clean Windows. They
+# are to be sent to https://github.com/microsoft/winget-pkgs by hand.
+name: winget
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as 1.0.0
+        required: true
+      before:
+        description: Version to update from, such as 1.0.0-beta.2
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  winget:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      BEFORE: ${{ inputs.before }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python tools/winget.py $env:VERSION
+      - run: ./tests/winget.ps1 $env:VERSION $env:BEFORE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winget-${{ inputs.version }}
+          path: build/winget

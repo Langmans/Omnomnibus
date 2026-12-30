@@ -88,6 +88,19 @@ The game's files go into a zip, the `.love`, and that behind LÖVE's own program
 [Game Distribution](https://love2d.org/wiki/Game_Distribution). A signature may come behind that: a signed program was
 tried, and finds its files. Who signs: the [code signing policy](code-signing.md).
 
+### winget
+
+[winget](https://learn.microsoft.com/windows/package-manager/) has to be told about each finished version, in a
+[manifest](https://learn.microsoft.com/windows/package-manager/package/manifest). After the release this makes it, into `build/winget/`:
+
+```powershell
+python tools/winget.py 1.0.0
+```
+
+The workflow *winget*, started by hand, does the same, and has winget install, update and remove the game with it on a clean Windows.
+Then it can be sent to [winget-pkgs](https://github.com/microsoft/winget-pkgs), under
+[these rules](https://learn.microsoft.com/windows/package-manager/package/windows-package-manager-policies).
+
 To follow the addon's rules: `git submodule update --remote murgulp`, and commit it.
 
 ## Sources
