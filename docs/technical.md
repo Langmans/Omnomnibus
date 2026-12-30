@@ -90,6 +90,8 @@ tried, and finds its files. Who signs: the [code signing policy](code-signing.md
 
 ### winget
 
+The game is not on winget: that asks for signing a Contributor License Agreement of Microsoft. What it would need is here.
+
 [winget](https://learn.microsoft.com/windows/package-manager/) has to be told about each finished version, in a
 [manifest](https://learn.microsoft.com/windows/package-manager/package/manifest). After the release this makes it, into `build/winget/`:
 
