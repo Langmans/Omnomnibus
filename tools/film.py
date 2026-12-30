@@ -1,18 +1,19 @@
 """Makes a film of a theme, playing by itself: py tools/film.py <theme> <out.mp4> [seconds] [seed] [folder with a game's files]
 
-Needs PyAV (pip install av) and LÖVE in ../.love. The surprise of a theme stays out of it. Without a folder a theme does with
+Needs Windows, PyAV (pip install av) and LÖVE in ../.love; its window is not seen. The surprise of a theme stays out of it. Without a folder a theme does with
 what was made for Omnomnibus; what a film with a game's own sounds may be used for is up to that game's maker."""
 
 import os
 import shutil
 import socket
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 import av
 import numpy as np
+
+from hidden import Hidden
 
 ROOT = Path(__file__).resolve().parent.parent
 RATE, HZ = 30, 48000
@@ -111,8 +112,7 @@ end
             (folder / "main.lua").write_text("\n".join([
                 (ROOT / "main.lua").read_text(encoding="utf8"), head,
                 (ROOT / "tools/film.lua").read_text(encoding="utf8")]), encoding="utf8")
-            return subprocess.Popen([str(ROOT.parent / ".love/lovec.exe"), str(folder)], cwd=folder,
-                                    creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+            return Hidden([str(ROOT.parent / ".love/lovec.exe"), str(folder)], folder)
 
         game = play(0, 0, LOOK)
         game.wait(60)

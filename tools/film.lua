@@ -20,7 +20,7 @@ love.focus, love.quit = nil, nil
 math.randomseed = function() end
 
 -- A sound is noted instead of played: its number, and what is done with it.
-local New, count = love.audio.newSource, 0
+local New, count, all = love.audio.newSource, 0, {}
 function love.audio.newSource(data, kind)
     local real = New(data, kind)
     count = count + 1
@@ -38,6 +38,7 @@ function love.audio.newSource(data, kind)
         heard:write(("%d %d %s %.3f %s %s\n"):format(frame - first, id, what, volume, tostring(loops), file))
     end
     local source = {}
+    all[id] = source
     function source:play()
         if not self:isPlaying() then from = frame / RATE end
         Note("play")
@@ -66,6 +67,12 @@ function love.audio.newSource(data, kind)
         return length
     end
     return source
+end
+
+function love.audio.stop()
+    for _, source in ipairs(all) do
+        source:stop()
+    end
 end
 
 local Update, OnEvent = love.update, nil

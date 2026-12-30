@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0
+
+- Another theme no longer talks through the last words of the one before it.
+- The films no longer begin with the tune of Arcade under that of the theme.
+
 ## 0.11.0
 
 - The shortcut of a game on your desktop will do too: drag that onto the window in place of the folder. Steam's own shortcuts

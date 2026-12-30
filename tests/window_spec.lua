@@ -216,6 +216,11 @@ local function FakeLove(files)
         end,
     }
     love.audio = {
+        stop = function()
+            for _, source in pairs(love.sources) do
+                source.stop()
+            end
+        end,
         newSource = function(data, kind)
             if data == "rubbish" then error("not a sound") end
             local source = { data = data, playing = false }
@@ -2096,6 +2101,16 @@ describe("the themes that are only pictures and sounds", function()
         catch(love, 4)
         assert.is_true(love.says("At least I have chicken."))
     end)
+end)
+
+it("does not take the sounds of one theme along to the next", function()
+    local love = start({ ["settings.txt"] = "theme duke" })
+    run(love, 0.1)
+    local line = love.sources[love.played[1]]
+    assert.is_true(line.isPlaying())
+    love.keypressed("t")
+    love.keypressed("down")
+    assert.is_false(line.isPlaying())
 end)
 
 describe("the themes with an old game", function()

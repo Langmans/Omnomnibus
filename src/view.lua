@@ -287,7 +287,8 @@ return function(Addon, love)
     function view:SetArt(art)
         self.art = art
         if castFor and castFor ~= art then Cast() end
-        if self.music then self.music:stop() end
+        -- Whoever was still talking, and the music.
+        love.audio.stop()
         self.music = nil
         stones.key = nil
         self:Title()

@@ -3,6 +3,10 @@
 An arcade maze game. You are hungry: swallow every coin, and stay out of the hands of the four who hunt you. After a big
 potion they flee, and you hunt them.
 
+> [!NOTE]
+> **Inspiration:** [Murgulp](https://github.com/Langmans/Murgulp), my maze game with a hungry murloc inside World of Warcraft.
+> It had to be playable outside of that as well, and then every old game I love wanted to be a theme.
+
 What it looks and sounds like is up to you. It begins with lines of neon, and there are thirteen more
 [themes](docs/themes.md): a gorilla in the jungle, a knight of the stars, a plumber among what lives in a drain. World of Warcraft,
 Diablo II, Age of Empires II, Duke Nukem 3D, Red Alert 2 and Dungeon Keeper 2 are themes too, with the pictures and voices of
