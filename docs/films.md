@@ -27,7 +27,8 @@ as well, fifteen in all. They are not in here: you have to find them yourself.
 
 ## Why some show our own
 
-What a film shows goes by the rules of who owns the game, as we read them. None of it is for money.
+What a film shows goes by the rules of who owns the game, as we read them. None of it is for money. An
+owner who wants something gone [only has to say so](rights.md).
 
 | Owner | Games | In the film |
 |---|---|---|

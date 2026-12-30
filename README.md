@@ -116,3 +116,4 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 The program is under the [MIT license](LICENSE). Pictures, sounds, music and fonts are under those of their makers,
 who are named in [Themes](docs/themes.md) and in the game itself. Omnomnibus is a fan's game. It is not made,
 endorsed by or affiliated with Blizzard Entertainment, Microsoft, 3D Realms, Gearbox, 2K or Electronic Arts.
+Is something of yours in here that should not be? [Tell us, and we take it down](docs/rights.md).
