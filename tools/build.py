@@ -1,6 +1,6 @@
 """Makes what is handed out: Omnomnibus.love, and a zip with Omnomnibus.exe for Windows.
 
-    python tools/build.py 1.0.0      from the repository's root; the files come in build/
+    python tools/build.py 1.0.0      from the repository's root; the files come in build/. A beta is 1.0.0-beta.1
 
 LÖVE is downloaded once, and checked. A .love is a zip with the game; behind love.exe it is a program:
 https://love2d.org/wiki/Game_Distribution
@@ -22,6 +22,8 @@ OURS = ("main.lua", "conf.lua", "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.
 ADDON = ("Game/", "Locales/", "UI/", "tools/load.lua", "LICENSE")
 BUILD = pathlib.Path("build")
 ICON = pathlib.Path("tools/omnomnibus.ico")
+# In a program: the kinds of the parts we change, and what is added to a place to say that it is a list.
+ICONS, DETAILS, FOLDER = 3, 16, 0x80000000
 
 
 def files(folder, wanted):
@@ -32,17 +34,11 @@ def files(folder, wanted):
             yield name
 
 
-def with_icon(program, icon):
-    """The program with our icon over LÖVE's. Both have the same sizes, not squeezed, so each goes where the other was.
+def resources(program, wanted):
+    """Where the parts of a kind are in a program, and how long each is.
 
-    The format of a program: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#the-rsrc-section
+    https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#the-rsrc-section
     """
-    ours = {}
-    for i in range(struct.unpack_from("<H", icon, 4)[0]):
-        size, at = struct.unpack_from("<II", icon, 6 + 16 * i + 8)
-        # Its width is in its own head too; there a 256 is no 0.
-        ours[struct.unpack_from("<I", icon, at + 4)[0]] = icon[at : at + size]
-    out = bytearray(program)
     head = struct.unpack_from("<I", program, 0x3C)[0]
     count, extra = struct.unpack_from("<H", program, head + 6)[0], struct.unpack_from("<H", program, head + 20)[0]
     sections = [struct.unpack_from("<8sIIII", program, head + 24 + extra + 40 * i) for i in range(count)]
@@ -53,21 +49,65 @@ def with_icon(program, icon):
         for i in range(named + numbered):
             yield struct.unpack_from("<II", program, start + at + 16 + 8 * i)
 
-    ICONS, FOLDER = 3, 0x80000000
-    done = set()
-    icons = next(at for kind, at in entries(0) if kind == ICONS) - FOLDER
-    for _, languages in entries(icons):
+    for _, languages in entries(next(at for kind, at in entries(0) if kind == wanted) - FOLDER):
         for _, about in entries(languages - FOLDER):
             place, size = struct.unpack_from("<II", program, start + about)
-            place += start - address
-            width = struct.unpack_from("<I", program, place + 4)[0]
-            if len(ours.get(width, b"")) != size:
-                sys.exit(f"There is no icon of {width} pixels and {size} bytes in {ICON}")
-            out[place : place + size] = ours[width]
-            done.add(width)
+            yield place + start - address, size
+
+
+def with_icon(program, icon):
+    """The program with our icon over LÖVE's. Both have the same sizes, not squeezed, so each goes where the other was."""
+    ours = {}
+    for i in range(struct.unpack_from("<H", icon, 4)[0]):
+        size, at = struct.unpack_from("<II", icon, 6 + 16 * i + 8)
+        # Its width is in its own head too; there a 256 is no 0.
+        ours[struct.unpack_from("<I", icon, at + 4)[0]] = icon[at : at + size]
+    out = bytearray(program)
+    done = set()
+    for place, size in resources(program, ICONS):
+        width = struct.unpack_from("<I", program, place + 4)[0]
+        if len(ours.get(width, b"")) != size:
+            sys.exit(f"There is no icon of {width} pixels and {size} bytes in {ICON}")
+        out[place : place + size] = ours[width]
+        done.add(width)
     if done != set(ours):
         sys.exit(f"LÖVE has icons of {sorted(done)} pixels only")
     return bytes(out)
+
+
+def block(key, value=b"", length=0, isText=0, inside=()):
+    """A piece of what Windows shows under Details: https://learn.microsoft.com/en-us/windows/win32/menurc/vs-versioninfo"""
+    out = bytes(6) + (key + "\0").encode("utf-16-le")
+    for part in (value, *inside):
+        out += bytes(-len(out) % 4) + part
+    return struct.pack("<HHH", len(out), length, isText) + out[6:]
+
+
+def with_details(program, version):
+    """The program with our name and version over LÖVE's. Whatever follows a - is only in the texts: 1.0.0-beta.1."""
+    words = {
+        "CompanyName": "Langmans",
+        "FileDescription": "Omnomnibus",
+        "FileVersion": version,
+        "LegalCopyright": "\u00a9 Langmans, and the L\u00d6VE Development Team",
+        "OriginalFilename": "Omnomnibus.exe",
+        "ProductName": "Omnomnibus",
+        "ProductVersion": version,
+    }
+    texts = [block(key, (word + "\0").encode("utf-16-le"), len(word) + 1, 1) for key, word in words.items()]
+    major, minor, patch = (int(part) for part in version.split("-")[0].split("."))
+    numbers = (major << 16 | minor, patch << 16) * 2
+    fixed = struct.pack("<13I", 0xFEEF04BD, 0x10000, *numbers, 0x3F, 0, 0x40004, 1, 0, 0, 0)
+    # American English in Unicode, as LÖVE's own.
+    inside = (
+        block("StringFileInfo", isText=1, inside=[block("040904b0", isText=1, inside=texts)]),
+        block("VarFileInfo", isText=1, inside=[block("Translation", struct.pack("<HH", 0x409, 0x4B0), 4)]),
+    )
+    ours = block("VS_VERSION_INFO", fixed, len(fixed), inside=inside)
+    ((place, size),) = resources(program, DETAILS)
+    if len(ours) > size:
+        sys.exit(f"Our details are {len(ours)} bytes, and there is room for {size}")
+    return program[:place] + ours.ljust(size, b"\0") + program[place + size :]
 
 
 def main(version):
@@ -94,7 +134,8 @@ def main(version):
         for name in parts.namelist():
             base = name.rsplit("/", 1)[-1]
             if base == "love.exe":
-                out.writestr(folder + "Omnomnibus.exe", with_icon(parts.read(name), ICON.read_bytes()) + game.read_bytes())
+                own = with_details(with_icon(parts.read(name), ICON.read_bytes()), version)
+                out.writestr(folder + "Omnomnibus.exe", own + game.read_bytes())
             elif base.endswith(".dll"):
                 out.writestr(folder + base, parts.read(name))
             elif base == "license.txt":

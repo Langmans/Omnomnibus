@@ -24,7 +24,8 @@ There are seventeen easter eggs too, one in every theme. Which, and how, is for 
 
 **Windows:** take the `-windows.zip` of the [newest release](https://github.com/Langmans/Omnomnibus/releases/latest),
 unpack it and start `Omnomnibus.exe`. Windows does not know the program and may stop it: choose *More info*, then
-*Run anyway*.
+*Run anyway*. See the [code signing policy](docs/code-signing.md). To be rid of it, delete the folder; your scores and
+choices are in `%APPDATA%\Omnomnibus`, which can go too.
 
 **Mac and Linux:** install [LÖVE 11.5](https://love2d.org) and open the `.love` of the release with it. Only
 Windows has been tried.
@@ -118,6 +119,11 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
 - [With the icons and sounds of World of Warcraft](docs/world-of-warcraft.md), for whoever has the
   game: the same way.
 - [How it is made](docs/technical.md), from the source to a release.
+
+## Code signing policy
+
+Releases are not signed yet. We want SignPath Foundation to do that: [how, by whom, and what the game does with your
+data](docs/code-signing.md), which is nothing.
 
 ## License
 

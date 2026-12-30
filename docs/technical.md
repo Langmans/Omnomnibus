@@ -49,7 +49,7 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/horn.py` | makes a horn |
 | `tools/moos.py` | cuts the moos of Diablo II out of the recordings |
 | `tools/icon.svg`, `tools/icon.py` | the hungry bus, and the icons that are made of it |
-| `tools/build.py` | makes the program, with `tools/omnomnibus.ico` in the place of LÖVE's icon |
+| `tools/build.py` | makes the program, with `tools/omnomnibus.ico` in the place of LÖVE's icon, and our name and version in that of LÖVE's |
 
 ## From the source
 
@@ -78,7 +78,8 @@ python tools/release_notes.py 1.0.0
 ```
 
 The game's files go into a zip, the `.love`, and that behind LÖVE's own program:
-[Game Distribution](https://love2d.org/wiki/Game_Distribution).
+[Game Distribution](https://love2d.org/wiki/Game_Distribution). A signature may come behind that: a signed program was
+tried, and finds its files. Who signs: the [code signing policy](code-signing.md).
 
 To follow the addon's rules: `git submodule update --remote murgulp`, and commit it.
 

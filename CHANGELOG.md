@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The program says that it is Omnomnibus, and which version, where Windows shows its details. It said LÖVE 11.5.
+
 ## 0.13.0
 
 - Two themes more: Tiberian Sun and Generals. In the first you are a visceroid and a harvester by turns, after the same

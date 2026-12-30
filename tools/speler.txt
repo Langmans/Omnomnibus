@@ -22,4 +22,4 @@ Heb je WoW: Forever, Diablo II: Resurrected, Warcraft III: Reforged, Age of Empi
 Duke Nukem 3D, Red Alert 2: Yuri's Revenge, Tiberian Sun, Generals: Zero Hour of Dungeon Keeper 2? Sleep de map van
 dat spel, of de snelkoppeling, op het venster, en de stemmen, geluiden en muziek ervan doen hier ook mee.
 
-De beste scores staan in %APPDATA%\Omnomnibus.
+De beste scores staan in %APPDATA%\Omnomnibus. Wil je het spel kwijt, verwijder dan deze map en die.
