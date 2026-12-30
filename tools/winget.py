@@ -14,7 +14,8 @@ import urllib.request
 REPO = "Langmans/Omnomnibus"
 HOME = f"https://github.com/{REPO}"
 ID = "Langmans.Omnomnibus"
-SCHEMA = "1.28.0"
+# Not the newest: a somewhat older winget has to read it too.
+SCHEMA = "1.12.0"
 
 
 def setup(version):
