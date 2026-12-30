@@ -6,14 +6,14 @@
 import sys
 
 import av
-from PIL import Image,ImageDraw
+from PIL import Image
 F, D = sys.argv[1:]
 T="arcade kenney dungeoncrawl jungle robot stars elf plumber wow diablo2 warcraft3 aoe2 duke yuri keeper".split()
 def frames(t,frm,to,step):
     c=av.open(f"{F}/{t}.mp4"); return [f.to_image() for i,f in enumerate(c.decode(video=0)) if frm<=i<to and (i-frm)%step==0]
+# The first frame, as large as the film: nothing jumps when it begins to play.
 for t in T:
-    im=frames(t,150,151,1)[0]; w,h=im.size; im=im.resize((345,round(h*345/w)),Image.LANCZOS)
-    d=ImageDraw.Draw(im,"RGBA"); x,y=172,im.size[1]//2; d.ellipse((x-30,y-30,x+30,y+30),fill=(0,0,0,150)); d.polygon([(x-10,y-16),(x-10,y+16),(x+18,y)],fill=(255,255,255,235)); im.save(f"{D}/films/{t}.jpg",quality=84)
+    frames(t, 0, 1, 1)[0].save(f"{D}/films/{t}.jpg", quality=84)
 out=[]
 for t in "arcade robot jungle plumber stars dungeoncrawl".split():
     for im in frames(t,130,190,3):

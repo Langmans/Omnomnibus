@@ -3,6 +3,8 @@
 You are a gorilla, and the animals of the jungle have your bananas. **T** has it in the list of [themes](themes.md). There is no
 game of it: everything was made for Omnomnibus and comes along.
 
+This is how it plays; click for the film, with sound:
+
 [![Film of the gorilla in the jungle: 24 seconds, with sound](films/jungle.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/jungle.mp4)
 
 ![The forest, who runs from the barrel, and the mine](jungle.jpg)

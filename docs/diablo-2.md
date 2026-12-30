@@ -3,6 +3,8 @@
 You are a cow in the church of the Chaos Sanctuary, and the heroes hunt you. **T** has it in the list of
 [themes](themes.md).
 
+This is how it plays; click for the film, with sound:
+
 [![Film of Diablo II: 24 seconds, with sound](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4)
 
 ![The church with the heroes, those who guard it, and the field](diablo2.jpg)

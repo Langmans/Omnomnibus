@@ -1,5 +1,7 @@
 # With the icons and sounds of World of Warcraft
 
+This is how it plays; click for the film, with sound:
+
 [![Film of World of Warcraft: 24 seconds, with sound](films/wow.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/wow.mp4)
 
 Those are Blizzard's, so they are not in this repository or in a release, and may not be handed on. With

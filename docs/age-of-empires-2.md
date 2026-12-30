@@ -2,6 +2,8 @@
 
 You are a monk, and the soldiers of four players hunt you. **T** has it in the list of [themes](themes.md).
 
+This is how it plays; click for the film, with sound:
+
 [![Film of Age of Empires II: 24 seconds, with sound](films/aoe2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/aoe2.mp4)
 
 ![The village with the soldiers, and those a relic sang over to the monk](aoe2.jpg)

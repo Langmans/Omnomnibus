@@ -2,6 +2,8 @@
 
 You are an imp in its own cellar, and the heroes have come for your gold. **T** has it in the list of [themes](themes.md).
 
+This is how it plays; click for the film, with sound:
+
 [![Film of Dungeon Keeper 2: 24 seconds, with sound](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4)
 
 ![The rock with veins of gold, the reaper, and the fort](keeper.jpg)

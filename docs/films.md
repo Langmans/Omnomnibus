@@ -1,6 +1,6 @@
 # Films
 
-Every theme for 24 seconds, with its sound. The game plays by itself, as it does after **Tab**. Each theme has an easter egg
+Every theme for 24 seconds, with its sound: click one to play it. The game plays by itself, as it does after **Tab**. Each theme has an easter egg
 as well, fifteen in all. They are not in here: you have to find them yourself.
 
 | [Arcade](themes.md#arcade) | [Dungeon Crawl](themes.md#dungeon-crawl) | [Kenney's Animals](themes.md#kenneys-animals) |

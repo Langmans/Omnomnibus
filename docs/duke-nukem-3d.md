@@ -2,6 +2,8 @@
 
 You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
 
+This is how it plays; click for the film, with sound:
+
 [![Film of Duke Nukem 3D: 24 seconds, with sound](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4)
 
 ![The city with the game's own figures, and the nest of the aliens](duke.jpg)
