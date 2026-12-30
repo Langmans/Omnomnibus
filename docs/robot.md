@@ -1,5 +1,8 @@
 # The robot from the future
 
+> [!NOTE]
+> **Inspiration:** The films of the eighties in which a machine comes back from the future, and does not stop.
+
 You are a machine of steel from the future, in a city at night, and the last people hunt you. **T** has it in the list of
 [themes](themes.md). There is no game of it: everything was made for Omnomnibus and comes along.
 

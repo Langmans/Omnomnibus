@@ -110,6 +110,14 @@ for _, worker in ipairs({ "peon", "peasant", "acolyte" }) do
     end
 end
 
+-- The lines of the others, which wait for nobody but the worker's answer to a click.
+local OTHERS = {}
+for _, names in ipairs({ ARMIES.orc, ARMIES.human, ARMIES.undead, ARMIES.nightElf, THEME.foes }) do
+    for _, name in pairs(names) do
+        OTHERS[name], OTHERS[name .. "-rude"] = true, true
+    end
+end
+
 ---@param who string
 ---@param what string
 ---@return string
@@ -232,38 +240,18 @@ return function(love, list, open, Addon, pack)
         return g.newImage(love.image.newCompressedData(love.filesystem.newFileData(data, "picture.dds")))
     end
 
-    ---A picture of the game, cut round.
-    ---@param picture string
-    ---@param flees boolean
-    ---@return table? image
-    local function Portrait(picture, flees)
-        return Try(function(data)
-            local pixels
-            if PACKED[picture] then
-                pixels = Cut(Packed(data), unpack(PACKED[picture]))
-            else
-                local left, top, size = unpack(FACE)
-                pixels = love.image.newImageData(size, size)
-                local whole = love.image.newImageData(love.filesystem.newFileData(data, "picture.png"))
-                pixels:paste(whole, 0, 0, left, top, size, size)
-            end
-            return own.Round(pixels, function(r, green, b)
-                if flees then return own.Over(r, green, b, RED, TINT) end
-                return r, green, b
-            end)
-        end, open(own.pictures[picture]))
-    end
-
-    local images, Painting = {}, art.Icon
-    ---@param name string
-    ---@return table? image
-    function art.Icon(name)
-        local picture, flees = own.Which(name)
-        if not picture then return end
-        local key = flees and picture .. "-flees" or picture
-        if images[key] == nil then images[key] = Portrait(picture, flees) or false end
-        return images[key] or Painting(name)
-    end
+    require("src.portraits")(art, own, open, {
+        tint = RED,
+        share = TINT,
+        Square = function(data, picture)
+            if PACKED[picture] then return Cut(Packed(data), unpack(PACKED[picture])) end
+            local left, top, size = unpack(FACE)
+            local pixels = love.image.newImageData(size, size)
+            local whole = love.image.newImageData(love.filesystem.newFileData(data, "picture.png"))
+            pixels:paste(whole, 0, 0, left, top, size, size)
+            return pixels
+        end,
+    })
 
     ---@param name string a board of the addon
     ---@return boolean
@@ -271,7 +259,7 @@ return function(love, list, open, Addon, pack)
         return name == "plain" or BOARDS[name] ~= nil and (BOARDS[name] ~= "ice" or isTaken)
     end
 
-    local PaintedBoard = art.Board
+    local images, PaintedBoard = {}, art.Board
     ---@param name string a board of the addon
     ---@param part number 1 for the walls, 2 for the floor
     ---@return table? image
@@ -303,10 +291,25 @@ return function(love, list, open, Addon, pack)
     local clicks, clickedAt = 0, 0
     -- The line it answers with.
     local answer
+    -- What anybody said last.
+    local said
 
-    ---A click, wherever it is: hitting somebody who runs is too much to ask.
+    local Play = art.Play
+    ---@param sound number|string
+    ---@param volume number?
+    ---@param which number?
+    ---@return table? source
+    function art.Play(sound, volume, which)
+        local name = own.Named(sound)
+        if OTHERS[name] and answer and answer:isPlaying() then return end
+        local source = Play(sound, volume, which)
+        if OTHERS[name] or PER_WORKER[name] or tostring(name):find("-death$") then said = source or said end
+        return source
+    end
+
+    ---A click, wherever it is: hitting somebody who runs is too much to ask. No answer while anybody talks.
     function art.Click()
-        if not Addon.db.profile.sounds or own.Part() or answer and answer:isPlaying() then return end
+        if not Addon.db.profile.sounds or own.Part() or said and said:isPlaying() then return end
         local now = love.timer.getTime()
         if now - clickedAt > FORGETS then clicks = 0 end
         clicks, clickedAt = clicks + 1, now

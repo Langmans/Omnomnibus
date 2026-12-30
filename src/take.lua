@@ -30,7 +30,7 @@ return function(love, game, wanted, folder, client, List, Save)
 
     local extracts, products, problem = {}, {}, nil
     if game.program then
-        extracts[1], problem = require("src.steam")(game.program, game.manifest, Read, List, game.roots)
+        extracts[1], problem = require("src.steam")(game.program, game.manifest, Read, List, game.roots, game.all)
     end
     for _, product in ipairs(game.products or {}) do
         if not client or (game.clients or {})[client] == product then

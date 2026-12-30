@@ -5,7 +5,8 @@ local Try = require("src.games").Try
 
 local RUNNING = 64
 -- What reads each kind of package.
-local PACKAGES = { pck = "src.pck", grp = "src.grp", rts = "src.rts", mix = "src.mix", sdt = "src.sdt" }
+local PACKAGES =
+    { pck = "src.pck", grp = "src.grp", rts = "src.rts", mix = "src.mix", big = "src.big", sdt = "src.sdt" }
 
 ---@param name string
 ---@return string? package
@@ -20,9 +21,10 @@ end
 ---@param Read fun(path: string, offset: number?, size: number?): string? a file in the game's folder, or a part of it
 ---@param List fun(path: string): string[] the names in one of its folders
 ---@param roots string[]? where in the folder the game itself can be, each with a / behind it; else it is that folder
+---@param all string? the package that has the others in it, when they are not there by themselves
 ---@return function? extract nil when this is not that game
 ---@return string? problem "busy" when Steam is still at work on it
-return function(program, manifest, Read, List, roots)
+return function(program, manifest, Read, List, roots, all)
     local root
     for _, one in ipairs(roots or { "" }) do
         if not root and Read(one .. program, 0, 1) then root = one end
@@ -61,6 +63,13 @@ return function(program, manifest, Read, List, roots)
             end
         end
         for package, wanted in pairs(packages) do
+            if all and not Read(Real(package), 0, 1) then
+                local inside = {}
+                for id, name in pairs(wanted) do
+                    inside[package .. "/" .. id] = name
+                end
+                package, wanted = all, inside
+            end
             -- One that is cut short, or of another kind after an update, has nothing.
             Try(function()
                 require(PACKAGES[package:match("%a+$"):lower()])(Read, Real(package), wanted, Do)

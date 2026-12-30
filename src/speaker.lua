@@ -33,7 +33,7 @@ return function(love, art, own, Addon, speaker)
     ---@param volume number?
     ---@param which number?
     ---@return table? source
-    function art.Play(sound, volume, which)
+    local function Speak(sound, volume, which)
         local name = own.Named(sound)
         if speaker.foe and type(name) == "string" and name:find(speaker.foe) then
             if line then line:stop() end
@@ -52,6 +52,7 @@ return function(love, art, own, Addon, speaker)
         line, lineAt = PlayAny(sound, volume), Now()
         return line
     end
+    art.Play = Speak
 
     ---@param event string
     function own.OnEvent(event)
@@ -73,7 +74,8 @@ return function(love, art, own, Addon, speaker)
         elseif waiting then
             local name, volume = unpack(waiting)
             waiting = nil
-            art.Play(name, volume)
+            -- Not through what a theme puts before it: that was heard already.
+            Speak(name, volume)
         end
         if caughtAt and Now() >= caughtAt then
             caughtAt = nil

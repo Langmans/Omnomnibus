@@ -1,7 +1,17 @@
 -- The game in its window, on a stand-in for LÖVE.
 
 local LISTS = {}
-for _, name in ipairs({ "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "warcraft3.txt" }) do
+for _, name in ipairs({
+    "files.txt",
+    "diablo2.txt",
+    "aoe2.txt",
+    "duke3d.txt",
+    "ra2.txt",
+    "dk2.txt",
+    "warcraft3.txt",
+    "tibsun.txt",
+    "generals.txt",
+}) do
     local file = assert(io.open(name))
     LISTS[name] = file:read("*a")
     file:close()
@@ -1859,6 +1869,8 @@ describe("the letters of a theme", function()
         for _, module in ipairs({
             "diablo",
             "warcraft3",
+            "tibsun",
+            "generals",
             "aoe2",
             "duke",
             "yuri",
@@ -1879,7 +1891,7 @@ describe("the letters of a theme", function()
             local license = "fonts/" .. file:match("^%w+"):lower() .. "-OFL.txt"
             assert.is_truthy(assert(io.open(license), license):read("*a"):find("SIL OPEN FONT LICENSE", 1, true))
         end
-        assert.are.equal(14, count)
+        assert.are.equal(16, count)
     end)
 end)
 
@@ -2139,9 +2151,14 @@ describe("the themes with an old game", function()
             return data, "sound.wav"
         end
         package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil
-        package.loaded["src.keeper"] = nil
+        package.loaded["src.keeper"], package.loaded["src.tibsun"] = nil, nil
+        package.loaded["src.shp"] = function(data, palette)
+            assert(data ~= "rubbish" and palette)
+            return 64, 48, ("rgba"):rep(64 * 48)
+        end
     end)
     after_each(function()
+        package.loaded["src.shp"] = nil
         package.loaded["src.oldsound"], package.loaded["src.duke"], package.loaded["src.yuri"] = nil, nil, nil
     end)
 
@@ -2218,15 +2235,26 @@ describe("the themes with an old game", function()
         return require(module)(love, addon), addon
     end
 
-    local OF_GAMES = { duke = "duke3d.txt", yuri = "ra2.txt", keeper = "dk2.txt", warcraft3 = "warcraft3.txt" }
+    local OF_GAMES = {
+        duke = "duke3d.txt",
+        yuri = "ra2.txt",
+        keeper = "dk2.txt",
+        warcraft3 = "warcraft3.txt",
+        tibsun = "tibsun.txt",
+        generals = "generals.txt",
+    }
     -- Who begins, for who has no hero.
-    local FIRST = { warcraft3 = "peon" }
+    local FIRST = { warcraft3 = "peon", tibsun = "visceroid" }
+    -- Whose first line is somebody else's.
+    local SPEAKS = { warcraft3 = "peon-level", tibsun = "" }
     for name, says in pairs({
         duke = "Come get some!",
         yuri = "Your mind is open.",
         robot = "UNIT 01 ONLINE",
         keeper = "The cellar is open.",
         warcraft3 = "Me dig.",
+        tibsun = "Blub.",
+        generals = "New day. Old shoes.",
         jungle = "Ook ook!",
         stars = "To the stars!",
         elf = "The road is yours.",
@@ -2237,13 +2265,7 @@ describe("the themes with an old game", function()
             run(love, 0.1)
             assert.is_true(love.says(says))
             assert.is_true(drew("painted/" .. name .. "/" .. (FIRST[name] or "hero")))
-            assert.is_truthy(
-                love.played[1]:find(
-                    "painted/" .. name .. "/" .. (FIRST[name] and FIRST[name] .. "-" or "") .. "level-",
-                    1,
-                    true
-                )
-            )
+            assert.is_truthy(love.played[1]:find("painted/" .. name .. "/" .. (SPEAKS[name] or "level-"), 1, true))
         end)
 
         it("have every picture and sound that was made for them: " .. name, function()
@@ -2264,6 +2286,9 @@ describe("the themes with an old game", function()
                 end
                 art.OnEvent("over")
                 catch(art, 4)
+                for _, sound in ipairs({ "thunder", "idle", "chat", "damn" }) do
+                    art.Play(sound)
+                end
                 if art.NextLevel then art.NextLevel() end
                 for _, cast in ipairs({ art.voices.RACES, art.voices.CREATURES }) do
                     for _, voice in pairs(cast) do
@@ -2399,6 +2424,28 @@ describe("the themes with an old game", function()
             assert.is_truthy(love.played[4]:find("peonwhat", 1, true))
         end)
 
+        it("does not answer through what somebody else says, and nobody talks through its answer", function()
+            local art = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
+            art.NextLevel()
+            for _, sound in ipairs({ "footman", "footman-death", "level", "death" }) do
+                love.audio.stop()
+                local count = #love.played
+                art.Play(sound)
+                assert.are.equal(count + 1, #love.played)
+                art.Click()
+                assert.are.equal(count + 1, #love.played)
+            end
+            love.audio.stop()
+            local count = #love.played
+            art.Click()
+            art.Play("footman")
+            assert.are.equal(count + 1, #love.played)
+            -- Who is caught, and a coin, are heard all the same.
+            art.Play("footman-death")
+            art.Play("coin")
+            assert.are.equal(count + 3, #love.played)
+        end)
+
         it("answers wherever the mouse is, and to the key that is on no list", function()
             love = start(taken("warcraft3.txt", "warcraft3", "theme warcraft3"))
             run(love, 0.1)
@@ -2441,6 +2488,135 @@ describe("the themes with an old game", function()
             local circles = love.circles
             art.PaintOver(screen)
             assert.are.equal(circles, love.circles)
+        end)
+    end)
+
+    describe("Tiberian Sun", function()
+        local CREATURES = {
+            visceroid = { "mammoth", "buggy", "gunship", "stealth" },
+            harvester = { "blob", "fiend", "floater", "veinhole" },
+        }
+
+        it("has a visceroid and a harvester by turns, each with its own that hunts it", function()
+            local art = theme("src.tibsun", "tibsun.txt")
+            local armies = {}
+            for level = 1, 60 do
+                art.NextLevel()
+                local hero = level % 2 == 1 and "visceroid" or "harvester"
+                assert.are.equal("painted/tibsun/" .. hero .. ".png", art.Icon("murloc").data)
+                armies[art.voices.CLASSES.warrior[1]] = true
+                for i, kind in ipairs({ "warrior", "rogue", "hunter", "mage" }) do
+                    local creature = art.voices.CREATURES[kind]
+                    assert.are.equal(CREATURES[hero][i], creature.name)
+                    assert.are.equal("painted/tibsun/" .. creature.name .. ".png", art.Icon(creature.name).data)
+                end
+            end
+            assert.are.same({ disc = true, cyborg = true, ghost = true }, armies)
+        end)
+
+        it("has two small visceroids become a large one, as long as the shield lasts", function()
+            local art = theme("src.tibsun", "tibsun.txt")
+            art.NextLevel()
+            assert.are.equal("painted/tibsun/visceroid.png", art.Icon("big").data)
+            art.Watch(game("playing", { shield = 3 }))
+            assert.are.equal("painted/tibsun/blob.png", art.Icon("murloc").data)
+            art.Watch(game("playing"))
+            assert.are.equal("painted/tibsun/visceroid.png", art.Icon("murloc").data)
+            art.NextLevel()
+            assert.are.equal("painted/tibsun/blue.png", art.Icon("big").data)
+            art.Watch(game("playing", { shield = 3 }))
+            assert.are.equal("painted/tibsun/harvester.png", art.Icon("murloc").data)
+        end)
+
+        it("has the computer of who hunts say something, and the driver of the harvester", function()
+            local art = theme("src.tibsun", "tibsun.txt", "tibsun")
+            for level = 1, 40 do
+                art.NextLevel()
+                local isNod = art.voices.CLASSES.warrior[1] == "cyborg"
+                local side = isNod and "Speech02" or "Speech01"
+                love.audio.stop()
+                art.Play(416)
+                local line = love.played[#love.played]
+                assert.is_truthy(line:find(level % 2 == 1 and side or "/25-I", 1, true), line)
+                love.audio.stop()
+                art.Play("idle")
+                line = love.played[#love.played]
+                assert.is_truthy(line:find(level % 2 == 0 and "/25-I" or isNod and "/01-I" or "/00-I", 1, true), line)
+            end
+        end)
+
+        it("has the game's faces, but paints who has none there", function()
+            local art = theme("src.tibsun", "tibsun.txt", "tibsun")
+            art.NextLevel()
+            assert.is_truthy(art.Icon("disc1").data:find("portrait", 1, true))
+            assert.are.equal("painted/tibsun/elder.png", art.Icon("elder1").data)
+            assert.are.equal("painted/tibsun/visceroid.png", art.Icon("murloc").data)
+            art.NextLevel()
+            assert.is_truthy(art.Icon("murloc").data:find("portrait", 1, true))
+        end)
+
+        it("has the game's music", function()
+            love = start(taken("tibsun.txt", "tibsun", "theme tibsun"))
+            run(love, 0.1)
+            assert.is_truthy(love.music.data:find("SCORES.MIX", 1, true))
+        end)
+
+        it("has an ion storm for who takes all four, with a bolt at a time", function()
+            local art = theme("src.tibsun", "tibsun.txt", "tibsun")
+            art.NextLevel()
+            art.PaintOver(screen)
+            catch(art, 4)
+            assert.are.equal("Ion storm!", art.Message(game("playing"), ""))
+            art.PaintOver(screen)
+            for i = 1, 60 do
+                love.time = i / 10
+                art.Watch(game("playing"))
+                art.PaintOver(screen)
+            end
+            assert.are.equal(6, heard("tibsun.txt", "thunder"))
+            assert.are.equal("", art.Message(game("playing"), ""))
+        end)
+    end)
+
+    describe("Generals", function()
+        it("has another army every level, always one of a side", function()
+            local art = theme("src.generals", "generals.txt")
+            local seen = {}
+            for _ = 1, 60 do
+                art.NextLevel()
+                seen[art.voices.CLASSES.warrior[1] .. " " .. art.voices.CLASSES.mage[1]] = true
+            end
+            assert.are.same(
+                { ["ranger defender"] = true, ["redguard hacker"] = true, ["rebel rocketeer"] = true },
+                seen
+            )
+        end)
+
+        it("has the game's faces, voices and music", function()
+            love = start(taken("generals.txt", "generals", "theme generals"))
+            run(love, 0.1)
+            assert.is_true(drew("portrait"))
+            assert.is_false(drew("painted/generals/hero"))
+            assert.are.equal(1, heard("generals.txt", "level"))
+            assert.is_truthy(love.music.data:find("Music.big", 1, true))
+        end)
+
+        it("has shoes for everybody when he takes all four, and he is thankful", function()
+            local art, addon = theme("src.generals", "generals.txt", "generals")
+            art.PaintOver(screen)
+            local count = #love.images
+            catch(art, 4)
+            assert.are.equal("Shoes for everybody!", art.Message(game("playing"), ""))
+            assert.are.equal(1, heard("generals.txt", "thanks"))
+            love.time = 3
+            art.PaintOver(screen)
+            assert.is_true(#love.images > count + 3)
+            assert.are.equal("painted/generals/shoes.png", love.images[#love.images])
+            -- Without sounds he does not say so.
+            addon.db.profile.sounds = false
+            love.time = 10
+            catch(art, 4)
+            assert.are.equal(1, heard("generals.txt", "thanks"))
         end)
     end)
 
@@ -2683,6 +2859,15 @@ describe("the themes with an old game", function()
         it("has the game's voices and music", function()
             love = start(taken("ra2.txt", "ra2", "theme yuri"))
             run(love, 0.1)
+            assert.is_true(drew("portrait"))
+            -- Only what lies on the ground is painted.
+            for _, image in ipairs(love.images) do
+                assert.is_truthy(
+                    not image:find("painted/yuri/%l+%.png")
+                        or image:find("brain", 1, true)
+                        or image:find("ore", 1, true)
+                )
+            end
             assert.are.equal(1, heard("ra2.txt", "level"))
             assert.is_truthy(love.music.data:lower():find("%.wav$"))
             assert.are.equal(1, love.threads)
@@ -2698,6 +2883,32 @@ describe("the themes with an old game", function()
             love.time = 40
             art.Watch(game("playing"))
             assert.are.equal(1, heard("ra2.txt", "idle") + heard("ra2.txt", "chat"))
+        end)
+
+        it("has the computer of one of the three sides bring the news, before he speaks himself", function()
+            local art = theme("src.yuri", "ra2.txt", "ra2")
+            local seen = {}
+            for _ = 1, 60 do
+                art.NextLevel()
+                love.audio.stop()
+                art.Play("over")
+                local line = love.played[#love.played]
+                seen[line:match("(c%l+)%d+%.wav$") or line] = true
+                assert.are.equal(0, heard("ra2.txt", "over"))
+            end
+            assert.are.same({ ceva = true, csof = true, cyur = true }, seen)
+            love.audio.stop()
+            art.Watch(game("over"))
+            assert.are.equal(1, heard("ra2.txt", "over"))
+            -- A crowd cheers through it.
+            love.audio.stop()
+            local count = #love.played
+            art.Play("cleared")
+            assert.are.equal(count + 2, #love.played)
+            -- Without the game there is none.
+            art = theme("src.yuri", "ra2.txt")
+            art.Play("over")
+            assert.are.same({ "painted/yuri/over-1.ogg" }, love.played)
         end)
 
         it("has one of those who run cry out, but not when the brain is spent", function()
@@ -2717,8 +2928,10 @@ describe("the themes with an old game", function()
         end)
 
         it("gives who obeys his colour, and has a wave for who takes all four", function()
-            local art = theme("src.yuri", "ra2.txt", "ra2")
+            local art = theme("src.yuri", "ra2.txt")
             assert.is_truthy(art.Icon("converted-tesla1").data:find("painted/yuri/tesla.png 1.05 0.62 1.30", 1, true))
+            art = theme("src.yuri", "ra2.txt", "ra2")
+            assert.is_truthy(art.Icon("converted-tesla1").data:find("portrait", 1, true))
             art.PaintBoard(game("playing"), 20)
             catch(art, 4)
             assert.are.equal(1, heard("ra2.txt", "prime"))

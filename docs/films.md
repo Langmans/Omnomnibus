@@ -1,7 +1,7 @@
 # Films
 
 Every theme for 24 seconds, with its sound: click one to play it. The game plays by itself, as it does after **Tab**. Each theme has an easter egg
-as well, fifteen in all. They are not in here: you have to find them yourself.
+as well, seventeen in all. They are not in here: you have to find them yourself.
 
 🎮 the theme of a game · 🎨 made for Omnomnibus, or free to use · 🖼️ the game's own pictures · 🔊 the game's own sounds and music · grey: not in the film, because its owner does not allow that
 
@@ -21,9 +21,13 @@ as well, fifteen in all. They are not in here: you have to find them yourself.
 |---|---|---|
 | [![Diablo II](films/diablo2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/diablo2.mp4) | [![Age of Empires II](films/aoe2.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/aoe2.mp4) | [![Duke Nukem 3D](films/duke.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/duke.mp4) |
 
-| [Red Alert 2](red-alert-2.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | [Dungeon Keeper 2](dungeon-keeper-2.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | [Warcraft III](warcraft-3.md)<br><span title="The theme of a game">🎮</span> <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> |
+| [Red Alert 2](red-alert-2.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | [Dungeon Keeper 2](dungeon-keeper-2.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | [Warcraft III](warcraft-3.md)<br><span title="The theme of a game">🎮</span> <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> |
 |---|---|---|
 | [![Red Alert 2](films/yuri.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/yuri.mp4) | [![Dungeon Keeper 2](films/keeper.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/keeper.mp4) | [![Warcraft III](films/warcraft3.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/warcraft3.mp4) |
+
+| [Tiberian Sun](tiberian-sun.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | [Generals](generals.md)<br><span title="The theme of a game">🎮</span> <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> |
+|---|---|
+| [![Tiberian Sun](films/tibsun.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/tibsun.mp4) | [![Generals](films/generals.jpg)](https://github.com/Langmans/Omnomnibus/releases/download/films/generals.mp4) |
 
 ## Why some show our own
 
@@ -34,7 +38,7 @@ owner who wants something gone [only has to say so](rights.md).
 |---|---|---|
 | Blizzard | World of Warcraft, Diablo II, Warcraft III | the game's own: its [video policy](https://www.blizzard.com/en-us/legal/dd76b654-f2c4-4aaa-ba49-ca3122de2376/blizzard-video-policy) allows films that are not for money. The portraits of Diablo II are ours, with the game too |
 | Gearbox, part of 2K | Duke Nukem 3D | the game's own: we know of no rules of Gearbox itself; 2K [generally has nothing against](https://support.2k.com/hc/en-us/articles/201335153-Policy-on-posting-copyrighted-2K-material) fans who do not earn on it |
-| Electronic Arts | Red Alert 2, Dungeon Keeper 2 | ours: its [content policy](https://help.ea.com/en/articles/security-and-rules/ea-content-policy/) rules out what was got by data mining, and that is how we get it |
+| Electronic Arts | Red Alert 2, Tiberian Sun, Generals, Dungeon Keeper 2 | ours: its [content policy](https://help.ea.com/en/articles/security-and-rules/ea-content-policy/) rules out what was got by data mining, and that is how we get it |
 | Microsoft | Age of Empires II | ours: its [usage rules](https://www.xbox.com/en-US/developers/rules) rule out taking a game apart to get at its art |
 
 On your own computer, with your own copy, all of them have the voices and the music of the game.

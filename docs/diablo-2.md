@@ -1,5 +1,8 @@
 # Diablo II
 
+> [!NOTE]
+> **Inspiration:** [Diablo II](https://en.wikipedia.org/wiki/Diablo_II), Blizzard North, 2000, and the rumour of a secret level full of cows. Here the cow gets to play.
+
 You are a cow in the church of the Chaos Sanctuary, and the heroes hunt you. **T** has it in the list of
 [themes](themes.md).
 

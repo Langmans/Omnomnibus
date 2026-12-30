@@ -19,7 +19,7 @@ Windows does not know this program and may say "Windows protected your PC". Then
   Esc                 stop
 
 Do you have WoW: Forever, Diablo II: Resurrected, Warcraft III: Reforged, Age of Empires II: Definitive Edition,
-Duke Nukem 3D, Red Alert 2: Yuri's Revenge or Dungeon Keeper 2? Drag the folder of that game, or its shortcut, onto
-the window, and its voices, sounds and music are in here too.
+Duke Nukem 3D, Red Alert 2: Yuri's Revenge, Tiberian Sun, Generals: Zero Hour or Dungeon Keeper 2? Drag the folder of
+that game, or its shortcut, onto the window, and its voices, sounds and music are in here too.
 
 The best scores are kept in %APPDATA%\Omnomnibus.

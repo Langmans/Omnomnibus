@@ -1,5 +1,8 @@
 # With the icons and sounds of World of Warcraft
 
+> [!NOTE]
+> **Inspiration:** [World of Warcraft](https://en.wikipedia.org/wiki/World_of_Warcraft), Blizzard, 2004, and [Murgulp](https://github.com/Langmans/Murgulp), the addon in which this game began.
+
 > [!WARNING]
 > **The theme of a game.** The film has the pictures, sounds and music of World of Warcraft. Without the game this theme is not in the list.
 > [Drag your own copy onto the window](#with-the-game), once, and it is all here.

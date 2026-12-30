@@ -1,9 +1,12 @@
 # Red Alert 2: Yuri's Revenge
 
+> [!NOTE]
+> **Inspiration:** [Red Alert 2](https://en.wikipedia.org/wiki/Command_%26_Conquer:_Red_Alert_2), Westwood, 2000, and its Yuri's Revenge of a year later. Who can take over minds need not run for long.
+
 You are Yuri, with a taste for the minds of others. **T** has it in the list of [themes](themes.md).
 
 > [!WARNING]
-> **The theme of a game.** The film and the pictures show what comes along: [our own](films.md#why-some-show-our-own). Yuri's own voice, the sounds and the music are only there with your own Yuri's Revenge.
+> **The theme of a game.** The film and the pictures show what comes along: [our own](films.md#why-some-show-our-own). The faces, Yuri's own voice, the sounds and the music are only there with your own Yuri's Revenge.
 > [Drag your own copy onto the window](#with-the-game), once, and it is all here.
 
 This is how it plays; click for the film, with sound:
@@ -24,16 +27,17 @@ and runs.
 ## With the game
 
 The portraits and boards were made for Omnomnibus and come along, and so do lines of our own, by another voice. With **Red Alert
-2 and Yuri's Revenge** on your computer you hear Yuri himself:
+2 and Yuri's Revenge** on your computer you see the faces of its buttons and hear Yuri himself:
 
 **Drag the folder `Command & Conquer Red Alert II` onto the window.** In Steam: right-click the game, *Manage*, *Browse local
 files*, and then go up one folder. Or drag Steam's shortcut of the game from your desktop.
 
-That takes a few seconds, and is needed once. The voices, the sounds and the music are the game's from then on. The pictures
-stay ours: in the game everybody is a few dots high.
+That takes a few seconds, and is needed once. The faces, the voices, the sounds and the music are the game's from then on. What
+lies on the ground, and the ground itself, stay ours.
 
 Yuri comments on what you do, on being caught, and on who stands still. Those who hunt you have something to say as they come
-near, and when your mind takes over one of them now and then cries out.
+near, and when your mind takes over one of them now and then cries out. The news is brought by the computer of one of the three sides,
+another one every level: that of the Allies, of the Soviets or of Yuri.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
 `%APPDATA%\Omnomnibus\ra2`, about 50 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed. To be rid

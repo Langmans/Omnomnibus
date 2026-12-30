@@ -1,8 +1,20 @@
-# What the theme Red Alert 2: Yuri's Revenge takes out of the game on this computer: sounds in its packages by their
-# name there, which begins with whose it is (iyur is Yuri, ites the tesla trooper), and ends with what it is for (se
-# when he is chosen, mo when he is sent, at to attack, fe of fear, di when he dies).
+# What the theme Red Alert 2: Yuri's Revenge takes out of the game on this computer. The pictures are those of its buttons.
+# The sounds have their name in its packages, which begins with whose it is (iyur is Yuri, ites the tesla trooper), and
+# ends with what it is for (se when he is chosen, mo when he is sent, at to attack, fe of fear, di when he dies). The
+# computers of the Allies, the Soviets and Yuri are ceva, csof and cyur, with a number for a line.
+# picture <name> <file>
 # sound <name> <files, one of them by chance>
 # music <name> <files, one after another by chance>
+picture palette ra2.mix/cache.mix/cameo.pal
+picture hero language.mix/cameo.mix/yurpicon.shp
+picture tesla language.mix/cameo.mix/shkicon.shp
+picture commando language.mix/cameo.mix/tanyicon.shp
+picture conscript language.mix/cameo.mix/e2icon.shp
+picture soldier language.mix/cameo.mix/giicon.shp
+picture bruiser langmd.mix/cameomd.mix/bruticon.shp
+picture spider language.mix/cameo.mix/dronicon.shp
+picture dog language.mix/cameo.mix/dogicon.shp
+picture squid language.mix/cameo.mix/sqdicon.shp
 sound level langmd.mix/audiomd.mix/iyursea langmd.mix/audiomd.mix/iyurseb langmd.mix/audiomd.mix/iyursec langmd.mix/audiomd.mix/iyursed langmd.mix/audiomd.mix/iyursee langmd.mix/audiomd.mix/iyupsec langmd.mix/audiomd.mix/iyupsed langmd.mix/audiomd.mix/iyupsef  # your mind is clear
 sound control langmd.mix/audiomd.mix/iyurat1a  # his powers at work
 sound mind langmd.mix/audiomd.mix/iyurata langmd.mix/audiomd.mix/iyuratb langmd.mix/audiomd.mix/iyuratc langmd.mix/audiomd.mix/iyuratd langmd.mix/audiomd.mix/iyurate langmd.mix/audiomd.mix/iyupata langmd.mix/audiomd.mix/iyupatb langmd.mix/audiomd.mix/iyupatd langmd.mix/audiomd.mix/iyupate langmd.mix/audiomd.mix/iyupatf langmd.mix/audiomd.mix/iyupatg  # his mind is weak
@@ -37,4 +49,16 @@ sound conscript-fear langmd.mix/audiomd.mix/iconfea langmd.mix/audiomd.mix/iconf
 sound soldier-fear langmd.mix/audiomd.mix/igifeb langmd.mix/audiomd.mix/igidic  # we're pinned down!
 sound bruiser-fear langmd.mix/audiomd.mix/ibrufea langmd.mix/audiomd.mix/ibrufeb langmd.mix/audiomd.mix/ibrufed langmd.mix/audiomd.mix/ibrufee  # I wanna go home!
 sound dog-fear langmd.mix/audiomd.mix/idogfea langmd.mix/audiomd.mix/idogfeb
+sound allied-cleared langmd.mix/audiomd.mix/ceva013.wav langmd.mix/audiomd.mix/ceva017.wav langmd.mix/audiomd.mix/ceva022.wav  # mission accomplished
+sound allied-extraLife langmd.mix/audiomd.mix/ceva038.wav langmd.mix/audiomd.mix/ceva121.wav  # reinforcements have arrived
+sound allied-death langmd.mix/audiomd.mix/ceva020.wav langmd.mix/audiomd.mix/ceva064.wav  # unit lost
+sound allied-over langmd.mix/audiomd.mix/ceva014.wav langmd.mix/audiomd.mix/ceva015.wav langmd.mix/audiomd.mix/ceva023.wav  # battle control terminated
+sound soviet-cleared langmd.mix/audiomd.mix/csof013.wav langmd.mix/audiomd.mix/csof017.wav langmd.mix/audiomd.mix/csof022.wav
+sound soviet-extraLife langmd.mix/audiomd.mix/csof038.wav langmd.mix/audiomd.mix/csof121.wav
+sound soviet-death langmd.mix/audiomd.mix/csof020.wav langmd.mix/audiomd.mix/csof064.wav
+sound soviet-over langmd.mix/audiomd.mix/csof014.wav langmd.mix/audiomd.mix/csof015.wav langmd.mix/audiomd.mix/csof023.wav
+sound psychic-cleared langmd.mix/audiomd.mix/cyur013.wav langmd.mix/audiomd.mix/cyur017.wav langmd.mix/audiomd.mix/cyur022.wav
+sound psychic-extraLife langmd.mix/audiomd.mix/cyur038.wav langmd.mix/audiomd.mix/cyur121.wav
+sound psychic-death langmd.mix/audiomd.mix/cyur020.wav langmd.mix/audiomd.mix/cyur064.wav
+sound psychic-over langmd.mix/audiomd.mix/cyur014.wav langmd.mix/audiomd.mix/cyur015.wav langmd.mix/audiomd.mix/cyur023.wav
 music all thememd.mix/drok.wav thememd.mix/bully.wav thememd.mix/brainfre.wav thememd.mix/deceiver.wav thememd.mix/phatatta.wav thememd.mix/defend.wav thememd.mix/tactics.wav thememd.mix/trancelv.wav THEME.MIX/hm2.wav THEME.MIX/grinder.wav

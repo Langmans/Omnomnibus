@@ -1,0 +1,91 @@
+# What the theme Tiberian Sun takes out of the game on this computer: files in its packages, by their name there.
+# The pictures are those of its buttons; creatures and one of the mutants have none. The first two letters of a line say whose
+# it is, as Rules.ini in the game has them, and Speech01 is the computer of GDI, Speech02 that of Nod.
+# picture <name> <file>
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+picture palette Cache.mix/CAMEO.PAL
+picture harvester Sidec01.mix/HARVICON.SHP
+picture disc Conquer.mix/E2ICON.SHP
+picture jumpjet Conquer.mix/JJETICON.SHP
+picture medic Conquer.mix/MEDIICON.SHP
+picture cyborg Conquer.mix/CYBIICON.SHP
+picture reaper Conquer.mix/REAPICON.SHP
+picture rocket Conquer.mix/E4ICON.SHP
+picture commando Conquer.mix/CYBCICON.SHP
+picture ghost Conquer.mix/GOSTICON.SHP
+picture hijacker Conquer.mix/CHAMICON.SHP
+picture sniper Conquer.mix/UMAGICON.SHP
+picture mammoth Conquer.mix/HMECICON.SHP
+picture buggy Conquer.mix/BGGYICON.SHP
+picture gunship Conquer.mix/ORCAICON.SHP
+picture stealth Conquer.mix/STNKICON.SHP
+picture infantry Sidec01.mix/E1ICON.SHP
+sound gdi-level Speech01.mix/00-I200.AUD Speech01.mix/00-I198.AUD Speech01.mix/00-I020.AUD  # establishing battlefield control, stand by
+sound gdi-pleased Speech01.mix/00-I074.AUD  # unit lost
+sound gdi-damn Speech01.mix/00-I100.AUD  # primary objective achieved
+sound gdi-idle Speech01.mix/00-I044.AUD Speech01.mix/00-I344.AUD Speech01.mix/00-I346.AUD Speech01.mix/00-I348.AUD Speech01.mix/00-I352.AUD Speech01.mix/00-I356.AUD Speech01.mix/00-I360.AUD Speech01.mix/00-I370.AUD Speech01.mix/00-I372.AUD Speech01.mix/00-I374.AUD Speech01.mix/00-I376.AUD  # surrender is your only logical option
+sound gdi-cleared Speech01.mix/00-I026.AUD Speech01.mix/00-I284.AUD  # mission accomplished
+sound gdi-extraLife Speech01.mix/00-I038.AUD  # reinforcements have arrived
+sound gdi-over Speech01.mix/00-I028.AUD Speech01.mix/00-I286.AUD Speech01.mix/00-I012.AUD  # mission failed
+sound gdi-storm Speech01.mix/00-I176.AUD  # ion storm approaching
+sound nod-level Speech02.mix/00-I200.AUD Speech02.mix/00-I198.AUD Speech02.mix/00-I020.AUD  # establishing battlefield control, stand by
+sound nod-pleased Speech02.mix/00-I074.AUD  # unit lost
+sound nod-damn Speech02.mix/00-I100.AUD  # primary objective achieved
+sound nod-idle Speech02.mix/01-I342.AUD Speech02.mix/01-I350.AUD Speech02.mix/01-I352.AUD Speech02.mix/01-I356.AUD Speech02.mix/01-I360.AUD Speech02.mix/01-I362.AUD Speech02.mix/01-I364.AUD Speech02.mix/01-I366.AUD Speech02.mix/01-I368.AUD Speech02.mix/01-I378.AUD  # you make this easy
+sound nod-cleared Speech02.mix/00-I026.AUD Speech02.mix/00-I284.AUD  # mission accomplished
+sound nod-extraLife Speech02.mix/00-I038.AUD  # reinforcements have arrived
+sound nod-over Speech02.mix/00-I028.AUD Speech02.mix/00-I286.AUD Speech02.mix/00-I012.AUD  # mission failed
+sound nod-storm Speech02.mix/00-I176.AUD  # ion storm approaching
+sound visceroid-power Sounds.mix/VICER1.AUD  # two of them combine
+sound visceroid-death Sounds.mix/SQUISHY2.AUD Sounds.mix/SQUISH6.AUD
+sound harvester-level Sounds.mix/25-I000.AUD Sounds.mix/25-I002.AUD Sounds.mix/25-I004.AUD  # unit reporting
+sound harvester-power Sounds.mix/25-I016.AUD Sounds.mix/25-I024.AUD  # you got it
+sound harvester-pleased Sounds.mix/25-I014.AUD Sounds.mix/25-I026.AUD  # no problem
+sound harvester-idle Sounds.mix/25-I006.AUD Sounds.mix/25-I004.AUD  # sir?
+sound harvester-chat Sounds.mix/25-I018.AUD Sounds.mix/25-I022.AUD  # moving out
+sound harvester-death Sounds.mix/EXPNEW05.AUD Sounds.mix/EXPNEW06.AUD
+sound control Sounds.mix/HEALER1.AUD
+sound coin Sounds.mix/CREDUP1.AUD  # credits
+sound thunder Sounds.mix/ION1.AUD
+sound disc Sounds.mix/15-I020.AUD Sounds.mix/15-I046.AUD Sounds.mix/15-I050.AUD  # good as done
+sound disc-death Sounds.mix/DEDMAN1.AUD Sounds.mix/DEDMAN2.AUD
+sound jumpjet Sounds.mix/15-I022.AUD Sounds.mix/15-I026.AUD Sounds.mix/15-I044.AUD  # on my way
+sound jumpjet-death Sounds.mix/DEDMAN3.AUD Sounds.mix/DEDMAN4.AUD
+sound infantry Sounds.mix/15-I018.AUD Sounds.mix/15-I032.AUD Sounds.mix/15-I008.AUD  # ready for action
+sound infantry-death Sounds.mix/DEDMAN5.AUD Sounds.mix/DEDMAN6.AUD
+sound medic Sounds.mix/20-I012.AUD Sounds.mix/20-I016.AUD Sounds.mix/20-I018.AUD Sounds.mix/20-I020.AUD  # give me some room
+sound medic-death Sounds.mix/DEDMAN1.AUD Sounds.mix/DEDMAN4.AUD
+sound cyborg Sounds.mix/22-I010.AUD Sounds.mix/22-I016.AUD Sounds.mix/22-I018.AUD Sounds.mix/22-I020.AUD  # by your command
+sound cyborg-death Sounds.mix/22-N104.AUD Sounds.mix/22-N106.AUD
+sound reaper Sounds.mix/60-N106.AUD Sounds.mix/60-N110.AUD Sounds.mix/60-N112.AUD Sounds.mix/60-N114.AUD
+sound reaper-death Sounds.mix/22-N106.AUD Sounds.mix/22-N108.AUD
+sound rocket Sounds.mix/11-I010.AUD Sounds.mix/11-I014.AUD Sounds.mix/11-I016.AUD Sounds.mix/11-I018.AUD  # for the brotherhood
+sound rocket-death Sounds.mix/DEDMAN2.AUD Sounds.mix/DEDMAN3.AUD
+sound commando Sounds.mix/23-I014.AUD Sounds.mix/23-I018.AUD Sounds.mix/23-I020.AUD Sounds.mix/23-I022.AUD  # I can smell their fear
+sound commando-death Sounds.mix/22-N104.AUD Sounds.mix/22-N108.AUD
+sound ghost Sounds.mix/14-I004.AUD Sounds.mix/14-I010.AUD Sounds.mix/14-I014.AUD Sounds.mix/14-I016.AUD  # there could be trouble
+sound ghost-death Sounds.mix/DEDMAN5.AUD Sounds.mix/DEDMAN6.AUD
+sound hijacker Sounds.mix/24-I006.AUD Sounds.mix/24-I010.AUD Sounds.mix/24-I014.AUD Sounds.mix/24-I018.AUD  # going my way?
+sound hijacker-death Sounds.mix/DEDMAN1.AUD Sounds.mix/DEDMAN3.AUD
+sound sniper Sounds.mix/10-I016.AUD Sounds.mix/10-I022.AUD Sounds.mix/10-I024.AUD Sounds.mix/10-I028.AUD  # this is too easy
+sound sniper-death Sounds.mix/DEDGIRL1.AUD Sounds.mix/DEDGIRL2.AUD Sounds.mix/DEDGIRL3.AUD Sounds.mix/DEDGIRL4.AUD
+sound elder Sounds.mix/13-I006.AUD Sounds.mix/13-I008.AUD Sounds.mix/13-I010.AUD Sounds.mix/13-I016.AUD  # green becomes brown
+sound elder-death Sounds.mix/DEDMAN2.AUD Sounds.mix/DEDMAN5.AUD
+sound mammoth Sounds.mix/25-I016.AUD Sounds.mix/25-I018.AUD Sounds.mix/25-I022.AUD
+sound mammoth-death Sounds.mix/EXPNEW01.AUD Sounds.mix/EXPNEW02.AUD
+sound buggy Sounds.mix/25-I018.AUD Sounds.mix/25-I024.AUD Sounds.mix/25-I026.AUD
+sound buggy-death Sounds.mix/EXPNEW07.AUD Sounds.mix/EXPNEW08.AUD
+sound gunship Sounds.mix/30-I018.AUD Sounds.mix/30-I022.AUD Sounds.mix/30-I030.AUD Sounds.mix/30-I036.AUD  # away we go
+sound gunship-death Sounds.mix/EXPNEW09.AUD Sounds.mix/EXPNEW10.AUD
+sound stealth Sounds.mix/25-I014.AUD Sounds.mix/25-I022.AUD Sounds.mix/25-I026.AUD
+sound stealth-death Sounds.mix/EXPNEW11.AUD Sounds.mix/EXPNEW03.AUD
+sound blob Sounds.mix/VICER1.AUD
+sound blob-death Sounds.mix/SQUISHY2.AUD
+sound fiend Sounds.mix/FIEND2.AUD
+sound fiend-death Sounds.mix/FIEND1.AUD
+sound floater Sounds.mix/FLOTMOV2.AUD Sounds.mix/FLOTMOV3.AUD Sounds.mix/FLOTMOV4.AUD
+sound floater-death Sounds.mix/FLOATK1.AUD
+sound veinhole Sounds.mix/SUBDRIL1.AUD
+sound veinhole-death Sounds.mix/EXPDIRT1.AUD
+music all SCORES.MIX/INFRARED.AUD SCORES.MIX/DUSKHOUR.AUD SCORES.MIX/MUTANTS.AUD SCORES.MIX/APPROACH.AUD SCORES.MIX/SCOUT.AUD SCORES.MIX/TIMEBOMB.AUD SCORES.MIX/PHAROTEK.AUD SCORES.MIX/LONETROP.AUD SCORES.MIX/HEROISM.AUD SCORES.MIX/NODCRUSH.AUD SCORES.MIX/VALVES1B.AUD SCORES.MIX/WHATLURK.AUD

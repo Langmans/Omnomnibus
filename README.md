@@ -7,16 +7,16 @@ potion they flee, and you hunt them.
 > **Inspiration:** [Murgulp](https://github.com/Langmans/Murgulp), my maze game with a hungry murloc inside World of Warcraft.
 > It had to be playable outside of that as well, and then every old game I love wanted to be a theme.
 
-What it looks and sounds like is up to you. It begins with lines of neon, and there are fourteen more
+What it looks and sounds like is up to you. It begins with lines of neon, and there are sixteen more
 [themes](docs/themes.md): a gorilla in the jungle, a knight of the stars, a plumber among what lives in a drain. World of Warcraft,
-Diablo II, Warcraft III, Age of Empires II, Duke Nukem 3D, Red Alert 2 and Dungeon Keeper 2 are themes too, with the pictures and voices of
-the game itself for whoever has it.
+Diablo II, Warcraft III, Age of Empires II, Duke Nukem 3D, Red Alert 2, Tiberian Sun, Generals and Dungeon Keeper 2 are themes too,
+with the pictures and voices of the game itself for whoever has it.
 
 ![Six themes, one after the other, as the game plays by itself](docs/omnomnibus.webp)
 
-**[See and hear all fifteen](docs/films.md)**
+**[See and hear all seventeen](docs/films.md)**
 
-There are fifteen easter eggs too, one in every theme. Which, and how, is for you to find out.
+There are seventeen easter eggs too, one in every theme. Which, and how, is for you to find out.
 
 ![Three themes: Arcade, Dungeon Crawl and Kenney's Animals](docs/themes.jpg)
 
@@ -79,6 +79,10 @@ Windows; the welcome has them all to choose from. The voices of your own games s
 
 ![The theme Red Alert 2](docs/yuri.jpg)
 
+![The theme Tiberian Sun](docs/tibsun.jpg)
+
+![The theme Generals](docs/generals.jpg)
+
 ![The theme Dungeon Keeper 2](docs/keeper.jpg)
 
 ![The theme Gorilla in the jungle](docs/jungle.jpg)
@@ -102,7 +106,11 @@ difficulties are in [the rules](https://github.com/Langmans/Murgulp/blob/main/do
   it. With the game he is Duke himself.
 - [Robot from the future](docs/robot.md): steel, red eyes and the last people. All our own, there is no game of it.
 - [Red Alert 2: Yuri's Revenge](docs/red-alert-2.md): a brain in a jar gives you the minds of who hunts you. Painted, and with
-  the game's own voices and music for whoever has it.
+  the game's own faces, voices and music for whoever has it.
+- [Tiberian Sun](docs/tiberian-sun.md): a visceroid and a harvester by turns, after the same crystals. Painted, and with the
+  game's own faces, voices and music for whoever has it, EVA and CABAL among them.
+- [Generals: Zero Hour](docs/generals.md): a worker who would like a pair of shoes. Painted, and with the game's own faces,
+  voices and music for whoever has it.
 - [Dungeon Keeper 2](docs/dungeon-keeper-2.md): an imp in its own cellar, and a heart that wakes the reaper. Painted, and
   with the game's own adviser, creatures and music for whoever has it.
 - [Gorilla in the jungle](docs/jungle.md): bananas, a barrel and a crocodile with a hat. All our own.

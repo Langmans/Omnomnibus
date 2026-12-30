@@ -1,0 +1,11 @@
+{
+    "seconds": 2.0,
+    "tries": 3,
+    "end": "Fantasy game interface sound effect, one single short sound, clean and dry, starts at once, no music, no voice.",
+    "sounds": {
+        "blub": { "prompt": "One wet slimy blob squelches and bubbles, a short thick gloop." },
+        "melt": { "prompt": "Two big wet blobs of slime slap together and melt into one with a deep long squelch." },
+        "splat": { "prompt": "A wet blob bursts with one heavy splat and a few drips after it." },
+        "thunder": { "prompt": "One close thunder clap that rolls away with a deep rumble." }
+    }
+}

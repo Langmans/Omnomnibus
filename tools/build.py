@@ -18,7 +18,7 @@ VERSION = "11.5"
 LOVE = f"https://github.com/love2d/love/releases/download/{VERSION}/love-{VERSION}-win64.zip"
 LOVE_SHA256 = "ba6e56be2685e53c817749c4a5007f51137136fe5a3ab64920508babc2e74369"
 # What the game reads, of what git has; the addon's files are those tools/load.lua there names.
-OURS = ("main.lua", "conf.lua", "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "warcraft3.txt", "vorbis/", "src/", "locales/", "packs/", "painted/", "fonts/", "LICENSE")
+OURS = ("main.lua", "conf.lua", "files.txt", "diablo2.txt", "aoe2.txt", "duke3d.txt", "ra2.txt", "dk2.txt", "warcraft3.txt", "tibsun.txt", "generals.txt", "vorbis/", "src/", "locales/", "packs/", "painted/", "fonts/", "LICENSE")
 ADDON = ("Game/", "Locales/", "UI/", "tools/load.lua", "LICENSE")
 BUILD = pathlib.Path("build")
 ICON = pathlib.Path("tools/omnomnibus.ico")

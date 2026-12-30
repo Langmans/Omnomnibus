@@ -1,4 +1,4 @@
-"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber and warcraft3, as painted.py does painted/diablo2.
+"""Makes painted/duke, robot, yuri, jungle, keeper, stars, elf, plumber, warcraft3, tibsun and generals, as painted.py does painted/diablo2.
 
     python tools/painted_more.py paint <folder> <theme> [names]
     python tools/painted_more.py cut <folder> <theme> [names]
@@ -32,6 +32,20 @@ DEEP = "A painted game portrait in the style of dark humorous fantasy, oil paint
 SPACE = "A painted game portrait in the style of the cover of an old science fiction novel, oil paint, strong warm light: "
 TALE = "A painted game portrait in the style of a warm fairy tale book, soft brush strokes, golden light: "
 REALM = "A painted game portrait in the style of a colourful heroic fantasy strategy game, bold brush strokes, strong light from above: "
+RENDER = (
+    "A unit portrait from a dark science fiction strategy game of 1999, a pre-rendered 3D computer graphics image, hard light "
+    "from the upper left, deep black shadows, glossy metal, grainy: "
+)
+ALIVE = RENDER.replace("glossy metal", "soft wet skin")
+BASE = " Behind it a dark blue grey wall of riveted steel plates. It fills the picture, bold clear shapes. No letters."
+WASTE = " Behind it a dark brown rocky wasteland under a low dark grey stormy sky. It fills the picture, bold clear shapes. No letters."
+CAVE = " Behind it a black room with a few thin faint green lines of light. It fills the picture, bold clear shapes. No letters."
+CLOSE = " Close view of the head and chest, the head in the middle of the picture."
+NEWS = (
+    "A unit portrait from a modern military strategy game of 2003, like a retouched press photograph, very high contrast, hard "
+    "desert sunlight, strong shadows, slightly bleached colours: "
+)
+HAZE = " Behind it, out of focus, a pale dusty sky. It fills the picture, bold clear shapes. No letters."
 PIPES = "A painted game portrait in the style of a bright cheerful cartoon, bold brush strokes, thick dark outline: "
 
 THEMES = {
@@ -255,6 +269,61 @@ THEMES = {
         "mine-wall": FLAT[0] + "rough reddish brown rock with cracks, and thin veins of gold in it." + FLAT[1],
         "mine-floor": FLAT[0] + "dry orange brown trodden earth with small pebbles." + FLAT[1],
     },
+    "tibsun": {
+        "visceroid": ALIVE + "a living blob of thick pale grey slime, three fat smooth round drops grown together, translucent and wet like jelly, in the middle of each drop shines a soft orange and amber light from the inside, lying on the ground, no face, no eyes, no legs." + WASTE,
+        "blob": ALIVE + "a huge living heap of thick pale grey slime, many fat smooth round drops grown together, translucent and wet like jelly, in the middle of each drop shines a soft orange and amber light from the inside, a few long slimy arms that lash up out of it, no face, no eyes, no legs." + WASTE,
+        "harvester": RENDER + "one single futuristic mining truck of sand coloured bronze armour, alone on open rocky ground, made of two parts with a dark gap and a steel joint between them. In front a low wedge shaped cabin whose hull goes up in broad ribbed steps like a staircase, without any window or headlight, and four long thin straight steel spikes that stick out far forward from its nose like the prongs of a forklift. Right behind that, on the same truck, a longer and higher angular cargo container with a ridged roof and a dark grey band along its side. Eight fat rough rubber tires half hidden under it. Seen from above and from the front corner." + WASTE,
+        "disc": RENDER + "a science fiction soldier of the far future: a tight dark brown rubber suit, a smooth bronze chest plate, a smooth round bronze motorcycle helmet with a wide glowing amber visor that hides his eyes, one arm raised to throw a flat steel disc with a small green light." + CLOSE + BASE,
+        "jumpjet": RENDER + "a slim soldier in a tight dark brown suit with a few thin worn bronze plates tied on chest and shoulders, a plain round helmet with a big dark glass visor, and behind the shoulders two small steel jet engines with orange fire." + CLOSE + BASE,
+        "infantry": RENDER + "a science fiction soldier of the far future: a tight dark brown rubber suit, a smooth bronze chest plate, a smooth round bronze motorcycle helmet with the visor open, a young man's face lit by small green lights in the helmet, a thick futuristic rifle in his hands." + CLOSE + BASE,
+        "medic": RENDER + "a field medic of the far future, a rugged man with a short stubble beard, in a white armoured suit with bronze plates on the shoulders, a smooth round white helmet with an open face, a red stripe on his sleeve and a white medicine box in his hand." + CLOSE + BASE,
+        "cyborg": RENDER + "a half human soldier: a pale bald head with a steel plate and one red glowing eye, a body of black glossy steel with cables." + CLOSE + BASE,
+        "reaper": RENDER + "a black steel robot warrior with a pale human face, and four long sharp steel spider legs that rise behind its shoulders." + CLOSE + BASE,
+        "rocket": RENDER + "a soldier in a tight black and dark red armour with a black helmet and red goggles, a long rocket launcher over the shoulder." + CLOSE + BASE,
+        "commando": RENDER + "a mutated man who is half machine: a human face with pale scarred greyish skin, small bright green crystals grow out of his cheek and his forehead and glowing green veins run over his neck, one eye is a red lens, he wears heavy white and dark red armour, and one of his arms ends in a big round cannon." + CLOSE + BASE,
+        "ghost": RENDER + "a hard strong man with long dark hair and a brown cloak over his shoulders, a few green crystals grown into his upper arm." + CLOSE + CAVE,
+        "hijacker": RENDER + "a mutated thief: a lean man with a human face and pale grey green sickly skin, small bright green crystals grow out of his cheek, his temple and his shoulder, glowing green veins on his neck, short white hair, eyes that glow orange, a torn dark brown sleeveless shirt, he looks aside with a sly smile." + CLOSE + CAVE,
+        "sniper": RENDER + "a proud young mutant woman with long dark brown hair in thin braids, a row of small flat dark green crystals grows in her skin above her right eyebrow and over her temple and cheekbone, a worn black leather jacket, a long rifle over her shoulder, a thin red light falls on her face from the side." + CLOSE + CAVE,
+        "elder": RENDER + "a wise old man with a wrinkled face, a long grey beard, closed eyes and a brown hooded robe, a few green crystals grown into his brow." + CLOSE + CAVE,
+        "mammoth": RENDER + "a giant walking war machine on four thick steel legs, golden bronze steel plates and two long rail guns next to its small cockpit, seen from the front corner." + WASTE,
+        "buggy": RENDER + "a light open attack car with fat tires, a frame of black steel tubes, dark red plates and a machine gun on top, seen from the front corner." + WASTE,
+        "gunship": RENDER + "an attack aircraft of golden bronze steel with two big round fans at its sides and a dark cockpit, flying, seen from the front corner." + WASTE,
+        "stealth": RENDER + "a futuristic low flat war machine without wheels: a small angular black and dark grey steel body in the middle, two bright red curved stripes over its back from front to back, and four thick black mechanical legs that go out from its corners and end in heavy pods with a small glowing cyan light, a small box with rockets on its back, no gun barrel. Seen from above and from the front corner." + WASTE,
+        "fiend": ALIVE + "a living wild animal like a heavy low dog with wet black and dark brown skin and muscles, a big jaw full of teeth, green crystal spikes grown out of its back, seen from the side." + WASTE,
+        "floater": ALIVE + "a floating jellyfish with a pale yellow translucent dome and many long thin dark tentacles like roots, small sparks." + WASTE,
+        "veinhole": ALIVE + "a living plant monster grown out of the ground, a wide round pit of wet orange and brown flesh with rings of small sharp teeth down its throat, seen from above, with many thick fleshy orange roots like veins that creep from it over the earth on all sides." + WASTE,
+        "crystal": "An oil painting of one cluster of sharp glowing bright green crystals." + THING,
+        "blue": "An oil painting of one large cluster of sharp glowing bright blue crystals, a white light in the middle." + THING,
+        "field-wall": FLAT[0] + "big worn concrete blocks of a base with steel corners, thin cracks from which a faint green glow comes." + FLAT[1],
+        "field-floor": FLAT[0] + "dry brown green wasteland earth with thin grass, small stones and a few tiny green crystals." + FLAT[1],
+        "snow-wall": FLAT[0] + "dark blue grey rock covered with patches of ice." + FLAT[1],
+        "snow-floor": FLAT[0] + "trodden white snow with soft blue shadows and a few tiny green crystals." + FLAT[1],
+    },
+    "generals": {
+        "hero": NEWS + "a kind hard working man with a red head cloth, a white shirt, a dark vest and a short beard, a wooden pickaxe over his shoulder, looking up with hope." + CLOSE + HAZE,
+        "ranger": NEWS + "an American soldier with blue eyes, a helmet and vest in desert camouflage, goggles on his helmet, a rifle before his chest." + CLOSE + HAZE,
+        "burton": NEWS + "a gigantic commando with the body of a champion bodybuilder: a neck as wide as his head, enormous round shoulders, huge bulging arms with veins and a massive chest, very short blond hair, a torn olive green shirt without sleeves, one long belt of big brass bullets that hangs from his left shoulder diagonally across his chest to his hip, clenching his teeth." + CLOSE + HAZE,
+        "pathfinder": NEWS + "a sharpshooter hidden under a net of leaves and grass, his face painted green and brown, one eye behind the scope of a rifle." + CLOSE + HAZE,
+        "defender": NEWS + "a soldier in desert camouflage with a helmet and dark goggles, a thick rocket launcher on his shoulder." + CLOSE + HAZE,
+        "redguard": NEWS + "a proud young Chinese soldier with a plain olive green cap and an olive uniform with red collar tabs, looking to the side." + CLOSE + HAZE,
+        "lotus": NEWS + "an adult woman, a secret agent with short black hair, a small headset with a microphone, a black high collar and a cool look." + CLOSE + " Behind her, out of focus, a violet evening sky. It fills the picture. No letters.",
+        "tankhunter": NEWS + "a Chinese soldier in an olive uniform with a round olive helmet, a long rocket tube on his shoulder, his teeth clenched." + CLOSE + HAZE,
+        "hacker": NEWS + "a young Chinese man with a black knitted beanie hat pulled over his hair and glasses, bent over an open laptop, green light of the screen on his face." + CLOSE + HAZE,
+        "rebel": NEWS + "a fighter with a sand coloured scarf around his head and neck and a short black beard, a rifle over his shoulder." + CLOSE + HAZE,
+        "hijacker": NEWS + "a nervous thief, a thin Arab man from the desert with a tanned face and a black moustache and stubble, a brown knitted cap and a dusty brown jacket, a screwdriver in his raised hand." + CLOSE + HAZE,
+        "kell": NEWS + "a silent sharpshooter, an Arab man of forty from the desert with a weathered tanned face and a short black beard, a dark red scarf wound around his head, stern eyes, the long barrel of a rifle upright beside his face." + CLOSE + HAZE,
+        "rocketeer": NEWS + "a fighter with a black and white striped scarf around his head, a rocket launcher over his shoulder." + CLOSE + HAZE,
+        "overlord": "Two huge parallel cannon barrels, side by side, on the wide flat turret of a giant sand brown and khaki battle tank, seen from the front corner, the ends of both barrels are painted bright red, a red star and red stripes on the turret, long low hull with broad tracks, both barrels fully visible against a warm yellow evening sky, desert sand, photo.",
+        "humvee": "A HMMWV Humvee of the US Army seen from the front corner, low and very wide, flat square hood, a wide grille with seven vertical slots between two round headlights, four doors, a sloped tail, a machine gun on the roof, four big off road tires, desert sand paint, on a desert plain, photo.",
+        "comanche": "A futuristic stealth attack helicopter flying past, seen from the side: a long slim body of flat angular dark grey panels like a stealth jet, a small pointed nose, a narrow cockpit for two with dark glass, smooth closed belly without wheels, and a tail that ends in a round ring with a fan inside it, five thin rotor blades on top, pale blue sky with clouds, photo.",
+        "tractor": NEWS + "an old green farm tractor with rusty steel plates welded on it, a tank with green liquid and a nozzle that sprays green mist, seen from the front corner." + HAZE,
+        "supplies": "An oil painting of one small wooden crate with steel corners and a green canvas over it, a few green banknotes sticking out." + THING,
+        "shoes": "An oil painting of a pair of brand new bright red running shoes with white laces, shining, next to each other." + THING,
+        "desert-wall": FLAT[0] + "a wall of old sand coloured mud bricks, worn round by the wind." + FLAT[1],
+        "desert-floor": FLAT[0] + "fine desert sand with soft ripples and a few small stones." + FLAT[1],
+        "city-wall": FLAT[0] + "grey concrete slabs of a building with a few bullet holes and rust streaks." + FLAT[1],
+        "city-floor": FLAT[0] + "dusty grey street stones with sand between them." + FLAT[1],
+    },
 }
 # The middle of what is shown and how much around it, of 256; the rest is shown whole.
 # Without what is behind them.
@@ -378,6 +447,25 @@ CUT = {
     ("warcraft3", "sheep"): (134, 112, 208),
     ("warcraft3", "coin"): (128, 128, 234),
     ("warcraft3", "rage"): (128, 130, 236),
+    ("tibsun", "elder"): (128, 96, 190),
+    ("tibsun", "cyborg"): (150, 92, 190),
+    ("tibsun", "reaper"): (130, 120, 216),
+    ("tibsun", "rocket"): (130, 96, 200),
+    ("tibsun", "ghost"): (124, 92, 190),
+    ("tibsun", "hijacker"): (112, 96, 190),
+    ("tibsun", "sniper"): (114, 92, 190),
+    ("tibsun", "medic"): (126, 92, 190),
+    ("tibsun", "jumpjet"): (130, 92, 196),
+    ("generals", "hero"): (134, 92, 190),
+    ("generals", "burton"): (136, 78, 156),
+    ("generals", "overlord"): (146, 132, 226),
+    ("generals", "comanche"): (136, 158, 226),
+    ("generals", "pathfinder"): (140, 104, 196),
+    ("generals", "defender"): (126, 88, 186),
+    ("generals", "lotus"): (136, 96, 190),
+    ("generals", "hacker"): (144, 104, 210),
+    ("generals", "rebel"): (136, 96, 190),
+    ("generals", "rocketeer"): (136, 92, 190),
 }
 
 
@@ -401,6 +489,10 @@ def is_stone(name):
     return name.endswith(("-wall", "-floor"))
 
 
+# Of which another try came out best.
+SEEDS = {("tibsun", "harvester"): 2, ("generals", "overlord"): 2}
+
+
 def main():
     folder, theme = pathlib.Path(sys.argv[2]) / sys.argv[3], sys.argv[3]
     folder.mkdir(parents=True, exist_ok=True)
@@ -409,7 +501,7 @@ def main():
         paint(
             folder,
             sys.argv[4:],
-            {name: (1, text) for name, text in words.items() if not is_stone(name)},
+            {name: (SEEDS.get((theme, name), 1), text) for name, text in words.items() if not is_stone(name)},
             {name: (1, text) for name, text in words.items() if is_stone(name)},
         )
         return

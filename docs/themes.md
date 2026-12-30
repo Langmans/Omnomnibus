@@ -15,7 +15,9 @@ the list is who made it, with links that open in your browser.
 | [Duke Nukem 3D](#duke-nukem-3d) | <span title="The theme of a game">🎮</span> | <span title="The game's own pictures">🖼️</span> <span title="The game's own sounds and music">🔊</span> | Duke, his lines, the aliens and the music |
 | [Diablo II](#diablo-ii) | <span title="The theme of a game">🎮</span> | <span title="Our own portraits: the theme keeps them with the game too. The sounds are the game's.">🎨</span> <span title="The game's own sounds and music">🔊</span> | voices, music, gold and letters, of Resurrected; the portraits stay ours |
 | [Age of Empires II](#age-of-empires-ii) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own pictures are not in the film: Microsoft does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Microsoft does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | portraits, stone, sounds and music, of the Definitive Edition |
-| [Red Alert 2](#red-alert-2) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | voices, sounds and music, of Yuri's Revenge |
+| [Red Alert 2](#red-alert-2) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | portraits, voices, sounds and music, of Yuri's Revenge |
+| [Tiberian Sun](#tiberian-sun) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | portraits, voices, sounds and music |
+| [Generals](#generals) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own pictures are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-pictures.svg" height="20" alt="no pictures of the game"></a> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | portraits, voices, sounds and music, of Zero Hour |
 | [Dungeon Keeper 2](#dungeon-keeper-2) | <span title="The theme of a game">🎮</span> | <span title="Made for Omnomnibus, or free to use">🎨</span> <a href="films.md#why-some-show-our-own" title="The game's own sounds and music are not in the film: Electronic Arts does not allow showing what was taken out of its game files"><img src="icons/no-sounds.svg" height="20" alt="no sounds and music of the game"></a> | the adviser, the creatures and the music |
 | [Your own](#your-own) | | | a folder with your pictures and sounds |
 
@@ -53,11 +55,11 @@ and are under the [SIL Open Font License](https://openfontlicense.org), which is
 | Kenney's Animals, The plumber in the pipes | Fredoka |
 | Diablo II, The elf and the lantern | Cinzel Decorative |
 | Age of Empires II, Warcraft III | MedievalSharp |
-| Duke Nukem 3D | Black Ops One |
+| Duke Nukem 3D, Generals | Black Ops One |
 | Red Alert 2, Knight of the stars | Russo One |
 | Dungeon Keeper 2 | New Rocker |
 | Gorilla in the jungle | Bangers |
-| Robot from the future | Orbitron |
+| Robot from the future, Tiberian Sun | Orbitron |
 
 ## Arcade
 
@@ -154,9 +156,23 @@ it, the sounds and the music too, was made for Omnomnibus by Langmans: [more abo
 ## Red Alert 2
 
 Yuri among the soldiers of both sides, and a brain in a jar that makes them his. Painted for Omnomnibus by Langmans; your own
-Yuri's Revenge adds its voices, sounds and music: [how that goes](red-alert-2.md).
+Yuri's Revenge adds its portraits, voices, sounds and music: [how that goes](red-alert-2.md).
 
 ![Red Alert 2](yuri.jpg)
+
+## Tiberian Sun
+
+A visceroid and a harvester by turns, and three armies that want them out of the crystals. Painted for Omnomnibus by Langmans; your
+own Tiberian Sun adds its portraits, voices, sounds and music, with EVA and CABAL: [how that goes](tiberian-sun.md).
+
+![Tiberian Sun](tibsun.jpg)
+
+## Generals
+
+A worker without shoes between three armies. Painted for Omnomnibus by Langmans; your own Zero Hour adds its portraits, voices,
+sounds and music: [how that goes](generals.md).
+
+![Generals](generals.jpg)
 
 ## Dungeon Keeper 2
 

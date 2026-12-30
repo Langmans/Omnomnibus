@@ -1,4 +1,4 @@
-"""Makes the spoken lines in painted/duke, painted/keeper, painted/robot, painted/warcraft3 and painted/yuri, for who does not have the game.
+"""Makes the spoken lines in painted/duke, painted/keeper, painted/robot, painted/warcraft3, painted/yuri, painted/tibsun and painted/generals, for who does not have the game.
 
     <python of the model> tools/voices.py <folder of the model> [themes]
 
@@ -17,6 +17,11 @@ RATE = 24000
 # Per theme and sound: the voice, how much lower, and the lines.
 DUKE = ("am_onyx", 0.86)
 MIND = ("bm_george", 0.84)
+# The computers of the two sides, a driver and a carrier.
+TOWER = ("af_sarah", 0.96)
+ORACLE = ("bm_george", 0.8)
+DRIVER = ("am_michael", 0.9)
+CARRIER = ("bm_lewis", 1.05)
 MACHINE = ("am_onyx", 0.74)
 CELLAR = ("bm_lewis", 0.76)
 DEVIL = ("am_fenrir", 0.6)
@@ -123,6 +128,41 @@ LINES = {
                          "I am going to whisper about you. All night."),
         "acolyte-death": (ACOLYTE, "Finally."),
     },
+    "tibsun": {
+        "gdi-level": (TOWER, "All systems online. Good hunting.", "Field map loaded."),
+        "gdi-pleased": (TOWER, "One of ours is down.", "Contact lost."),
+        "gdi-damn": (TOWER, "Target removed."),
+        "gdi-idle": (TOWER, "No movement detected.", "The field is waiting."),
+        "gdi-cleared": (TOWER, "The field is clean."),
+        "gdi-extraLife": (TOWER, "Another one has joined you."),
+        "gdi-over": (TOWER, "Connection closed."),
+        "gdi-storm": (TOWER, "Warning. The sky is charged."),
+        "nod-level": (ORACLE, "I see you, little blob.", "This will be brief."),
+        "nod-pleased": (ORACLE, "A part. I have more parts.", "Interesting."),
+        "nod-damn": (ORACLE, "As I calculated."),
+        "nod-idle": (ORACLE, "Are you out of order?", "I can wait. I do not age."),
+        "nod-cleared": (ORACLE, "Impossible. Calculating again."),
+        "nod-extraLife": (ORACLE, "A second one. How untidy."),
+        "nod-over": (ORACLE, "Filed under waste."),
+        "nod-storm": (ORACLE, "Look up. The weather is mine."),
+        "harvester-level": (DRIVER, "Big wheels, coming through.", "Another day, another field."),
+        "harvester-power": (DRIVER, "Blue ones! That's overtime!", "Full tank. Full speed."),
+        "harvester-pleased": (DRIVER, "That was just a bump.", "Nobody parks there."),
+        "harvester-idle": (DRIVER, "Engine's running, boss.", "Which way?"),
+        "harvester-chat": (DRIVER, "Green. Green. More green.", "I can't see a thing from up here."),
+        "harvester-death": (DRIVER, "There goes my bonus!"),
+    },
+    "generals": {
+        "level": (CARRIER, "Good morning. My feet are cold.", "So many boxes today.", "I carry, you shoot. Fair."),
+        "shoes": (CARRIER, "They even match!", "Now watch me run!", "So soft. So very soft."),
+        "thanks": (CARRIER, "New shoes! For everybody!"),
+        "pleased": (CARRIER, "I am sorry! Are you all right?", "You stood in my way."),
+        "damn": (CARRIER, "That was my good foot.", "Slowly. I am only one man."),
+        "idle": (CARRIER, "Is it lunch already?", "My feet say thank you.", "I will wait here, then."),
+        "chat": (CARRIER, "One box. Two boxes.", "Sand in my toes again.", "Somebody should build a road."),
+        "death": (CARRIER, "My back!", "I quit!"),
+        "over": (CARRIER, "I am going home. On foot."),
+    },
     "yuri": {
         "level": (MIND, "Your thoughts are very loud.", "Come closer. Do not be afraid.", "I already know what you will do."),
         "mind": (MIND, "Look at me. Now obey.", "Such small minds.", "You belong to me."),
@@ -204,6 +244,10 @@ def main():
                     sound = machine(sound)
                 if theme == "keeper" and (voice, lower) in (CELLAR, DEVIL):
                     sound = echo(sound, 0.11, 0.3, 4)
+                if (voice, lower) == TOWER:
+                    sound = echo(sound, 0.018, 0.3, 2)
+                if (voice, lower) == ORACLE:
+                    sound = machine(sound)
                 if theme == "warcraft3" and (voice, lower) == ACOLYTE:
                     sound = echo(sound, 0.13, 0.3, 3)
                 if theme == "yuri":

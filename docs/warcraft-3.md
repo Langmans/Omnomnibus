@@ -1,5 +1,8 @@
 # Warcraft III
 
+> [!NOTE]
+> **Inspiration:** [Warcraft III](https://en.wikipedia.org/wiki/Warcraft_III:_Reign_of_Chaos), Blizzard, 2002, and what its workers say when you keep clicking on them.
+
 You are a worker, and somebody has to get the gold. **T** has it in the list of [themes](themes.md).
 
 > [!WARNING]

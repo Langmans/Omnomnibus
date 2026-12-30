@@ -9,6 +9,7 @@
 ---@field program string? of Steam's: a file that only this game has
 ---@field manifest string? of Steam's: what Steam keeps of it, from the game's folder
 ---@field roots string[]? where in its folder the game can be
+---@field all string? the package that has the others in it, for who does not have those by themselves
 ---@field list string the file with what to take
 ---@field folder string where that is kept, next to the saved scores
 ---@field module string makes the theme
@@ -83,6 +84,29 @@ local games = {
         list = "ra2.txt",
         folder = "ra2",
         module = "src.yuri",
+    },
+    {
+        title = "Tiberian Sun",
+        drop = "Command & Conquer Tiberian Sun",
+        program = "TIBSUN.MIX",
+        manifest = "../../appmanifest_2229880.acf",
+        -- CnCNet's has its packages in a folder; in the others most are in one large package.
+        roots = { "MIX/", "" },
+        all = "TIBSUN.MIX",
+        list = "tibsun.txt",
+        folder = "tibsun",
+        module = "src.tibsun",
+    },
+    {
+        title = "Generals: Zero Hour",
+        drop = "Command & Conquer Generals - Zero Hour",
+        program = "AudioEnglish.big",
+        manifest = "../../appmanifest_2732960.acf",
+        -- Next to Zero Hour is the first game, of which all of this is.
+        roots = { "ZH_Generals/", "" },
+        list = "generals.txt",
+        folder = "generals",
+        module = "src.generals",
     },
     {
         title = "Dungeon Keeper 2",

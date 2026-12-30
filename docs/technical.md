@@ -18,17 +18,19 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `src/welcome.lua`, `src/panel.lua` | the welcome, and what both screens are made of |
 | `src/language.lua`, `src/windows.lua`, `locales/` | the languages; the game's own texts are those of the addon, except in Dutch |
 | `src/art.lua`, `src/blp.lua` | the icons, stones and sounds of World of Warcraft |
-| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/warcraft3.lua`, `src/robot.lua` | the themes of other games, and one of our own, on what they share: `src/gameart.lua`; the last five also `src/painted.lua` |
+| `src/diablo.lua`, `src/aoe2.lua`, `src/duke.lua`, `src/yuri.lua`, `src/keeper.lua`, `src/warcraft3.lua`, `src/tibsun.lua`, `src/generals.lua`, `src/robot.lua` | the themes of other games, and one of our own, on what they share: `src/gameart.lua`; the last seven also `src/painted.lua` |
 | `src/jungle.lua`, `src/stars.lua`, `src/elf.lua`, `src/plumber.lua` | themes of our own, on `src/original.lua` |
 | `src/speaker.lua`, `src/party.lua` | what some of those have: somebody who has something to say about everything; and rain and lights |
-| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt`, `warcraft3.txt` |
+| `src/games.lua` | the games whose files can be used, and the lists of them: `files.txt`, `diablo2.txt`, `aoe2.txt`, `duke3d.txt`, `ra2.txt`, `dk2.txt`, `warcraft3.txt`, `tibsun.txt`, `generals.txt` |
 | `src/take.lua`, `src/casc.lua`, `src/tvfs.lua` | take the files of such a list out of an installed game of Blizzard's, of World of Warcraft out of every version that is there |
 | `src/db2.lua` | reads a table of World of Warcraft, for who can be what |
 | `src/shortcut.lua` | the folder a shortcut leads to, for who drags that onto the window: one of [Windows](https://learn.microsoft.com/openspecs/windows_protocols/ms-shllink) or of Steam |
 | `src/mount.lua` | lists such a folder, which LÖVE does not by itself |
 | `src/steam.lua` | the same for a game of Steam's, out of its folders and its packages |
-| `src/pck.lua`, `src/grp.lua`, `src/mix.lua`, `src/mixname.lua`, `src/sdt.lua` | the packages of Wwise, of Duke Nukem 3D, of Red Alert 2 and of Dungeon Keeper 2 |
-| `src/oldsound.lua`, `src/voc.lua`, `src/ima.lua`, `src/bytes.lua` | make the sounds of Duke Nukem 3D and Red Alert 2 into WAV; `src/unpackold.lua` does the next track next to the game |
+| `src/pck.lua`, `src/grp.lua`, `src/mix.lua`, `src/mixname.lua`, `src/big.lua`, `src/sdt.lua` | the packages of Wwise, of Duke Nukem 3D, of Red Alert 2 and Tiberian Sun, of Generals and of Dungeon Keeper 2 |
+| `src/lock.lua`, `src/pi.lua`, `src/xor.lua` | open the list of such a package of Westwood's when there is a lock on it |
+| `src/portraits.lua`, `src/cameos.lua`, `src/shp.lua` | the faces of a game, cut round, or painted for who has none there; those on the buttons of Westwood's games |
+| `src/oldsound.lua`, `src/voc.lua`, `src/ima.lua`, `src/aud.lua`, `src/nibble.lua`, `src/bytes.lua` | make the sounds of Duke Nukem 3D, Red Alert 2 and Tiberian Sun into WAV; `src/unpackold.lua` does the next track next to the game |
 | `src/playable.lua`, `src/wwise.lua`, `src/opus.lua`, `vorbis/` | make the sounds of Wwise into Ogg and WAV; `src/unpack.lua` does the next track next to the game |
 | `fetch/` | the same for `play.ps1`, without a window |
 | `tools/arcade.py` | draws the theme Arcade, and makes its sounds and the tunes |
@@ -39,6 +41,7 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and a tune |
 | `tools/tales.py`, `tools/tale-sounds.json` | those of the stars, the elf and the plumber, and Duke's bombs |
 | `tools/warcraft-sounds.json` | the chimes and the bang of Warcraft III |
+| `tools/crystal-sounds.json` | the visceroid and the thunder of Tiberian Sun |
 | `tools/powers.py` | draws the powers, and makes their sounds |
 | `tools/film.py`, `tools/film.lua` | makes the [films](films.md) |
 | `tools/hidden.py` | runs the game on a desktop nobody sees, so that its window leaves the keyboard alone |
@@ -67,6 +70,13 @@ own computer, into `build/`:
 python tools/build.py 1.0.0
 ```
 
+Its text there is made from the [changelog](../CHANGELOG.md): what is new in this version, how to install it, and folded away what
+the versions before it brought. To see it first:
+
+```powershell
+python tools/release_notes.py 1.0.0
+```
+
 The game's files go into a zip, the `.love`, and that behind LÖVE's own program:
 [Game Distribution](https://love2d.org/wiki/Game_Distribution).
 
@@ -92,7 +102,7 @@ How the files of the games are put together:
 - the packages, pictures and sounds of Duke Nukem 3D: [GRP](https://moddingwiki.shikadi.net/wiki/GRP_Format),
   [ART](https://moddingwiki.shikadi.net/wiki/ART_Format_(Build)) and [VOC](https://moddingwiki.shikadi.net/wiki/VOC_Format) on the
   ModdingWiki;
-- those of Red Alert 2: [MIX](https://moddingwiki.shikadi.net/wiki/MIX_Format_(Westwood)) there, and
+- those of Red Alert 2 and Tiberian Sun: [MIX](https://moddingwiki.shikadi.net/wiki/MIX_Format_(Westwood)) there, and
   [IMA ADPCM](https://wiki.multimedia.cx/index.php/IMA_ADPCM) on the MultimediaWiki;
 - those of Dungeon Keeper 2 (`.sdt`) were found by looking at them: [src/sdt.lua](../src/sdt.lua) says how;
 - where a program for Windows has its icon: Microsoft's

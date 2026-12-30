@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0
+
+- Two themes more: Tiberian Sun and Generals. In the first you are a visceroid and a harvester by turns, after the same
+  crystals; in the second a worker who has no shoes. Every level another army is after you.
+- Both are painted, and have their faces, voices, sounds and music from your own Tiberian Sun and Generals: Zero Hour when you drag
+  the folder or the shortcut of the game onto the window. EVA and CABAL have something to say in the first.
+- Each has its easter egg, which makes seventeen.
+- Red Alert 2 has the faces of the game itself, and the computers of the Allies, the Soviets and Yuri bring the news. Drag the game
+  onto the window once more for this.
+- Warcraft III: nobody talks through anybody else any more when you click.
+
 ## 0.12.0
 
 - Another theme: Warcraft III. Every level another worker gets the gold: a peon, a peasant, an acolyte or a wisp, with the

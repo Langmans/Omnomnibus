@@ -1,5 +1,8 @@
 # Age of Empires II
 
+> [!NOTE]
+> **Inspiration:** [Age of Empires II](https://en.wikipedia.org/wiki/Age_of_Empires_II), Ensemble Studios, 1999. A monk sings, and a soldier changes sides: that is a power potion if there ever was one.
+
 You are a monk, and the soldiers of four players hunt you. **T** has it in the list of [themes](themes.md).
 
 > [!WARNING]

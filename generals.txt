@@ -1,0 +1,70 @@
+# What the theme Generals takes out of the game on this computer: files in its packages, by the last part of their name
+# there, which begins with whose it is (iwor is the worker, iran the ranger), and ends with what it is for (se when he is
+# chosen, mo when he is sent, at to attack, fe of fear, di when he dies).
+# icon <name> <file> <left and top of the picture in there>
+# sound <name> <files, one of them by chance>
+# music <name> <files, one after another by chance>
+icon hero Textures.big/suuserinterface512_002.tga 123 99
+icon ranger Textures.big/sauserinterface512_001.tga 1 295
+icon burton Textures.big/sauserinterface512_001.tga 367 197
+icon pathfinder Textures.big/sauserinterface512_002.tga 245 1
+icon defender Textures.big/sauserinterface512_002.tga 123 99
+icon redguard Textures.big/snuserinterface512_001.tga 1 295
+icon lotus Textures.big/snuserinterface512_001.tga 367 99
+icon tankhunter Textures.big/snuserinterface512_001.tga 1 197
+icon hacker Textures.big/snuserinterface512_002.tga 123 99
+icon rebel Textures.big/suuserinterface512_001.tga 245 295
+icon hijacker Textures.big/suuserinterface512_002.tga 367 1
+icon kell Textures.big/suuserinterface512_002.tga 123 1
+icon rocketeer Textures.big/suuserinterface512_001.tga 1 295
+icon overlord Textures.big/snuserinterface512_001.tga 1 1
+icon humvee Textures.big/sauserinterface512_002.tga 245 99
+icon comanche Textures.big/sauserinterface512_001.tga 123 295
+icon tractor Textures.big/suuserinterface512_001.tga 1 99
+sound level AudioEnglish.big/iworsea.wav AudioEnglish.big/iworsed.wav AudioEnglish.big/iworsee.wav AudioEnglish.big/iworseh.wav AudioEnglish.big/iworspd.wav AudioEnglish.big/iwormob.wav  # I am just a peasant
+sound shoes AudioEnglish.big/iworu1a.wav AudioEnglish.big/iworu1b.wav  # I like my new shoes
+sound thanks AudioEnglish.big/iworu1c.wav  # thank you for the new shoes!
+sound pleased AudioEnglish.big/iworfea.wav AudioEnglish.big/iworfec.wav AudioEnglish.big/iworfee.wav AudioEnglish.big/iworcoa.wav  # I am but a worker
+sound damn AudioEnglish.big/iworsec.wav AudioEnglish.big/iworsei.wav AudioEnglish.big/iworclg.wav AudioEnglish.big/iworsub.wav  # do not hurt me
+sound idle AudioEnglish.big/iworseb.wav AudioEnglish.big/iworsef.wav AudioEnglish.big/iwormod.wav  # can I have some shoes?
+sound chat AudioEnglish.big/iworseg.wav AudioEnglish.big/iworspa.wav AudioEnglish.big/iworspb.wav AudioEnglish.big/iworspc.wav AudioEnglish.big/iworbub.wav AudioEnglish.big/iworbud.wav AudioEnglish.big/iworbue.wav AudioEnglish.big/iworclc.wav AudioEnglish.big/iwormof.wav  # are there not better tools?
+sound over AudioEnglish.big/iworcoc.wav AudioEnglish.big/iworsud.wav  # I surrender
+sound death AudioEnglish.big/iwordie.wav AudioEnglish.big/iwordih.wav
+sound control Audio.big/gunitpra.wav
+sound cleared Audio.big/ucheergl.wav  # a crowd
+sound extraLife Audio.big/gsalvage.wav
+sound coin Audio.big/ucredupa.wav  # credits
+sound drop Audio.big/sparadra.wav  # a parachute
+sound ranger AudioEnglish.big/iranata.wav AudioEnglish.big/iranatb.wav AudioEnglish.big/iranatc.wav
+sound ranger-death AudioEnglish.big/irandia.wav AudioEnglish.big/irandib.wav AudioEnglish.big/irandic.wav
+sound burton AudioEnglish.big/icolata.wav AudioEnglish.big/icolatb.wav AudioEnglish.big/icolatc.wav AudioEnglish.big/icolatd.wav  # needs an attitude adjustment
+sound burton-death AudioEnglish.big/icoldia.wav AudioEnglish.big/icoldib.wav AudioEnglish.big/icoldic.wav
+sound pathfinder AudioEnglish.big/ipatata.wav AudioEnglish.big/ipatatb.wav AudioEnglish.big/ipatatc.wav
+sound pathfinder-death AudioEnglish.big/ipatdia.wav AudioEnglish.big/ipatdib.wav AudioEnglish.big/ipatdic.wav
+sound defender AudioEnglish.big/imisatb.wav AudioEnglish.big/imisatd.wav AudioEnglish.big/imisate.wav AudioEnglish.big/imisatg.wav  # this will be fun
+sound defender-death AudioEnglish.big/imisdia.wav AudioEnglish.big/imisdic.wav AudioEnglish.big/imisdie.wav
+sound redguard AudioEnglish.big/iredata.wav AudioEnglish.big/iredseb.wav AudioEnglish.big/iredsec.wav AudioEnglish.big/iredseg.wav AudioEnglish.big/iredmoe.wav
+sound redguard-death AudioEnglish.big/ireddia.wav AudioEnglish.big/ireddib.wav AudioEnglish.big/ireddic.wav
+sound lotus AudioEnglish.big/iblaata.wav AudioEnglish.big/iblaatb.wav AudioEnglish.big/iblaatc.wav AudioEnglish.big/iblah3b.wav AudioEnglish.big/iblah3d.wav  # let's make a withdrawal
+sound lotus-death AudioEnglish.big/ibladia.wav AudioEnglish.big/ibladic.wav AudioEnglish.big/ibladie.wav
+sound tankhunter AudioEnglish.big/itanata.wav AudioEnglish.big/itansea.wav AudioEnglish.big/itanseb.wav AudioEnglish.big/itansee.wav AudioEnglish.big/itanmoe.wav
+sound tankhunter-death AudioEnglish.big/itandia.wav AudioEnglish.big/itandib.wav AudioEnglish.big/itandic.wav
+sound hacker AudioEnglish.big/ihacata.wav AudioEnglish.big/ihacatb.wav AudioEnglish.big/ihacatd.wav AudioEnglish.big/ihacate.wav AudioEnglish.big/ihacsea.wav AudioEnglish.big/ihacsef.wav  # I'll let myself in, thanks
+sound hacker-death AudioEnglish.big/ihacdib.wav AudioEnglish.big/ihacdic.wav AudioEnglish.big/ihacdie.wav
+sound rebel AudioEnglish.big/irebmoa.wav AudioEnglish.big/irebmob.wav AudioEnglish.big/irebmoc.wav
+sound rebel-death AudioEnglish.big/irebdia.wav AudioEnglish.big/irebdib.wav AudioEnglish.big/irebdic.wav
+sound hijacker AudioEnglish.big/ihijata.wav AudioEnglish.big/ihijate.wav AudioEnglish.big/ihijseb.wav AudioEnglish.big/ihijsed.wav AudioEnglish.big/ihijsef.wav  # let's go car shopping
+sound hijacker-death AudioEnglish.big/ihijdib.wav AudioEnglish.big/ihijdic.wav AudioEnglish.big/ihijdie.wav
+sound kell AudioEnglish.big/ijarata.wav AudioEnglish.big/ijaratb.wav AudioEnglish.big/ijaratc.wav AudioEnglish.big/ijarate.wav AudioEnglish.big/ijarmoe.wav  # business is business
+sound kell-death AudioEnglish.big/ijardia.wav AudioEnglish.big/ijardib.wav AudioEnglish.big/ijardie.wav
+sound rocketeer AudioEnglish.big/irpgatb.wav AudioEnglish.big/irpgatc.wav AudioEnglish.big/irpgate.wav AudioEnglish.big/irpgatf.wav AudioEnglish.big/irpgsea.wav
+sound rocketeer-death AudioEnglish.big/irpgdia.wav AudioEnglish.big/irpgdib.wav AudioEnglish.big/irpgdic.wav
+sound overlord AudioEnglish.big/vovesec.wav AudioEnglish.big/voveseg.wav AudioEnglish.big/voveata.wav AudioEnglish.big/voveatf.wav AudioEnglish.big/voveatg.wav AudioEnglish.big/vovecrb.wav AudioEnglish.big/vovemoc.wav
+sound overlord-death Audio.big/gexpifva.wav
+sound humvee AudioEnglish.big/vhumatb.wav AudioEnglish.big/vhumatc.wav AudioEnglish.big/vhumatd.wav AudioEnglish.big/vhumcrb.wav AudioEnglish.big/vhumcrd.wav AudioEnglish.big/vhumsee.wav AudioEnglish.big/vhumseg.wav
+sound humvee-death Audio.big/gexpifvb.wav
+sound comanche AudioEnglish.big/vcomata.wav AudioEnglish.big/vcomatg.wav AudioEnglish.big/vcomsed.wav AudioEnglish.big/vcommoe.wav AudioEnglish.big/vcomath.wav
+sound comanche-death AudioEnglish.big/vcomfaa.wav AudioEnglish.big/vcomfab.wav
+sound tractor AudioEnglish.big/vtoxata.wav AudioEnglish.big/vtoxatc.wav AudioEnglish.big/vtoxatd.wav AudioEnglish.big/vtoxate.wav AudioEnglish.big/vtoxsed.wav AudioEnglish.big/vtoxsee.wav AudioEnglish.big/vtoxmoa.wav AudioEnglish.big/vtoxmoc.wav AudioEnglish.big/vtoxcra.wav
+sound tractor-death Audio.big/gexpifvc.wav
+music all Music.big/gla_01.mp3 Music.big/gla_02.mp3 Music.big/gla_03.mp3 Music.big/gla_04.mp3 Music.big/gla_05.mp3 Music.big/gla_06.mp3 Music.big/usa_01.mp3 Music.big/usa_02.mp3 Music.big/usa_03.mp3 Music.big/chi_01.mp3 Music.big/chi_02.mp3 Music.big/chi_03.mp3

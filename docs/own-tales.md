@@ -1,5 +1,8 @@
 # The stars, the elf and the plumber
 
+> [!NOTE]
+> **Inspiration:** A film about knights in space, and two games of the eighties: one with a boy, a sword and a lot of grass to cut, one with a man who is hardly ever seen with a tap.
+
 Three themes of which there is no game: everything was made for Omnomnibus and comes along. **T** has them in the list of
 [themes](themes.md).
 

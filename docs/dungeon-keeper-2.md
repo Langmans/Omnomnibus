@@ -1,5 +1,8 @@
 # Dungeon Keeper 2
 
+> [!NOTE]
+> **Inspiration:** [Dungeon Keeper 2](https://en.wikipedia.org/wiki/Dungeon_Keeper_2), Bullfrog, 1999. The imps did all the work there, so one of them gets the leading part.
+
 You are an imp in its own cellar, and the heroes have come for your gold. **T** has it in the list of [themes](themes.md).
 
 > [!WARNING]

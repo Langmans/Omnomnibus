@@ -1,6 +1,6 @@
 -- The theme Red Alert 2: Yuri's Revenge. A mind reader among the soldiers of both sides. A
 -- brain in a jar makes his thoughts theirs: who flees wears his purple. The pictures are painted for Omnomnibus, in
--- painted/yuri; with the game on the computer its voices, sounds and music are heard, as ra2.txt has them.
+-- painted/yuri; with the game on the computer its own faces, voices, sounds and music take their place, as ra2.txt has them.
 
 local FOES = { warrior = "bruiser", rogue = "spider", hunter = "dog", mage = "squid" }
 -- What the addon's Voices calls a sound, by its kit there, and what it is here.
@@ -17,11 +17,21 @@ local SOUNDS = {
 -- What he says himself: a line at a time, each to its end.
 local SAID =
     { level = true, mind = true, pleased = true, prime = true, damn = true, idle = true, chat = true, over = true }
+-- The computers of the three sides, one of them by chance every level, and what each has news of. Only the game has them.
+local COMPUTERS = { "allied", "soviet", "psychic" }
+local NEWS = { cleared = true, extraLife = true, death = true, over = true }
+for _, computer in ipairs(COMPUTERS) do
+    for what in pairs(NEWS) do
+        SAID[computer .. "-" .. what] = true
+    end
+end
 -- Seconds without a line before there is one of those in between, and after he was caught before he speaks of it.
 local QUIET, AFTER = 14, 1.6
 -- And after the brain before one of those who run cries out: his own line comes first.
 local FEAR_AFTER = 2.6
 local PURPLE = { 0.72, 0.25, 1 }
+-- What is shown of the picture on a button: the left, top and size, over the name on it.
+local CAMEO = { 11, 1, 37 }
 -- The wave of who took all four: how many rings, and how far apart.
 local RINGS, APART = 3, 0.13
 
@@ -42,7 +52,7 @@ local THEME = {
             link = "https://github.com/hexgrad/kokoro",
         },
         {
-            what = "The game's voices, sounds and music",
+            what = "The game's faces, voices, sounds and music",
             by = "Westwood and Electronic Arts",
             license = "out of your own game, when you drag it here",
             link = "https://www.ea.com/games/command-and-conquer",
@@ -107,6 +117,8 @@ return function(love, list, open, Addon, pack)
         end,
     })
 
+    require("src.cameos")(love, art, own, open, PURPLE, CAMEO)
+
     require("src.speaker")(love, art, own, Addon, {
         said = SAID,
         idle = "idle",
@@ -116,6 +128,25 @@ return function(love, list, open, Addon, pack)
         caught = "damn",
         after = AFTER,
     })
+
+    local computer = COMPUTERS[1]
+    ---A level begins: whose computer has the news.
+    function art.NextLevel()
+        computer = COMPUTERS[math.random(#COMPUTERS)]
+    end
+
+    local Play = art.Play
+    ---The computer first, and what Yuri says himself after it.
+    ---@param sound number|string
+    ---@param volume number?
+    ---@param which number?
+    ---@return table? source
+    function art.Play(sound, volume, which)
+        local name = own.Named(sound)
+        local news = NEWS[name] and computer .. "-" .. name
+        if news and own.sounds[news] then Play(news, volume) end
+        return Play(sound, volume, which)
+    end
 
     local OnEvent, Watch, fearAt = own.OnEvent, art.Watch, nil
     ---@param event string

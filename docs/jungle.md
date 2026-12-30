@@ -1,5 +1,8 @@
 # The gorilla in the jungle
 
+> [!NOTE]
+> **Inspiration:** The platform games of the nineties, with a gorilla, barrels and a cart in a mine.
+
 You are a gorilla, and the animals of the jungle have your bananas. **T** has it in the list of [themes](themes.md). There is no
 game of it: everything was made for Omnomnibus and comes along.
 

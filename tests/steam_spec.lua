@@ -101,6 +101,31 @@ describe("a game of Steam", function()
         files["game.exe"] = nil
         assert.is_nil((open()))
     end)
+
+    it("has its packages by themselves in one edition, and all in one package in another", function()
+        local Name = require("src.mixname")
+        local function mix(name, data)
+            local id = Name(name)
+            local list = int(id):sub(1, 3) .. string.char(math.floor(id / 16777216)) .. int(0, #data)
+            return int(0) .. "\1\0" .. int(#data) .. list .. data
+        end
+        local sounds = mix("yes.aud", "yes")
+        local function yes(kept)
+            local result
+            local Extract = assert(require("src.steam")("ALL.MIX", "none", function(path, offset, size)
+                local data = kept[path]
+                return data and data:sub((offset or 0) + 1, size and (offset + size) or -1)
+            end, function() end, { "MIX/", "" }, "ALL.MIX"))
+            Extract({ ["Sounds.mix/yes.aud"] = true }, function(name, data)
+                assert.are.equal("Sounds.mix/yes.aud", name)
+                result = data
+            end)
+            return result
+        end
+        assert.are.equal("yes", yes({ ["MIX/ALL.MIX"] = "", ["MIX/Sounds.mix"] = sounds }))
+        assert.are.equal("yes", yes({ ["ALL.MIX"] = mix("Sounds.mix", sounds) }))
+        assert.is_nil(yes({ ["ALL.MIX"] = mix("Other.mix", sounds) }))
+    end)
 end)
 
 ---A file with only what is asked of it.
@@ -213,11 +238,129 @@ describe("the package of Red Alert 2", function()
         assert.are.equal("music", found("src.mix", data:sub(5), { ["drok.wav"] = "tune" }).tune)
     end)
 
-    it("has nothing when it is locked or cut short", function()
-        local data = mix({ { Name("drok.wav"), "music" } }, "\0\0\2\0")
-        assert.are.same({}, found("src.mix", data, { ["drok.wav"] = "tune" }))
-        data = mix({ { Name("drok.wav"), "music" } })
+    it("has files in a package in there by their name too", function()
+        local data = mix({ { AUDIO, mix({ { Name("eva.aud"), "hello" } }) } })
+        assert.are.same(
+            { hi = "hello" },
+            found("src.mix", data, {
+                ["audiomd.mix/eva.aud"] = "hi",
+                ["audiomd.mix/none.aud"] = "none",
+            })
+        )
+    end)
+
+    it("can have a lock on its list, of which the key lies in front of it", function()
+        local lock = require("src.lock")
+        local block = ""
+        for i = 1, 80 do
+            block = block .. string.char(i % 40 == 0 and 0 or i <= 40 and i or i + 60)
+        end
+        -- As Python has it.
+        local key = lock.Key(block)
+        assert.are.equal(
+            "a6066fe37e61899a3ff3e87ceed79bf725bd71653bdd5df1a2c59aee"
+                .. "7543ebefdbac6345af4a81c5bbc4f68573919880808d19f08c151f25",
+            (key:gsub(".", function(one)
+                return ("%02x"):format(one:byte())
+            end))
+        )
+        -- A vector of who made the lock: https://www.schneier.com/wp-content/uploads/2015/12/vectors-2.txt
+        local Encrypt, Decrypt = lock.Blowfish(("\0"):rep(8))
+        assert.are.same({ 0x4EF99745, 0x6198DD78 }, { Encrypt(0, 0) })
+        assert.are.same({ 0, 0 }, { Decrypt(0x4EF99745, 0x6198DD78) })
+
+        local open = mix({ { Name("drok.wav"), "music" }, { AUDIO, "more" } })
+        -- The list and what is before it, filled up to blocks of eight.
+        local list, body = open:sub(5, 34) .. "\0\0", open:sub(35)
+        Encrypt = lock.Blowfish(key)
+        local locked = list:gsub("(....)(....)", function(left, right)
+            local function number(text)
+                local a, b, c, d = text:byte(1, 4)
+                return ((a * 256 + b) * 256 + c) * 256 + d
+            end
+            left, right = Encrypt(number(left), number(right))
+            return long(left):reverse() .. long(right):reverse()
+        end)
+        local data = "\0\0\3\0" .. block .. locked .. body
+        assert.are.same({ tune = "music" }, found("src.mix", data, { ["drok.wav"] = "tune" }))
+        assert.are.same({}, found("src.mix", data:sub(1, 90), { ["drok.wav"] = "tune" }))
+    end)
+
+    it("has nothing when it is cut short", function()
+        local data = mix({ { Name("drok.wav"), "music" } })
         assert.are.same({}, found("src.mix", data:sub(1, -2), { ["drok.wav"] = "tune" }))
+    end)
+end)
+
+describe("the package of Generals", function()
+    local function big(files)
+        local function long(n)
+            return string.char(0, 0, math.floor(n / 256), n % 256)
+        end
+        local size, list, body = 16, "", ""
+        for _, file in ipairs(files) do
+            size = size + 9 + #file[1]
+        end
+        for _, file in ipairs(files) do
+            list = list .. long(size + #body) .. long(#file[2]) .. file[1] .. "\0"
+            body = body .. file[2]
+        end
+        return "BIGF" .. long(0) .. long(#files) .. long(size) .. list .. body
+    end
+
+    it("has files by the last part of their name, however that is written", function()
+        local data = big({ { "Data\\Audio\\IWorSea.wav", "yes" }, { "Art\\coin.tga", "coin" } })
+        assert.are.same(
+            { yes = "yes", coin = "coin" },
+            found("src.big", data, {
+                ["iworsea.wav"] = "yes",
+                ["coin.tga"] = "coin",
+                ["none.tga"] = "none",
+            })
+        )
+    end)
+
+    it("has nothing that is cut short, nor when it is something else", function()
+        local data = big({ { "a.wav", "yes" } })
+        assert.are.same({}, found("src.big", data:sub(1, -2), { ["a.wav"] = "yes" }))
+        assert.are.same({}, found("src.big", "something else altogether", { ["a.wav"] = "yes" }))
+    end)
+end)
+
+describe("a picture of Tiberian Sun", function()
+    local Read = require("src.shp")
+    local function short(...)
+        local all = ""
+        for _, n in ipairs({ ... }) do
+            all = all .. string.char(n % 256, math.floor(n / 256))
+        end
+        return all
+    end
+    local palette = "\0\0\0\63\0\0\0\32\0" .. ("\0"):rep(759)
+    local function picture(squeezed, data)
+        -- Of 3 by 2, with something on it of 2 by 2 from the second column.
+        return short(0, 3, 2, 1) .. short(1, 0, 2, 2) .. int(squeezed and 3 or 1, 0, 0, 32) .. data
+    end
+    local EMPTY, RED, GREEN = "\0\0\0\0", "\252\0\0\255", "\0\128\0\255"
+
+    it("has a colour per dot, in a part of it", function()
+        local width, height, pixels = Read(picture(false, "\1\2\0\1"), palette)
+        assert.are.same({ 3, 2 }, { width, height })
+        assert.are.equal(EMPTY .. RED .. GREEN .. EMPTY .. EMPTY .. RED, pixels)
+    end)
+
+    it("can have its empty dots counted", function()
+        local _, _, pixels = Read(picture(true, short(4) .. "\1\2" .. short(5) .. "\0\1\1"), palette)
+        assert.are.equal(EMPTY .. RED .. GREEN .. EMPTY .. EMPTY .. RED, pixels)
+    end)
+
+    it("is none when it is cut short", function()
+        assert.has_error(function()
+            Read(picture(false, "\1"), palette)
+        end)
+        assert.has_error(function()
+            Read("something else altogether, of a side that is no side", palette)
+        end, "not a picture")
     end)
 end)
 
@@ -294,6 +437,27 @@ describe("a sound of an old game", function()
             local all = samples(out, 2)
             assert.are.equal(18, #all)
             assert.are.same({ 100, 200, 111, 200 }, { all[1], all[2], all[3], all[4] })
+        end)
+
+        it("can be of Westwood's, in blocks that go on where the last one ended", function()
+            local function aud(kind, ...)
+                local data = ""
+                for _, block in ipairs({ ... }) do
+                    data = data .. short(#block) .. short(4 * #block) .. "\175\222\0\0" .. block
+                end
+                return short(22050) .. int(#data) .. int(16) .. "\2" .. string.char(kind) .. data
+            end
+            local Convert = require("src.oldsound")
+            local whole, name = Convert(aud(99, "\119\120\1\2"))
+            assert.are.equal("sound.wav", name)
+            assert.are.equal(22050, whole:byte(25) + whole:byte(26) * 256)
+            assert.are.same({ 11, 41, 37, 93 }, { unpack(samples(whole, 2), 1, 4) })
+            assert.are.equal(8, #samples(whole, 2))
+            assert.are.equal(whole, (Convert(aud(99, "\119\120", "\1\2"))))
+            -- Squeezed in another way.
+            assert.has_error(function()
+                Convert(aud(1, "\1\2"))
+            end)
         end)
 
         it("is left as it is when it was not squeezed", function()

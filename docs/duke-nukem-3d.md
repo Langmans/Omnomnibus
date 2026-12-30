@@ -1,5 +1,8 @@
 # Duke Nukem 3D
 
+> [!NOTE]
+> **Inspiration:** [Duke Nukem 3D](https://en.wikipedia.org/wiki/Duke_Nukem_3D), 3D Realms, 1996. He is out of gum, and there is a lot of it on this board.
+
 You are Duke, and aliens hunt you through the city. **T** has it in the list of [themes](themes.md).
 
 > [!WARNING]

@@ -30,9 +30,11 @@ local games = require("src.games")
 ---@return table own what the theme builds on
 return function(love, list, open, pack, theme)
     -- Of the list: a file per picture, and the files of each board, each sound and all music.
-    local own = { pictures = {}, boards = {}, sounds = {}, tracks = {} }
+    -- Of an icon also where it is in its file.
+    local own = { pictures = {}, places = {}, boards = {}, sounds = {}, tracks = {} }
     for kind, name, files in games.Lines(list) do
-        if kind == "picture" then own.pictures[name] = files[1] end
+        if kind == "picture" or kind == "icon" then own.pictures[name] = files[1] end
+        if kind == "icon" then own.places[name] = { tonumber(files[2]), tonumber(files[3]) } end
         if kind == "board" then own.boards[name] = files end
         if kind == "sound" then own.sounds[name] = files end
         if kind == "music" then own.tracks = files end
@@ -54,6 +56,7 @@ return function(love, list, open, pack, theme)
     }
 
     ---@param who string
+    ---@return table voice as the addon has them
     local function Voice(who)
         local voice = { name = who }
         for _, what in ipairs({ "laugh", "chicken", "rude", "death" }) do
@@ -61,6 +64,7 @@ return function(love, list, open, pack, theme)
         end
         return voice
     end
+    own.Voice = Voice
     for kind, foe in pairs(theme.foes) do
         art.voices.CREATURES[kind] = Voice(foe)
     end
@@ -78,8 +82,8 @@ return function(love, list, open, pack, theme)
     function own.Who(face)
         local hero = face:match("^(%l+)[12]$")
         if art.voices.RACES[hero] then return hero end
-        for _, foe in pairs(theme.foes) do
-            if foe == face then return foe end
+        for _, creature in pairs(art.voices.CREATURES) do
+            if creature.name == face then return face end
         end
         return face == theme.hunter and face or nil
     end

@@ -8,7 +8,7 @@ import sys
 import av
 from PIL import Image
 F, D = sys.argv[1:]
-T="arcade kenney dungeoncrawl jungle robot stars elf plumber wow diablo2 warcraft3 aoe2 duke yuri keeper".split()
+T="arcade kenney dungeoncrawl jungle robot stars elf plumber wow diablo2 warcraft3 aoe2 duke yuri tibsun generals keeper".split()
 def frames(t,frm,to,step):
     c=av.open(f"{F}/{t}.mp4"); return [f.to_image() for i,f in enumerate(c.decode(video=0)) if frm<=i<to and (i-frm)%step==0]
 # The first frame, as large as the film: nothing jumps when it begins to play.
