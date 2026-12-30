@@ -16,6 +16,7 @@ local games = require("src.games")
 ---@field made table<string, number> the sounds made for Omnomnibus, in painted/ too, and how many there are of each
 ---@field ink Ink the colours of those letters
 ---@field letters string? the font in fonts/, for who does not have the game's
+---@field powers table<string, string>? what is said across the board when a power of the addon is taken
 ---@field tune string? music made for Omnomnibus, for who does not have the game
 ---@field Voice fun(who: string, what: string): string the sound of somebody
 ---@field Playable fun(data: string): string, string a sound of the game as LÖVE reads it, and a name for it
@@ -86,6 +87,15 @@ return function(love, list, open, pack, theme)
             if creature.name == face then return face end
         end
         return face == theme.hunter and face or nil
+    end
+
+    ---What is said across the board, but for the name of a power: that is what it is called here.
+    ---@param game table
+    ---@param L table<string, string>
+    ---@param text string
+    ---@return string
+    function own.Say(game, L, text)
+        return theme.powers and game.took and text == L[game.took] and theme.powers[game.took] or text
     end
 
     ---Whether the game's own files are there.

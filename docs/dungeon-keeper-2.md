@@ -18,6 +18,11 @@ This is how it plays; click for the film, with sound:
 You gather coins. The big potion is the heart of the dungeon: as long as it works you are the reaper, and they run. The adviser
 sees everything, and makes fun of who stands still.
 
+The [powers](../README.md#powers) fit in a dungeon: your feet catch fire and you are faster, they freeze, a pot of fire goes off, you fade away until
+they lose sight of you, or an iron shield takes a hit.
+
+![A burning foot, a hand in ice, a pot of fire, a faded imp and an iron shield with horns](dungeon-keeper-2-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: a knight or a guard, a thief or a dwarf, an archer, and a wizard or a monk; or your own bile demon, goblin, skeleton and warlock, who want their wages |
@@ -36,7 +41,7 @@ go up one folder.
 The adviser speaks the language Steam has the game in. For another one: right-click the game, *Properties*, *Language*, and drag
 the folder once more when Steam is done.
 
-That takes a second, and is needed once. The adviser, the creatures, the reaper, the music and the song of its casino are the
+That takes a second, and is needed once. The adviser, the creatures, the reaper, the spells, the music and the song of its casino are the
 game's from then on, in the language you have the game in. The pictures stay ours.
 
 Those files are Electronic Arts', so they are not in this repository or in a release, and may not be handed on. They are kept in
@@ -53,5 +58,6 @@ and then per sound a head with its size and name, and MPEG audio. [src/sdt.lua](
 The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
 the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0, with voices of its own:
-[tools/voices.py](../tools/voices.py). No
+[tools/voices.py](../tools/voices.py). The sounds of the powers are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the same license:
+[tools/keeper-sounds.json](../tools/keeper-sounds.json). No
 picture or sound of the game went into them.

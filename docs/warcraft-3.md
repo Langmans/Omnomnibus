@@ -19,6 +19,11 @@ Every level it is another one's turn: a peon of the orcs, a peasant of the human
 elves. Each time the army of one of the other three races is after you. The big potion is Bloodlust: the work can wait, and they run,
 red in the face.
 
+The [powers](../README.md#powers) are of here too: a Scroll of Speed makes you faster, a Frost Nova freezes them, a Goblin Land Mine blows up who is
+near, with Wind Walk they lose sight of you, and a Divine Shield takes a hit.
+
+![A scroll with a winged boot, a burst of ice, a round mine, a whirlwind and a golden shield](warcraft-3-powers.png)
+
 | Key | |
 |---|---|
 | F | who hunts you: the armies, or an ogre, a murloc, a gnoll and a kobold |
@@ -39,7 +44,7 @@ Explorer*.
 
 That takes a few seconds, and is needed once. From then on the portraits, the ground, the letters, the music and the voices are the
 game's: each worker has its own lines for when a level begins, for when it is angry, was caught or stands still. So have the sixteen of the
-armies and the four creatures. The voices speak the language you have the game in.
+armies and the four creatures. The powers have their icons and sounds of the game. The voices speak the language you have the game in.
 
 Those files are Blizzard Entertainment's, so they are not in this repository or in a release, and may not be handed on. They are kept
 in `%APPDATA%\Omnomnibus\warcraft3`, about 50 MB, most of it music. Nothing is downloaded and nothing in the game's folder is changed.
@@ -56,5 +61,5 @@ The game keeps its files as Diablo II: Resurrected does, in a [CASC](https://wow
 The pictures are by [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), an open model under the Apache 2.0
 license, on our own computer; the words for each are in [tools/painted_more.py](../tools/painted_more.py). The lines without
 the game are said by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), also Apache 2.0: [tools/voices.py](../tools/voices.py). The
-wisp has no words; its chimes are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the
+wisp has no words; its chimes, and the sounds of the powers, are by [MOSS-SoundEffect](https://github.com/OpenMOSS), under the
 same license: [tools/warcraft-sounds.json](../tools/warcraft-sounds.json). No picture or sound of the game went into them.

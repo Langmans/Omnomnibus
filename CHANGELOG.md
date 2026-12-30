@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Warcraft III and Dungeon Keeper 2 have powers of their own: a Scroll of Speed, a Frost Nova, a Goblin Land Mine, Wind Walk and a Divine
+  Shield in the first; burning feet, ice, a pot of fire, a faded imp and an iron shield in the second. They are painted, and have a sound
+  each.
+- With the game they sound as there, and in Warcraft III they have its icons. Drag the game onto the window once more for that.
+
 ## 1.0.0
 
 - An installer: a shortcut in the Start menu, nobody needs to be an administrator, and it goes away through the list of apps of Windows. The

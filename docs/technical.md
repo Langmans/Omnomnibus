@@ -40,7 +40,8 @@ repository is a submodule in `murgulp/`, so both play the same game.
 | `tools/night.py`, `tools/robot-sounds.json` | the music and the sounds of the robot |
 | `tools/tunes.py`, `tools/jungle-sounds.json` | the music and the sounds of the jungle, and a tune |
 | `tools/tales.py`, `tools/tale-sounds.json` | those of the stars, the elf and the plumber, and Duke's bombs |
-| `tools/warcraft-sounds.json` | the chimes and the bang of Warcraft III |
+| `tools/warcraft-sounds.json` | the chimes, the bang and the powers of Warcraft III |
+| `tools/keeper-sounds.json` | the powers of Dungeon Keeper 2 |
 | `tools/crystal-sounds.json` | the visceroid and the thunder of Tiberian Sun |
 | `tools/powers.py` | draws the powers, and makes their sounds |
 | `tools/film.py`, `tools/film.lua` | makes the [films](films.md) |

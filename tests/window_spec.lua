@@ -3137,6 +3137,79 @@ describe("the themes with an old game", function()
         end)
     end)
 
+    describe("a power in the style of a game", function()
+        local KINDS = { "haste", "freeze", "blast", "vanish", "ward" }
+        local STYLED = { { "keeper", "dk2.txt", "dk2" }, { "warcraft3", "warcraft3.txt", "warcraft3" } }
+
+        it("is painted, and has a sound of its own without the game", function()
+            for _, one in ipairs(STYLED) do
+                local art = theme("src." .. one[1], one[2])
+                for _, kind in ipairs(KINDS) do
+                    local folder = "painted/" .. one[1] .. "/" .. kind
+                    assert.are.equal(folder .. ".png", art.Icon(kind).data)
+                    love.played = {}
+                    assert.is_truthy(art.Play(kind))
+                    assert.are.same({ folder .. "-1.ogg" }, love.played)
+                end
+                assert.is_truthy(art.Play("broken"))
+                for _, kind in ipairs({ "haste", "freeze", "blast", "vanish", "ward", "broken" }) do
+                    local file = io.open("painted/" .. one[1] .. "/" .. kind .. "-1.ogg", "rb")
+                    assert.is_truthy(file, one[1] .. " " .. kind)
+                    file:close()
+                end
+            end
+        end)
+
+        it("sounds as in the game, and as nothing of ours, when it is there", function()
+            for _, one in ipairs(STYLED) do
+                love = start(taken(one[2], one[3], "theme " .. one[1]))
+                run(love, 0.1)
+                love.played = {}
+                love.controller().game:Tell("take", 1)
+                love.controller().game:Tell("ward", 1)
+                assert.are.equal(1, heard(one[2], "haste"), one[1])
+                assert.are.equal(1, heard(one[2], "broken"), one[1])
+                for _, played in ipairs(love.played) do
+                    assert.is_nil(played:find("painted/powers", 1, true))
+                end
+            end
+        end)
+
+        it("is ours for who took the game before the powers were asked of it", function()
+            for _, one in ipairs(STYLED) do
+                local files = taken(one[2], one[3], "theme " .. one[1])
+                for _, kind in ipairs({ "haste", "freeze", "blast", "vanish", "ward", "broken" }) do
+                    for line in LISTS[one[2]]:gmatch("[^\n]+") do
+                        local file = line:match("^%l+ " .. kind .. " (%S+)")
+                        if file then files[one[3] .. "/" .. file:gsub("/", "-")] = nil end
+                    end
+                end
+                love = start(files)
+                run(love, 0.1)
+                love.played = {}
+                love.controller().game:Tell("take", 1)
+                assert.are.same({ "painted/" .. one[1] .. "/haste-1.ogg" }, love.played)
+                assert.are.equal("painted/" .. one[1] .. "/haste.png", love.controller().view.art.Icon("haste").data)
+            end
+        end)
+
+        it("has the icon of the game in Warcraft III", function()
+            local art = theme("src.warcraft3", "warcraft3.txt", "warcraft3")
+            for _, kind in ipairs(KINDS) do
+                assert.is_nil(tostring(art.Icon(kind).data):find("painted", 1, true), kind)
+            end
+        end)
+
+        it("is called by its name there, and only while that is said", function()
+            for i, says in ipairs({ "Nobody here but us rocks.", "Wind Walk!" }) do
+                local art, addon = theme("src." .. STYLED[i][1], STYLED[i][2])
+                local taking = game("playing", { took = "vanish" })
+                assert.are.equal(says, art.Message(taking, addon.L.vanish))
+                assert.are.equal("PAUSED", art.Message(taking, "PAUSED"))
+            end
+        end)
+    end)
+
     describe("Dungeon Keeper 2", function()
         it("has the game's voices, sounds and music", function()
             love = start(taken("dk2.txt", "dk2", "theme keeper"))

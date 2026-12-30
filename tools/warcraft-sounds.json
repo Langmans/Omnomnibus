@@ -7,6 +7,12 @@
         "chime2": { "prompt": "One small crystal wind chime is touched, a short bright shimmer." },
         "chime3": { "prompt": "Two high soft bell tones, the second one higher, like a question." },
         "sheep": { "prompt": "One sheep bleats loudly, a surprised baa." },
-        "boom": { "prompt": "A cartoon bomb explodes, one deep short blast with debris that falls down." }
+        "boom": { "prompt": "A cartoon bomb explodes, one deep short blast with debris that falls down." },
+        "haste": { "prompt": "One quick strong whoosh of wind that begins at once, with the flutter of paper, and fades away." },
+        "freeze": { "prompt": "Ice bursts and crackles, sharp frozen splinters shoot out." },
+        "blast": { "prompt": "A metal land mine clicks once and explodes, one deep blast." },
+        "vanish": { "prompt": "A soft gust of wind swirls around once and fades away." },
+        "ward": { "prompt": "A big church bell chord swells up brightly and rings out." },
+        "broken": { "prompt": "A sword hits a metal shield, and thin glass shatters." }
     }
 }

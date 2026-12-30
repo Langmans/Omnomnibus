@@ -1,0 +1,13 @@
+{
+    "seconds": 2.0,
+    "tries": 1,
+    "end": "Dark fantasy game sound effect, one single short sound, clean and dry, starts at once, no music, no voice.",
+    "sounds": {
+        "haste": { "prompt": "Small bare clawed feet run off very fast over stone, with a whoosh of fire." },
+        "freeze": { "prompt": "Water freezes at once, creaking and crackling ice." },
+        "blast": { "prompt": "A clay pot breaks and bursts into roaring flames." },
+        "vanish": { "prompt": "A ghostly breath sucks all air away, a dark whoosh that fades." },
+        "ward": { "prompt": "Heavy iron armour plates slam shut, one deep clank that rings." },
+        "broken": { "prompt": "An iron plate cracks and falls in pieces on a stone floor." }
+    }
+}

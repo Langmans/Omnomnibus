@@ -32,6 +32,11 @@ picture ogre webui/abilityicons/sd/nogr.png
 picture lurker webui/abilityicons/sd/nmrl.png
 picture gnoll webui/abilityicons/sd/ngna.png
 picture kobold webui/abilityicons/sd/nkob.png
+picture haste webui/abilityicons/sd/shas.png
+picture freeze webui/abilityicons/sd/aufn.png
+picture blast webui/abilityicons/sd/gobm.png
+picture vanish webui/abilityicons/sd/aowk.png
+picture ward webui/abilityicons/sd/ahds.png
 picture sheep replaceabletextures/commandbuttons/btnflyingsheep.dds
 picture coin textures/goldcoin.dds
 board keep terrainart/cityscape/city_bricktiles_diffuse.dds terrainart/lordaeronsummer/lords_grass_diffuse.dds
@@ -137,4 +142,11 @@ sound extraLife sound/interface/secretfound.ogg
 sound over sound/interface/questfailed.ogg
 sound sheep units/critters/sheep/sheepwhat1.ogg units/critters/sheep/sheepwhat2.ogg
 sound boom units/creeps/goblinsapper/sapperblowsup.ogg
+# The powers; the last is a shield that breaks.
+sound haste abilities/spells/items/aida/scrollofprotection.ogg
+sound freeze abilities/spells/undead/frostnova/frostnovatarget1.ogg
+sound blast units/creeps/goblinlandmine/goblinlandminedeath1.ogg
+sound vanish abilities/spells/orc/windwalk/windwalk.ogg
+sound ward abilities/spells/human/divineshield/divineshield.ogg
+sound broken abilities/spells/items/spellshieldamulet/spellshieldimpact1.ogg
 music all sound/music/mp3music/orc1.mp3 sound/music/mp3music/orc2.mp3 sound/music/mp3music/human1.mp3 sound/music/mp3music/human2.mp3 sound/music/mp3music/undead1.mp3 sound/music/mp3music/nightelf1.mp3

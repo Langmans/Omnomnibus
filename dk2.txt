@@ -18,6 +18,13 @@ sound idle Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly004.mp2 Data/So
 sound chat Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly003.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly009.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly011.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly016.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly017.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly018.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly019.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly021.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly023.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly024.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly025.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly026.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly027.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly028.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly029.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly032.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/silly033.mp2
 sound over Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/theme001.mp2 Data/Sound/Sfx/speech_mentor/speech_mentorHD.SDT/misc017.mp2
 sound coin Data/Sound/Sfx/Global/ObjectsHD.sdt/keep84.mp2 Data/Sound/Sfx/Global/ObjectsHD.sdt/keep30.mp2
+# The powers: spells of the keeper and of his creatures.
+sound haste Data/Sound/Sfx/Global/KeeperSpellsHD.sdt/alertspeedup.mp
+sound freeze Data/Sound/Sfx/Global/CharacterSpellsHD.sdt/vfreeze_short.m
+sound blast Data/Sound/Sfx/Global/CharacterSpellsHD.sdt/firebomb_6revis
+sound vanish Data/Sound/Sfx/Global/CharacterSpellsHD.sdt/dk1_genspell_1
+sound ward Data/Sound/Sfx/Global/CharacterSpellsHD.sdt/armour_shot.mp2
+sound broken Data/Sound/Sfx/Global/CharacterSpellsHD.sdt/armour_impact.m
 sound step Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft1.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft2.mp2 Data/Sound/Sfx/Global/ImpHD.sdt/imp_ft3.mp2
 sound knight-laugh Data/Sound/Sfx/Global/KnightHD.sdt/kt_happy02.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_happy03.mp2
 sound knight-chicken Data/Sound/Sfx/Global/KnightHD.sdt/kt_charge01.mp2 Data/Sound/Sfx/Global/KnightHD.sdt/kt_hello03.mp2

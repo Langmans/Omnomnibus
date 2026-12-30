@@ -7,6 +7,7 @@
 ---@field boards table<string, string> per board of the addon, what it is here; the first letters of its pictures
 ---@field any string the board there is for one that has none here
 ---@field light table<string, number[]>? of the walls and the floor of a board
+---@field powers table<string, any>? the powers of the addon it has a picture of
 ---@field tint number[] the colour that who flees gets over his face
 ---@field seconds number how long the surprise lasts
 ---@field Surprise fun() as it begins
@@ -26,6 +27,7 @@ return function(love, art, own, theme)
     ---@return string? picture
     ---@return boolean flees whether it is of somebody who flees
     function own.Which(name)
+        if theme.powers and theme.powers[name] then return name, false end
         local face = name:match("^converted%-(.+)$")
         return PICTURES[name] or own.Who(face or name), face ~= nil
     end

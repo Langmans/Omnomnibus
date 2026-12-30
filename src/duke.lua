@@ -129,6 +129,7 @@ local THEME = {
         step = "step",
     },
     made = { level = 4, boom = 2, get = 3, gloat = 5, king = 2, idle = 4, damn = 3, over = 1 },
+    powers = POWERS,
     Playable = require("src.oldsound"),
 }
 
@@ -293,8 +294,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "Come get some!" end
         if text == "" and own.Part() then return "What a mess!" end
-        if game.took and text == Addon.L[game.took] then return POWERS[game.took] end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---The nest glows.

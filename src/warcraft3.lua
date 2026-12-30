@@ -31,6 +31,20 @@ local SOUNDS = {
     [878] = "cleared",
     [888] = "extraLife",
     [120] = "coin",
+    [3339] = "haste",
+    [3076] = "freeze",
+    [3077] = "blast",
+    [3324] = "vanish",
+    [2562] = "ward",
+    [39] = "broken",
+}
+-- What a power is there, and what is said when it is taken.
+local POWERS = {
+    haste = "Scroll of Speed!",
+    freeze = "Frost Nova!",
+    blast = "Goblin Land Mine!",
+    vanish = "Wind Walk!",
+    ward = "Divine Shield!",
 }
 -- What the worker says: a line at a time, each to its end. The list has these per worker.
 local SAID = { level = true, rage = true, pleased = true, damn = true, what = true, chat = true }
@@ -96,8 +110,12 @@ local THEME = {
         coin = "potion",
         ["wisp-death"] = "death",
     },
-    made = { ["wisp-chime"] = 3, sheep = 1, boom = 1 },
+    made = { ["wisp-chime"] = 3, sheep = 1, boom = 1, broken = 1 },
+    powers = POWERS,
 }
+for power in pairs(POWERS) do
+    THEME.made[power] = 1
+end
 for i, kind in ipairs(KINDS) do
     THEME.heroes[kind] = {}
     for _, race in ipairs(RACES) do
@@ -186,6 +204,7 @@ return function(love, list, open, Addon, pack)
         coin = "coin",
         boards = { blackfathom = "keep", sunkentemple = "mine" },
         any = "keep",
+        powers = POWERS,
         tint = RED,
         seconds = SECONDS,
         Surprise = function()
@@ -353,7 +372,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return worker.says end
         if text == "" and own.Part() then return "Baaa!" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---A sheep that flies over, until it goes off.

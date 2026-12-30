@@ -21,6 +21,20 @@ local SOUNDS = {
     [878] = "cleared",
     [888] = "extraLife",
     [120] = "coin",
+    [3339] = "haste",
+    [3076] = "freeze",
+    [3077] = "blast",
+    [3324] = "vanish",
+    [2562] = "ward",
+    [39] = "broken",
+}
+-- What is said when a power is taken.
+local POWERS = {
+    haste = "Run, imp, run!",
+    freeze = "Cold feet?",
+    blast = "Fire in the hole!",
+    vanish = "Nobody here but us rocks.",
+    ward = "Iron skin!",
 }
 -- What the adviser says himself: one line at a time.
 local SAID =
@@ -50,7 +64,11 @@ local made = {
     chat = 3,
     over = 1,
     disco = 1,
+    broken = 1,
 }
+for power in pairs(POWERS) do
+    made[power] = 1
+end
 for _, cast in ipairs({ { FOES }, HEROES }) do
     for _, some in pairs(cast) do
         for _, who in pairs(some) do
@@ -98,6 +116,7 @@ local THEME = {
     kits = SOUNDS,
     standIn = { heart = "shield", coin = "potion", step = "step" },
     made = made,
+    powers = POWERS,
     Voice = function(who, what)
         return who .. "-" .. what
     end,
@@ -129,6 +148,7 @@ return function(love, list, open, Addon, pack)
         coin = "gold",
         boards = { blackfathom = "rock", sunkentemple = "fort" },
         any = "rock",
+        powers = POWERS,
         light = { rock = { 1, 1.6 }, fort = { 2.6, 1.2 } },
         tint = GOLD,
         seconds = DISCO,
@@ -203,7 +223,7 @@ return function(love, list, open, Addon, pack)
     function art.Message(game, text)
         if game:State() == "ready" and not game.paused then return "The cellar is open." end
         if text == "" and own.Part() then return "Jackpot!" end
-        return text
+        return own.Say(game, Addon.L, text)
     end
 
     ---The heart that beats in the middle of the maze, and the lights of the disco.
