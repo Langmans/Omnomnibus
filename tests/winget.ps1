@@ -14,11 +14,13 @@ function Assert([bool] $isSo, [string] $what) {
 
 function Invoke-Winget {
     & winget @args --disable-interactivity | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "winget $args gave $LASTEXITCODE" }
+    # The other one is a manifest with only warnings: some versions of winget do not know the first line of it.
+    if ($LASTEXITCODE -notin 0, -1978335192) { throw "winget $args gave $LASTEXITCODE" }
 }
 
 function Get-Shown { if (Test-Path $entry) { (Get-ItemProperty $entry).DisplayVersion } }
 
+winget --version
 Invoke-Winget settings --enable LocalManifestFiles
 Invoke-Winget validate --manifest $manifest
 
